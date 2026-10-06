@@ -1,0 +1,243 @@
+# SLIM-SACCCA Configuration File
+# Semantic LLM Integrated Meta-heuristic with
+# Self-Adaptive Candidates Cooperation and Competition Algorithm
+#
+# Paper Reference:
+#   "LLM-Driven Semantic Diagnosis for Hierarchical Adaptive Optimization:
+#   A Multidisciplinary Framework Integrating LLMs, RL, and Evolutionary Computation"
+#   (Expert Systems with Applications submission package)
+#
+# ⚠️ WARNING: This is NOT the formal experiment configuration!
+# ⚠️ For paper reproduction, use configs/default.yaml
+# ⚠️ This file is for algorithm tuning and research purposes only.
+#
+# For formal experiments, use configs/default.yaml which specifies:
+#   - max_fes: 50,000 (fixed FEs budget)
+#   - pop_size: 100
+#   - requested max_iter: 500 (the runner includes initialization in the FE cap)
+#   - n_runs: 30 (statistical significance)
+#
+# This file contains extended parameter ranges for algorithm tuning and research.
+
+# =============================================================================
+# SACCCA Executor Parameters (Layer 3)
+# Paper Section 4.4: SACCCA Executor Detailed Design
+# =============================================================================
+saccca:
+  # Population size (paper default: 40, range: 20-200)
+  # NOTE: Formal experiments use pop_size=100 in default.yaml
+  N_pop: 40
+  
+  # Maximum iterations (paper default: 1000, range: 100-10000)
+  # NOTE: Formal experiments use max_iter=500 with 50,000 FEs budget
+  # This value is for extended research experiments
+  max_iter: 1000
+  
+  # Many-to-one help interval (paper default: 20, range: 5-50)
+  # Controls frequency of cooperation phase activation
+  k_help: 20
+  
+  # Rank degradation threshold (paper default: 10, range: 5-20)
+  # Triggers help mechanism when individual stagnates
+  S_threshold: 10
+  
+  # Number of helpers (paper default: 5, range: 3-10)
+  # More helpers increase information sharing but add overhead
+  R_helpers: 5
+  
+  # Similarity constant (paper default: 0.4, range: 0.1-1.0)
+  # Controls learning step size in self-learning phase
+  sigma: 0.4
+  
+  # Similarity density threshold (paper default: 0.8, range: 0.5-1.0)
+  # Threshold for determining similar individuals
+  eta: 0.8
+  
+  # Learning ability update parameter (paper default: 0.6, range: 0.3-0.9)
+  # Controls adaptation rate of learning ability
+  theta: 0.6
+  
+  # Number of candidates to eliminate (paper default: 10, range: 5-20)
+  # Should be less than N_pop/4
+  z_elimination: 10
+  
+  # Learning ability range [min, max] (paper default: [0.1, 0.9])
+  omega_range: [0.1, 0.9]
+  
+  # Enhanced features (SHADE-style enhancements)
+  use_enhanced: true           # Use EnhancedCCCA/SACCCAExecutor
+  enable_shade_adaptation: true  # SHADE-style parameter adaptation
+  enable_lpsr: true            # Linear Population Size Reduction
+  enable_archive: true         # Diversity archive mechanism
+  enable_smart_restart: true   # Smart restart for escaping local optima
+  
+  # SHADE parameters
+  H: 6                         # History memory size (tuning value; the paper uses H = 100)
+  arc_rate: 2.0               # Archive size ratio (tuning value; the paper uses r_arc = 1.4)
+  
+  # LPSR parameters
+  N_min: 4                     # Minimum population size
+  
+  # Restart parameters
+  restart_threshold: 20        # Stagnation threshold for restart
+
+# =============================================================================
+# LLM Orchestrator Parameters (Layer 1)
+# Paper Section 4.2: LLM Orchestrator Detailed Design
+# =============================================================================
+llm:
+  # Enable/disable LLM orchestrator
+  enabled: true
+  
+  # Model configuration (OpenRouter format: provider/model)
+  model: "openai/gpt-4o-mini-2024-07-18"
+  
+  # API key (DO NOT hardcode! Use .env file or environment variable)
+  # Set OPENROUTER_API_KEY or OPENAI_API_KEY in environment
+  api_key: null
+  
+  # Sampling temperature (paper default: 0.3, range: 0.0-2.0)
+  # Lower values increase precision for structured JSON responses
+  temperature: 0.3
+  
+  # Maximum tokens in response (paper default: 1000, range: 100-2000)
+  max_tokens: 1000
+  
+  # OpenRouter Configuration
+  base_url: "https://openrouter.ai/api/v1"
+  site_url: "https://github.com/ya-yu-zhang/Runtime-Semantic-Guidance-for-Adaptive-Evolutionary-Optimization-in-Applications"
+  site_name: "SLIM-SACCCA"
+  
+  # Timing Configuration (controls API call frequency)
+  # Diagnosis interval in generations (paper default: 50, range: 10-100)
+  # Lower values increase LLM guidance but add API cost
+  diagnosis_interval: 50
+  
+  # Strategy update interval in generations (paper default: 100)
+  strategy_update_interval: 100
+  
+  # Robustness settings
+  max_retries: 3               # Maximum API retry attempts
+  timeout: 30                  # API timeout in seconds
+  fallback_enabled: true       # Use rule-based fallback on failure
+  max_diagnosis_calls: 50      # Maximum diagnosis triggers per run
+  max_api_calls: 50            # Hard cap on HTTP request attempts per run, including retries
+
+# =============================================================================
+# RL Controller Parameters (Layer 2)
+# Paper Section 4.3: RL Controller Detailed Design
+# =============================================================================
+rl:
+  # Enable/disable RL controllers
+  enabled: true
+  
+  # PPO Upper-level Controller (Strategy Selection)
+  # Paper: "PPO Controller: Upper-level Strategy Selection"
+  ppo:
+    lr: 0.0003                 # Learning rate (paper default: 0.0003)
+    epochs: 10                 # Training epochs per update
+    clip: 0.2                  # PPO clip parameter (paper default: 0.2)
+    gamma: 0.99                # Discount factor (paper default: 0.99)
+    batch_size: 64             # Batch size for training
+    
+  # Actor-Critic Lower-level Controller (Parameter Fine-tuning)
+  # Paper: "Actor-Critic Controller: Dynamic Parameter Tuning"
+  actor_critic:
+    actor_lr: 0.0001           # Actor learning rate (paper default: 0.0001)
+    critic_lr: 0.001           # Critic learning rate (paper default: 0.001 = 1e-3)
+    gamma: 0.95                # Discount factor (paper default: 0.95)
+    update_interval: 10        # Update interval in iterations
+    
+  # Multi-Agent DQN (Population Coordination)
+  # Paper: "Multi-Agent DQN: Coordinated Population Management"
+  ma_dqn:
+    lr: 0.001                  # Learning rate (paper default: 0.001)
+    epsilon_start: 0.9         # Initial exploration rate
+    epsilon_end: 0.05          # Final exploration rate
+    epsilon_decay: 0.995       # Exploration decay rate
+    replay_size: 10000         # Replay buffer size
+    batch_size: 32             # Batch size for training
+    target_update: 100         # Target network update interval
+
+# =============================================================================
+# Advanced Features (Optional Enhancements)
+# Paper Section 4: Additional Innovation Components
+# =============================================================================
+advanced:
+  # Knowledge Graph Enhanced Memory
+  # Paper: "Knowledge Graph Enhanced Evolutionary Memory"
+  enable_knowledge_graph: true
+  
+  # Contrastive Strategy Distillation
+  # Paper: "Contrastive Learning-Driven Strategy Distillation"
+  enable_distillation: true
+  
+  # Adaptive Landscape Analyzer
+  enable_landscape_analysis: true
+  
+  # Multi-Strategy Ensemble
+  enable_ensemble: false
+  
+  # Cross-Problem Transfer
+  enable_transfer: true
+  
+  # Online Performance Predictor
+  enable_prediction: false
+
+# =============================================================================
+# Experiment Configuration
+# Paper Section 9: Experimental Setup
+# =============================================================================
+experiment:
+  # Problem dimensionality (paper default: 30)
+  problem_dim: 30
+  
+  # Number of independent runs (paper default: 30 for statistical significance)
+  num_runs: 30
+  
+  # Benchmark functions to test
+  benchmark_functions:
+    - sphere
+    - rastrigin
+    - ackley
+    - rosenbrock
+    - griewank
+  
+  # CEC benchmark functions (optional)
+  cec_functions:
+    - cec2020_f1
+    - cec2020_f3
+    - cec2020_f4
+    - cec2020_f5
+    - cec2020_f7
+    - cec2020_f9
+    - cec2020_f10
+  
+  # Results configuration
+  save_results: true
+  results_dir: "./results"
+  
+  # Random seed for reproducibility (null = random)
+  # Paper uses seed 42 for reproducibility
+  random_seed: 42
+  
+  # Maximum function evaluations (alternative to max_iter)
+  max_fes: 50000
+
+# =============================================================================
+# Visualization Configuration
+# =============================================================================
+visualization:
+  plot_convergence: true       # Plot convergence curves
+  plot_boxplots: true          # Plot result boxplots
+  save_figures: true           # Save figures to disk
+  figure_format: "png"         # Figure format (png, pdf, svg)
+  dpi: 300                     # Figure resolution
+
+# =============================================================================
+# Logging Configuration
+# =============================================================================
+logging:
+  level: "INFO"                # Logging level (DEBUG, INFO, WARNING, ERROR)
+  save_logs: true              # Save logs to file
+  log_dir: "./logs"            # Log directory

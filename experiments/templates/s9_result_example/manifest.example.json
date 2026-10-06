@@ -1,0 +1,45 @@
+{
+  "experiment": "smoke",
+  "generated_at": "2026-09-16T01:17:54.290201+00:00",
+  "argv": [
+    "experiments/run_s9_experiments.py",
+    "--experiment",
+    "smoke"
+  ],
+  "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+  "executable": "python",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "numpy": "2.2.6",
+  "spec": "experiments/s9_experiments.yaml",
+  "base_config": "configs/default.yaml",
+  "budget": {
+    "n_runs": 1,
+    "max_fes": 2000,
+    "max_iter": 20,
+    "pop_size": 100,
+    "seed": 42,
+    "target_fitness": 1e-08,
+    "alpha": 0.05,
+    "holm_correction": true,
+    "llm_model": "openai/gpt-4o-mini-2024-07-18",
+    "temperature": 0.3,
+    "max_tokens": 1000,
+    "min_diagnosis_interval": 5,
+    "stagnation_threshold": 15
+  },
+  "arms": [
+    "Full",
+    "Rule-Based",
+    "reset-KG",
+    "shared-KG",
+    "RLDDE",
+    "PGDE"
+  ],
+  "problems": [
+    "cec2020:F1",
+    "cec2020:F4"
+  ],
+  "api_key_present": false,
+  "force_no_llm": false,
+  "torch": "2.11.0+cpu"
+}

@@ -1,0 +1,192 @@
+# SLIM-SACCCA Configuration File (CLI default)
+#
+# IMPORTANT: This file mirrors configs/default.yaml, which is the AUTHORITATIVE
+# configuration used to produce every result reported in the paper. The two files
+# are kept numerically identical so that either one reproduces the published
+# experiments. Tune values here only in your own working copy.
+#
+# Paper: "LLM-Driven Semantic Diagnosis for Hierarchical Adaptive Optimization"
+#        (Expert Systems with Applications submission package)
+#
+# Paper experimental setup (Section V):
+#   - Population size: 100
+#   - Max evaluations: 50,000 FEs
+#   - Requested max iterations: 500; baseline effective iterations are budget-capped
+#   - Independent runs: 30
+#   - LLM: GPT-4o-mini via OpenRouter, T=0.3
+#   - PPO: lr=3e-4, gamma=0.99, clip=0.2
+#   - State dim: 12, PPO actions: 5, AC params: 8, MA-DQN actions: 6
+
+experiment:
+  name: "SLIM-SACCCA_Experiment"
+  problem_dim: 30
+  n_runs: 30
+  num_runs: 30
+  random_seed: null
+  seed: null
+  max_fes: 50000
+  pop_size: 100
+  max_iter: 500
+  budget_type: "FEs"
+  target_fitness: 1.0e-8
+
+paper_protocol:
+  reference_results: "results/planB/planB_results.json"
+  reference_status: "frozen_aggregate_reference"
+  algorithms: ["SLIM-SACCCA", "MadDE", "LSHADE-RSP", "LLaMEA-proxy", "GA", "PSO", "DE", "WOA", "GWO"]
+  cec2020_functions: 10
+  cec2022_functions: 12
+  application_scales: 6
+  seed_formula: "42 + 100 * run_id"
+
+# Layer 1: LLM Orchestrator (Section III-B)
+llm:
+  enabled: true
+  model: "openai/gpt-4o-mini-2024-07-18"
+  base_url: "https://openrouter.ai/api/v1"
+  site_url: "https://github.com/ya-yu-zhang/Runtime-Semantic-Guidance-for-Adaptive-Evolutionary-Optimization-in-Applications"
+  site_name: "SLIM-SACCCA"
+  temperature: 0.3
+  max_tokens: 1000             # Paper Appendix A: max_tokens = 1000
+  max_retries: 3
+  timeout: 30
+  fallback_enabled: true
+  # Smart diagnosis (Section III-B: Trigger Logic)
+  smart_diagnosis: true
+  diagnosis_interval: 50
+  strategy_update_interval: 100
+  stagnation_threshold: 15       # n_stag >= 15
+  diversity_threshold: 0.1       # sigma_div < 0.1
+  max_diagnosis_calls: 50        # Maximum diagnosis triggers per run
+  max_api_calls: 50              # Hard cap on HTTP request attempts per run, including retries
+  min_diagnosis_interval: 5      # Paper: cooldown = 5 iterations
+
+# Layer 2: RL Controller (Section III-C)
+rl:
+  enabled: true
+  # PPO Macro-Strategy Network: 5 strategies
+  #   (Exploration, Exploitation, Diversification, Intensification, Restart)
+  ppo:
+    hidden_size: 128
+    learning_rate: 0.0003        # 3e-4
+    epochs: 10
+    clip_epsilon: 0.2
+    gamma: 0.99
+    entropy_coef: 0.01
+    value_loss_coef: 0.5
+    gae_lambda: 0.95
+  # Actor-Critic Parameter Network: 8 continuous parameters
+  #   (omega_min, omega_max, theta, sigma, eta, k_scale, R_scale, z_max)
+  #   hidden_size = 128 -> two-layer 128-64 network (as run in the paper)
+  actor_critic:
+    hidden_size: 128
+    actor_lr: 0.0001             # 1e-4
+    critic_lr: 0.001             # 1e-3
+    gamma: 0.99
+  # MA-DQN Individual Coordination: 6 behaviors
+  #   (aggressive exploration, conservative refinement, cooperative helping,
+  #    competitive challenging, idle observation, forced elimination)
+  ma_dqn:
+    lr: 0.0005                   # Paper: 5e-4
+    epsilon_start: 0.9
+    epsilon_end: 0.05
+    epsilon_decay: 0.995
+    replay_size: 2000            # Paper: replay buffer of size 2,000
+    batch_size: 32
+    target_update: 100
+    tau_target: 0.01
+    gamma: 0.99
+    state_dim: 12
+
+# Layer 3: SACCCA Executor (Section III-D)
+ccca:
+  N_pop: 100
+  max_iter: 500
+  k_help: 20
+  S_threshold: 10
+  R_helpers: 5
+  sigma: 0.4
+  eta: 0.8
+  theta: 0.6
+  z_elimination: 10
+  omega_range: [0.1, 0.9]
+  use_enhanced: true
+  enable_shade_adaptation: true
+  enable_lpsr: true
+  enable_archive: true
+  enable_smart_restart: true
+  H: 100                       # Paper: SHADE memory size H = 100
+  arc_rate: 1.4                # Paper: external archive rate r_arc = 1.4
+  N_min: 4
+  restart_threshold: 20
+  ga_crossover_prob: 0.85
+  elite_ratio: 0.15
+  sbx_eta: 15.0
+  pm_eta: 20.0
+
+# Knowledge Graph (Section III-E)
+enable_knowledge_graph: true
+
+# CLSD (Section III-E)
+enable_distillation: true
+
+# Optional features (mirror configs/default.yaml)
+enable_landscape_analysis: true
+enable_ensemble: false
+enable_transfer: true
+enable_prediction: false
+
+# Cost tracking (Section V-F)
+cost_tracking:
+  enabled: true
+  track_llm_calls: true
+  track_tokens: true
+  track_runtime: true
+
+# ============================================================
+# Problem Definitions (Section V) — mirrors configs/default.yaml
+# 9 algorithms: SLIM-SACCCA + 8 baselines
+# ============================================================
+_algorithms_all: &all_algorithms
+# `LLaMEA` is the internal factory key; the public paper label is
+# `LLaMEA-proxy` because this repository does not contain the official system.
+  - "SLIM-SACCCA"
+  - "MadDE"
+  - "LSHADE-RSP"
+  - "LLaMEA"
+  - "GA"
+  - "PSO"
+  - "DE"
+  - "WOA"
+  - "GWO"
+
+problems:
+  # CEC2020: 10 functions, 30D
+  cec2020:
+    dim: 30
+    algorithms: *all_algorithms
+
+  # CEC2022: 12 functions, 20D
+  cec2022:
+    dim: 20
+    algorithms: *all_algorithms
+
+  # Multi-UAV Task Assignment (dim = num_targets x 2)
+  uav:
+    algorithms: *all_algorithms
+    scales:
+      small:  {name: small,  uavs: 5,  targets: 20,  area: [1000, 1000], dim: 40}
+      medium: {name: medium, uavs: 8,  targets: 50,  area: [1000, 1000], dim: 100}
+      large:  {name: large,  uavs: 15, targets: 100, area: [1000, 1000], dim: 200}
+
+  # WSN Deployment (dim = num_nodes x 2)
+  wsn:
+    algorithms: *all_algorithms
+    high_risk_zones:
+      - {x: 200, y: 200, radius: 120, priority: "high", name: "Zone A"}
+      - {x: 800, y: 800, radius: 100, priority: "high", name: "Zone B"}
+    base_station: [500, 500]
+    scales:
+      small:  {name: small,  nodes: 30,  sensing_r: 50, comm_r: 100, area: [1000, 1000], dim: 60}
+      medium: {name: medium, nodes: 60,  sensing_r: 50, comm_r: 100, area: [1000, 1000], dim: 120}
+      large:  {name: large,  nodes: 100, sensing_r: 50, comm_r: 100, area: [1000, 1000], dim: 200}

@@ -1,0 +1,67 @@
+# Reproducibility and release contract
+
+This repository distinguishes the frozen paper-data release from an optional
+fresh raw-run evidence release. The manuscript tables and
+`results/planB/planB_results.json` are the canonical reference; executable
+runs must report their protocol and compare against that reference rather than
+silently replacing it. A raw archive distributed as new run-level evidence
+must pass `python tools/validate_reproducibility.py`.
+
+Each released experiment directory must contain:
+
+- `raw_runs.csv`: one row for every `(arm, problem, run)`;
+- `summary.csv` and `statistics.json`, generated from `raw_runs.csv`;
+- `config_resolved.yaml`: the configuration actually used;
+- `manifest.json`: command line, Python/runtime versions, platform, budget,
+  seed policy, and source commit;
+- `report.md`: an automatically generated report that does not replace the
+  raw data.
+
+The validator rejects aggregate-only reconstructions and any archive marked as
+synthetic or synthesized. The canonical aggregate reference is intentionally
+kept separate from raw-run archives; `results/planB_refactored` is an
+execution-output directory and is not the frozen paper-data source.
+
+The frozen aggregate reference was generated on the project's other execution
+host. This repository mirrors its declared protocol and provides non-rerun
+checks for schema, matrix, metadata, and SHA-256 identity. A new full matrix is
+not required solely because the code and release documentation are being
+prepared; it is required only when publishing new raw-run evidence or claiming
+that a changed implementation has regenerated the reported aggregates.
+
+## Main-paper protocol
+
+- 30 independent runs per algorithm/problem pair;
+- For the CEC comparison this is $22 \times 9 \times 30 = 5{,}940$ raw
+  objective runs; if the six application scales are included for all nine arms,
+  the complete matrix is $28 \times 9 \times 30 = 7{,}560$ runs.
+- population size 100;
+- 50,000 objective-function evaluations as a cap, including initialization;
+- seed for run `r`: `42 + 100*r`, unless the manifest declares another policy;
+- fresh knowledge graph for every independent run;
+- actual FE count recorded by the optimizer, not inferred from history length;
+- LLM API hard cap of 50 calls per run across all call types;
+- PPO receives the 12-D state concatenated with a one-hot five-strategy LLM
+  guidance vector;
+- no API key, unredacted response cache, or private prompt content in Git.
+
+The no-LLM smoke mode validates code paths and archive structure. It is not a
+replacement for the LLM-enabled runs used by claims about semantic guidance.
+
+## Verification commands
+
+1. Verify the frozen paper reference without rerunning experiments:
+   `python tools/verify_paper_reference.py`
+2. Run a bounded no-LLM smoke test:
+   `python experiments/run_planB_experiments.py --mode quick --runs 1 --max-fes 500 --no-llm`
+3. For a distributed raw archive, require the complete matrix and actual LLM
+   evidence:
+   `python tools/validate_reproducibility.py --results results/planB_runs/<timestamped-run> --expected-runs 30 --expected-fes 50000 --paper-matrix --require-llm`
+
+## Baseline disclosure
+
+`baselines/llamea.py` is an in-repository LLaMEA-inspired adaptive-operator
+proxy. It is not the official LLaMEA implementation. Results using it must be
+labelled `LLaMEA-proxy`; an official comparison requires the official code,
+license-compatible redistribution or a documented external dependency, and a
+fresh rerun.
