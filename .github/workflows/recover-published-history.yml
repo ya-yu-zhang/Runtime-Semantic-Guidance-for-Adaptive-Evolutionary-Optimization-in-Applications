@@ -1,0 +1,30 @@
+name: Recover published paper snapshots
+
+on:
+  push:
+    branches: [codex/eswa-results-alignment-20261007]
+    paths: [.github/workflows/recover-published-history.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Read complete repository history
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Archive exact objects and verify an offline restore
+        run: python tools/create_recovery_backup.py --output recovery-output
+      - name: Retain recovered snapshots
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: recovered-published-snapshots
+          path: recovery-output/RECOVERED_RELEASES.zip
+          if-no-files-found: error
+          retention-days: 90
