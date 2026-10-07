@@ -262,6 +262,12 @@ results/planB/*
 # - _archive/: legacy TEVC originals, old bib snapshots, internal notes
 LINSHI_paper/
 paper/
+
+# Public ESWA manuscript source package; legacy paper/ assets remain excluded.
+!paper/
+paper/*
+!paper/eswa/
+!paper/eswa/**
 _archive/
 
 # Codex IDE cache

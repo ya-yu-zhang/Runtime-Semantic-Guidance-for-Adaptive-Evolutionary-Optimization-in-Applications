@@ -1,0 +1,5 @@
+Semantic diagnoses steer evolutionary search at key optimization events
+Hierarchical control adapts strategies and search parameters online
+The evaluation protocol spans 22 standardized benchmark functions
+UAV assignment and sensor deployment validate application value
+Per-run language-model calls and cost are reported from release manifests
