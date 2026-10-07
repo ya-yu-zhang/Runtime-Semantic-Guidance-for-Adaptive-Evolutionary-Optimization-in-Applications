@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Audit the published repository history and retained score/summary contracts;
+  preserve the distinction between verified release definitions and missing
+  historical generating records. Add an exact-source 18-trial WSN-Small archive,
+  recomputable provenance audit, and a historical-completeness failure gate.
+
 - Preserve the confirmed aggregate reference byte-for-byte and distinguish it
   from the `eswa-alignment-v2` execution protocol.
 - Generate ESWA tables, function ranks, Friedman/Nemenyi summaries and the

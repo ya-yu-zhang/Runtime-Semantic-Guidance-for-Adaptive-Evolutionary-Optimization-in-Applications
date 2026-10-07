@@ -67,6 +67,13 @@ No automatic cross-run accumulation is implied by the diagrams or text.
 
 ## Definitions still needed from the original generating record
 
+The repository-history audit, exact released formulas and field contracts,
+and genuine new 18-trial verification archive are documented in
+[HISTORICAL_PROVENANCE_AUDIT.md](HISTORICAL_PROVENANCE_AUDIT.md). Two published
+commits, the main tree, releases, tags and Actions were inspected; no original
+run archive was found in that scope. The new measurements have an explicit
+verification role and do not resolve the historical correspondence below.
+
 1. **Historical WSN score.** The normalized release benefits are in `[0,1]`
    with weights `(10,15,3,5,25)` and a nonnegative interference penalty, so
    the executable score has lower bound `-58`. The confirmed table retains

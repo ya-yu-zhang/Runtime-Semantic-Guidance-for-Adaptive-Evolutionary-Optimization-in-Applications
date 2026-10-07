@@ -1,0 +1,8 @@
+{
+  "mode": "release_verification",
+  "n_records": 18,
+  "n_arms": 9,
+  "n_problems": 1,
+  "groups": 9,
+  "source": "raw_runs.csv"
+}

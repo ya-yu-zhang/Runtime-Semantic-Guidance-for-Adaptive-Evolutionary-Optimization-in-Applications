@@ -143,6 +143,12 @@ Sensitivity analysis on CEC2020 $F_4$ (Expanded Rosenbrock--Griewank, 30D, bound
 \section{Reproducibility and Implementation}
 \label{sec:sm_reproducibility}
 
+\subsection{Published Evidence and Field Contracts}
+
+The published main history contains two release commits and no earlier generating revision or original run archive. The released runner defines each observation as the final best objective of one run: mean is the arithmetic mean, best/worst are the minimum/maximum, and sample SD uses $n-1$ for $n>1$. These definitions are not assigned retroactively to the historical fields. Under the conditional hypothesis that all four historical fields describe the same 30 observations and units, 80 of 252 main comparison rows violate necessary variance bounds under both population and sample SD conventions. The original export definitions are required to resolve this correspondence. The repository's provenance audit records the per-row checks, exact formulas, source revisions and missing inputs.
+
+A separate measured release-code archive contains nine WSN-Small arms with two seeds (42 and 142), population 100, a 500-FE cap and LLM access disabled. Every trial consumed 500 FEs and made zero provider request attempts. Its clean source is commit \href{https://github.com/ya-yu-zhang/Runtime-Semantic-Guidance-for-Adaptive-Evolutionary-Optimization-in-Applications/commit/63023b9db6357e1a2e2c1bd360321c18fa3a8e80}{\texttt{63023b9}}; raw outputs, objective definitions, recomputable summaries and measured FE traces are included. The complete paper-matrix gate rejects this reduced archive. These checks do not regenerate the historical scores or test semantic-guidance superiority.
+
 \subsection{LLM-Integrated Optimization Reproducibility}
 
 LLM-integrated optimization introduces API non-determinism. Mitigation strategies include:
@@ -220,6 +226,8 @@ WSN deployment optimizes $n$ sensor node positions within a 1000$\times$1000m mo
 
 The revised evaluator uses fixed Monte Carlo points per instance (500 area points and 50 per risk zone). The sampling seed is the paired trial seed. Nominal sensing and communication radii are 50 m and 100 m; dense vegetation and mountainous terrain reduce the effective radii to 45 m and 80 m. Risk zones are centered at $(200,200)$ and $(800,800)$ with radii 120 m and 100 m. Weights are $(10,15,3,5,25)$, with a penalty of 2 per pair closer than 10 m. Candidate projection does not mutate the input. The runner exports these definitions with the measured FE trace. These are versioned release definitions, not an inferred historical score transform.
 
+Connectivity is the alive-node fraction in the component containing the node nearest the base station; a direct base-station radio link is not tested. Energy balance is the network balance metric divided by 100 and capped at one; fresh equal-energy nodes give one. Uniformity clips $1-|\bar d-\sqrt{A/n}|/\sqrt{A/n}$ to $[0,1]$, where $\bar d$ is the mean nearest-neighbour distance and $A$ the area. Risk coverage averages covered disk-sample fractions with priority weights 1 or 0.5.
+
 Problem scales:
 \begin{itemize}
 \item Small: 30 nodes ($D=60$)
@@ -247,7 +255,7 @@ From CEC2020 (30D) and CEC2022 (20D) experiments:
 \item LLM call frequency is logged per run and must be summarized from the release manifest; no fixed average is assumed across dimensions
 \end{itemize}
 
-The UAV and WSN instances cover application dimensions up to $D=200$. They do not establish performance at $D=500$ or $D=1000$. The proposed extension should use a declared scalable benchmark family, a fixed FE budget, and a reduced exploratory run count; its results must be reported separately from the present application study. All numerical statements in this supplement refer to the frozen aggregate reference and declared generating protocol; run-level manifests and raw records are provenance supplements when available and must not be reconstructed from aggregate values.
+The UAV and WSN instances cover application dimensions up to $D=200$. They do not establish performance at $D=500$ or $D=1000$. The proposed extension should use a declared scalable benchmark family, a fixed FE budget, and a reduced exploratory run count; its results must be reported separately from the present application study. Historical performance statements refer to the frozen aggregate reference and declared protocol. The separately identified bounded release verification concerns executable accounting only; historical run records must not be reconstructed from aggregate values.
 
 %% ============================================================================
 

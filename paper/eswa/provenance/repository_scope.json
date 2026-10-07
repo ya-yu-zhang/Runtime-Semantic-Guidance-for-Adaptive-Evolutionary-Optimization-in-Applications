@@ -1,0 +1,52 @@
+{
+  "checked_repository": "ya-yu-zhang/Runtime-Semantic-Guidance-for-Adaptive-Evolutionary-Optimization-in-Applications",
+  "main_head": "cd49b4c3411721ef93770f6200266d412703d4de",
+  "main_history": [
+    {
+      "sha": "cd49b4c3411721ef93770f6200266d412703d4de",
+      "date": "2026-10-07T02:03:27Z",
+      "message": "Add public ESWA manuscript package",
+      "parents": [
+        "1a2a6c6d37c667bfbdce70ef3aa73323614baa73"
+      ]
+    },
+    {
+      "sha": "1a2a6c6d37c667bfbdce70ef3aa73323614baa73",
+      "date": "2026-10-06T02:10:03Z",
+      "message": "Publish ESWA reproducibility codebase",
+      "parents": []
+    }
+  ],
+  "main_tree_sha": "6678c3cedf4a3606e3dfdf7ee2e29ebb6ce0aba0",
+  "main_blob_count": 183,
+  "initial_root_has_parents": false,
+  "initial_reference_blob": "52be97b61c60aefffb879a334fbd7b5035f7c23e",
+  "current_reference_blob": "52be97b61c60aefffb879a334fbd7b5035f7c23e",
+  "published_result_files": [
+    {
+      "path": "results/planB/planB_results.json",
+      "sha": "52be97b61c60aefffb879a334fbd7b5035f7c23e",
+      "bytes": 47508
+    }
+  ],
+  "template_json_files": [
+    {
+      "path": "experiments/templates/s9_result_example/manifest.example.json",
+      "sha": "790cd48c4b52831893f8622b4f2879d802e25de6"
+    },
+    {
+      "path": "experiments/templates/s9_result_example/statistics.example.json",
+      "sha": "bfb3b2dea6e48de120fee67f6ee08e590d8681af"
+    }
+  ],
+  "release_count": 0,
+  "tag_ref_count": 0,
+  "workflow_run_count": 0,
+  "historical_run_archive_found": false,
+  "snapshot_scope": "main history and published tree; releases, tags and GitHub Actions",
+  "verification_source": {
+    "commit": "63023b9db6357e1a2e2c1bd360321c18fa3a8e80",
+    "tree": "b2e39eefbe9fad924b6fea7c6f482761dd0fe1b7",
+    "blob_count": 197
+  }
+}

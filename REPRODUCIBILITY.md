@@ -22,9 +22,11 @@ synthetic or synthesized. The canonical aggregate reference is intentionally
 kept separate from raw-run archives; `results/planB_refactored` is an
 execution-output directory and is not the frozen paper-data source.
 
-The frozen aggregate reference was generated on the project's other execution
-host. This repository mirrors its declared protocol and provides non-rerun
-checks for schema, matrix, metadata, and SHA-256 identity. A new full matrix is
+The frozen aggregate reference is author-confirmed, but its generating source
+and original run archive are not present in the inspected published history.
+This repository provides non-rerun checks for schema, declared matrix,
+metadata, and SHA-256 identity. These checks do not verify its original host,
+date, score mapping, or statistical-field definitions. A new full matrix is
 not required solely because the code and release documentation are being
 prepared; it is required only when publishing new raw-run evidence or claiming
 that a changed implementation has regenerated the reported aggregates.
@@ -47,11 +49,20 @@ that a changed implementation has regenerated the reported aggregates.
 
 The no-LLM smoke mode validates code paths and archive structure. It is not a
 replacement for the LLM-enabled runs used by claims about semantic guidance.
+An archived WSN-Small check contains 18 genuine new trials at 500 FEs, with
+source commit/tree, raw rows, recomputable summaries and measured FE histories.
+See [the provenance audit](paper/eswa/HISTORICAL_PROVENANCE_AUDIT.md) for the
+verified released score/field contracts and the missing historical inputs.
+The full-matrix gate rejects this reduced archive as expected.
 
 ## Verification commands
 
 1. Verify the frozen paper reference without rerunning experiments:
    `python tools/verify_paper_reference.py`
+   Verify the saved provenance/measurement audit:
+   `python tools/audit_paper_provenance.py --check`
+   Require historical completeness (currently exits 2 for missing inputs):
+   `python tools/audit_paper_provenance.py --check --require-complete`
 2. Run a bounded no-LLM smoke test:
    `python experiments/run_planB_experiments.py --mode quick --runs 1 --max-fes 500 --no-llm`
 3. For a distributed raw archive, require the complete matrix and actual LLM

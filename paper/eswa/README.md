@@ -59,6 +59,14 @@ digest remain the authoritative reproducibility materials. This directory is
 the manuscript source and does not contain generated auxiliary files,
 submission correspondence, API keys, or raw private run archives.
 
+It now includes a public, measured release-code verification archive under
+`verification/wsn_small_500fe/` and machine-readable evidence in `provenance/`.
+These 18 new bounded no-LLM trials are separate from the historical experiment
+matrix. [HISTORICAL_PROVENANCE_AUDIT.md](HISTORICAL_PROVENANCE_AUDIT.md) records
+exact source formulas, field contracts and missing historical records.
+Run `python tools/audit_paper_provenance.py --check` from the repository root
+to check the saved audit and recompute the new archive's summaries/FE checks.
+
 The `generated/` directory is committed so the TeX package builds without
 running Python. New execution archives contain measured convergence axes in
 `convergence.jsonl` and objective definitions in `objective_definitions.jsonl`.

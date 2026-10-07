@@ -1,0 +1,4242 @@
+{
+  "historical_provenance_status": "blocked_missing_generating_record",
+  "ready_for_complete_historical_replay": false,
+  "reference_sha256": "ef13c5f1b8fa43b6bc750c1572439258cf0911c4c89ee9a5a53ca2d846c3b894",
+  "repository_scope": {
+    "checked_repository": "ya-yu-zhang/Runtime-Semantic-Guidance-for-Adaptive-Evolutionary-Optimization-in-Applications",
+    "main_head": "cd49b4c3411721ef93770f6200266d412703d4de",
+    "main_history": [
+      {
+        "sha": "cd49b4c3411721ef93770f6200266d412703d4de",
+        "date": "2026-10-07T02:03:27Z",
+        "message": "Add public ESWA manuscript package",
+        "parents": [
+          "1a2a6c6d37c667bfbdce70ef3aa73323614baa73"
+        ]
+      },
+      {
+        "sha": "1a2a6c6d37c667bfbdce70ef3aa73323614baa73",
+        "date": "2026-10-06T02:10:03Z",
+        "message": "Publish ESWA reproducibility codebase",
+        "parents": []
+      }
+    ],
+    "main_tree_sha": "6678c3cedf4a3606e3dfdf7ee2e29ebb6ce0aba0",
+    "main_blob_count": 183,
+    "initial_root_has_parents": false,
+    "initial_reference_blob": "52be97b61c60aefffb879a334fbd7b5035f7c23e",
+    "current_reference_blob": "52be97b61c60aefffb879a334fbd7b5035f7c23e",
+    "published_result_files": [
+      {
+        "path": "results/planB/planB_results.json",
+        "sha": "52be97b61c60aefffb879a334fbd7b5035f7c23e",
+        "bytes": 47508
+      }
+    ],
+    "template_json_files": [
+      {
+        "path": "experiments/templates/s9_result_example/manifest.example.json",
+        "sha": "790cd48c4b52831893f8622b4f2879d802e25de6"
+      },
+      {
+        "path": "experiments/templates/s9_result_example/statistics.example.json",
+        "sha": "bfb3b2dea6e48de120fee67f6ee08e590d8681af"
+      }
+    ],
+    "release_count": 0,
+    "tag_ref_count": 0,
+    "workflow_run_count": 0,
+    "historical_run_archive_found": false,
+    "snapshot_scope": "main history and published tree; releases, tags and GitHub Actions",
+    "verification_source": {
+      "commit": "63023b9db6357e1a2e2c1bd360321c18fa3a8e80",
+      "tree": "b2e39eefbe9fad924b6fea7c6f482761dd0fe1b7",
+      "blob_count": 197
+    }
+  },
+  "release_wsn_definition": {
+    "source": "wsn/wsn_optimizer.py:ForestFireWSNOptimizer",
+    "verified_release_commit": "63023b9db6357e1a2e2c1bd360321c18fa3a8e80",
+    "formula": "J = -(10*C + 15*K + 3*B + 5*U + 25*R) + 2*close_pairs",
+    "benefit_range": [
+      0,
+      1
+    ],
+    "lower_bound": -58,
+    "historical_score_mapping": null
+  },
+  "release_summary_definition": {
+    "source": "experiments/unified_runner.py:run_benchmark_suite; experiments/run_planB_experiments.py:write_raw_archive",
+    "observation": "one final best objective value per completed independent run",
+    "mean": "arithmetic mean",
+    "std": "sample SD, ddof=1 for n>1",
+    "single_run_archive_std": "0 placeholder; not an estimate of sampling variability",
+    "best": "minimum",
+    "worst": "maximum",
+    "units": "the executable objective's units",
+    "historical_field_mapping": null
+  },
+  "historical_common_sample_hypothesis": {
+    "assumption": "mean/std/best/worst share one n-run objective sample and one reporting scale",
+    "n": 30,
+    "checked_rows": 252,
+    "incompatible_under_both_ddof_0_and_1": 80,
+    "interpretation": "Conditional field-contract diagnostic, not a correction of confirmed outcomes; original definitions are required.",
+    "rows": [
+      {
+        "suite": "cec2020",
+        "problem": "F1",
+        "arm": "SLIM-SACCCA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 35.942438693845105,
+          "sd_upper_bound": 135.24636187628536
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 36.55688386413719,
+          "sd_upper_bound": 137.55843297870308
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F1",
+        "arm": "MadDE",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 0.7838120028935052,
+          "sd_upper_bound": 2.039509746947613
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 0.7972114692930223,
+          "sd_upper_bound": 2.0743756870261363
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F1",
+        "arm": "LSHADE-RSP",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 46.41830880287157,
+          "sd_upper_bound": 166.71501830837465
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 47.21184164854171,
+          "sd_upper_bound": 169.5650541305761
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F1",
+        "arm": "LLaMEA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 630.8631911127768,
+          "sd_upper_bound": 2146.833127027999
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 641.6479585070015,
+          "sd_upper_bound": 2183.533787702738
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F1",
+        "arm": "DE",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 3934.4343469034316,
+          "sd_upper_bound": 12858.142277480516
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 4001.694507041094,
+          "sd_upper_bound": 13077.955504084957
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F1",
+        "arm": "GA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 17343928.819447655,
+          "sd_upper_bound": 57431743.72655528
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 17640427.71279693,
+          "sd_upper_bound": 58413554.05542085
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F1",
+        "arm": "PSO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 8936.93374701856,
+          "sd_upper_bound": 29317.89779941364
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 9089.712912195693,
+          "sd_upper_bound": 29819.09475100089
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F1",
+        "arm": "WOA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 980283.813237337,
+          "sd_upper_bound": 3639207.901073673
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 997042.0154197154,
+          "sd_upper_bound": 3701421.0897098253
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F1",
+        "arm": "GWO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 610008.8982915661,
+          "sd_upper_bound": 2306686.0468421145
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 620437.1562231748,
+          "sd_upper_bound": 2346119.4340125015
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F2",
+        "arm": "SLIM-SACCCA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 16.36138395798049,
+          "sd_upper_bound": 40.77680413896945
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 16.64108599595036,
+          "sd_upper_bound": 41.47389402139378
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F2",
+        "arm": "MadDE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 89.96024763740854,
+          "sd_upper_bound": 248.48426061809786
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 91.49814104942544,
+          "sd_upper_bound": 252.73216252400098
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F2",
+        "arm": "LSHADE-RSP",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 122.7828568391561,
+          "sd_upper_bound": 392.65422165084556
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 124.88186113939584,
+          "sd_upper_bound": 399.3667458661119
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F2",
+        "arm": "LLaMEA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 185.03922309247824,
+          "sd_upper_bound": 480.6389510809807
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 188.20251587603784,
+          "sd_upper_bound": 488.8555967199016
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F2",
+        "arm": "DE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 894.9991903346297,
+          "sd_upper_bound": 3171.049607203259
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 910.2994301041314,
+          "sd_upper_bound": 3225.259510223454
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F2",
+        "arm": "GA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 525.857391246669,
+          "sd_upper_bound": 2005.6482199599857
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 534.8470576704234,
+          "sd_upper_bound": 2039.9352885853646
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F2",
+        "arm": "PSO",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 1035.0383359988161,
+          "sd_upper_bound": 3854.794275243309
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 1052.7325807338161,
+          "sd_upper_bound": 3920.692968013381
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F2",
+        "arm": "WOA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 883.1563571467644,
+          "sd_upper_bound": 3027.7713070908144
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 898.2541406578902,
+          "sd_upper_bound": 3079.5318309728377
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F2",
+        "arm": "GWO",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 1295.7243186660758,
+          "sd_upper_bound": 3804.4116451837026
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 1317.8750568621101,
+          "sd_upper_bound": 3869.449034023609
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F3",
+        "arm": "SLIM-SACCCA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 15.625405667189266,
+          "sd_upper_bound": 53.87240200165369
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 15.89252596828623,
+          "sd_upper_bound": 54.79336447456509
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F3",
+        "arm": "MadDE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 22.589677247718118,
+          "sd_upper_bound": 80.95254736228905
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 22.975853550376577,
+          "sd_upper_bound": 82.33645183725496
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F3",
+        "arm": "LSHADE-RSP",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 38.56585385033278,
+          "sd_upper_bound": 110.7600652582525
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 39.22514697282714,
+          "sd_upper_bound": 112.65353686542043
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F3",
+        "arm": "LLaMEA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 19.61649092467336,
+          "sd_upper_bound": 45.85705148492688
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 19.951839847694774,
+          "sd_upper_bound": 46.640989493384104
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F3",
+        "arm": "DE",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 37.640686090030705,
+          "sd_upper_bound": 140.2157247886469
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 38.284163233345986,
+          "sd_upper_bound": 142.61274841938183
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F3",
+        "arm": "GA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 550.4867725672268,
+          "sd_upper_bound": 1643.146104213163
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 559.8974845557691,
+          "sd_upper_bound": 1671.2361065754935
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F3",
+        "arm": "PSO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 64.10909401080647,
+          "sd_upper_bound": 202.0861645246479
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 65.20505534838502,
+          "sd_upper_bound": 205.54087912631138
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F3",
+        "arm": "WOA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 70.51557909680903,
+          "sd_upper_bound": 178.36352522004532
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 71.72106093334907,
+          "sd_upper_bound": 181.41269524329408
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F3",
+        "arm": "GWO",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 88.85382090560245,
+          "sd_upper_bound": 294.7663085788136
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 90.3727996700232,
+          "sd_upper_bound": 299.8054139164849
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F4",
+        "arm": "SLIM-SACCCA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 0.8253799496997881,
+          "sd_upper_bound": 2.157986658872998
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 0.8394900307677099,
+          "sd_upper_bound": 2.1948779920235877
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F4",
+        "arm": "MadDE",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 2.466561344476319,
+          "sd_upper_bound": 7.234510287356689
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 2.508727840696904,
+          "sd_upper_bound": 7.358186088638807
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F4",
+        "arm": "LSHADE-RSP",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 0.9232206376928834,
+          "sd_upper_bound": 3.5745281937224553
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 0.939003330313613,
+          "sd_upper_bound": 3.6356356662402223
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F4",
+        "arm": "LLaMEA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 1.4498942796113627,
+          "sd_upper_bound": 3.839853972579022
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 1.4746805926695774,
+          "sd_upper_bound": 3.905497257058828
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F4",
+        "arm": "DE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 2.7260210415051276,
+          "sd_upper_bound": 9.940581059370214
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 2.7726230675205263,
+          "sd_upper_bound": 10.110517831714851
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F4",
+        "arm": "GA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 4.874205139501684,
+          "sd_upper_bound": 12.782393120874167
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 4.957530921385608,
+          "sd_upper_bound": 13.000911396297724
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F4",
+        "arm": "PSO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 4.8375095504443335,
+          "sd_upper_bound": 16.22731927183292
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 4.920208011860124,
+          "sd_upper_bound": 16.50472943974879
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F4",
+        "arm": "WOA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 3.7085907702965506,
+          "sd_upper_bound": 12.56513058766905
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 3.771990076804619,
+          "sd_upper_bound": 12.779934704591831
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F4",
+        "arm": "GWO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 4.329206548199282,
+          "sd_upper_bound": 15.42218525502739
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 4.40321543995524,
+          "sd_upper_bound": 15.68583145126961
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F5",
+        "arm": "SLIM-SACCCA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 241.77013056219735,
+          "sd_upper_bound": 499.0944139057663
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 245.90325269979647,
+          "sd_upper_bound": 507.6265603957782
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F5",
+        "arm": "MadDE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 352.5104097087034,
+          "sd_upper_bound": 1252.5905929942396
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 358.5366652048361,
+          "sd_upper_bound": 1274.0039491322138
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F5",
+        "arm": "LSHADE-RSP",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 347.1423757814927,
+          "sd_upper_bound": 983.4448427924651
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 353.0768633664764,
+          "sd_upper_bound": 1000.257083582514
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F5",
+        "arm": "LLaMEA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 268.36278812250396,
+          "sd_upper_bound": 932.9530746441224
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 272.95051853369137,
+          "sd_upper_bound": 948.9021457605016
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F5",
+        "arm": "DE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 38830.65930408161,
+          "sd_upper_bound": 107744.16002849964
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 39494.4793434474,
+          "sd_upper_bound": 109586.07396540859
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F5",
+        "arm": "GA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 50032.72648514813,
+          "sd_upper_bound": 186752.28562014183
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 50888.048724331886,
+          "sd_upper_bound": 189944.8636451815
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F5",
+        "arm": "PSO",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 50717.26202982584,
+          "sd_upper_bound": 106847.21905536439
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 51584.2865789976,
+          "sd_upper_bound": 108673.79955723089
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F5",
+        "arm": "WOA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 18654.101578777645,
+          "sd_upper_bound": 71344.67577045868
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 18972.998210106693,
+          "sd_upper_bound": 72564.33122641192
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F5",
+        "arm": "GWO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 14839.640458092603,
+          "sd_upper_bound": 45295.1579198294
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 15093.327902231096,
+          "sd_upper_bound": 46069.49021426613
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F6",
+        "arm": "SLIM-SACCCA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 119.41242858355464,
+          "sd_upper_bound": 390.6746204188529
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 121.4538145518523,
+          "sd_upper_bound": 397.35330284540635
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F6",
+        "arm": "MadDE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 255.75290024274517,
+          "sd_upper_bound": 897.0352307333258
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 260.1250613996691,
+          "sd_upper_bound": 912.3702771335113
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F6",
+        "arm": "LSHADE-RSP",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 335.25073966635335,
+          "sd_upper_bound": 1003.6370328504038
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 340.9819366944536,
+          "sd_upper_bound": 1020.7944642872087
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F6",
+        "arm": "LLaMEA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 149.94794730737993,
+          "sd_upper_bound": 505.6491072215901
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 152.51134576798603,
+          "sd_upper_bound": 514.2933078681093
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F6",
+        "arm": "DE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 142.75718906584007,
+          "sd_upper_bound": 518.2797609507281
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 145.1976596775629,
+          "sd_upper_bound": 527.1398858490102
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F6",
+        "arm": "GA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 1256.9168034014385,
+          "sd_upper_bound": 3773.6232719742256
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 1278.4041172113732,
+          "sd_upper_bound": 3838.1343257098047
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F6",
+        "arm": "PSO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 461.05095753208167,
+          "sd_upper_bound": 1734.7468081497977
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 468.93274141789914,
+          "sd_upper_bound": 1764.4027479436045
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F6",
+        "arm": "WOA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 617.0579662709432,
+          "sd_upper_bound": 2085.8828266943497
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 627.6067298202114,
+          "sd_upper_bound": 2121.5415264162757
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F6",
+        "arm": "GWO",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 886.9863824698305,
+          "sd_upper_bound": 3009.8249012862752
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 902.149641242162,
+          "sd_upper_bound": 3061.278626776997
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F7",
+        "arm": "SLIM-SACCCA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 373.23127212390807,
+          "sd_upper_bound": 807.1820421977552
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 379.6117560557838,
+          "sd_upper_bound": 820.9810253886161
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F7",
+        "arm": "MadDE",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 705.8452035251194,
+          "sd_upper_bound": 2267.8150990435593
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 717.9118075742797,
+          "sd_upper_bound": 2306.5839774324763
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F7",
+        "arm": "LSHADE-RSP",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 613.915021969318,
+          "sd_upper_bound": 1880.4634502827305
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 624.4100560829438,
+          "sd_upper_bound": 1912.6104532943789
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F7",
+        "arm": "LLaMEA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 468.1666383677778,
+          "sd_upper_bound": 1334.400617239432
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 476.17006663504844,
+          "sd_upper_bound": 1357.2125366387118
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F7",
+        "arm": "DE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 15339.01807490625,
+          "sd_upper_bound": 58828.60099492459
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 15601.242506960803,
+          "sd_upper_bound": 59834.2909555939
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F7",
+        "arm": "GA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 172172.14977578007,
+          "sd_upper_bound": 559374.6124818703
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 175115.47665433853,
+          "sd_upper_bound": 568937.2643639852
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F7",
+        "arm": "PSO",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 19120.937641370074,
+          "sd_upper_bound": 46358.28589615924
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 19447.814954433637,
+          "sd_upper_bound": 47150.792634907404
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F7",
+        "arm": "WOA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 34064.21616637071,
+          "sd_upper_bound": 116867.61984747072
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 34646.55264279895,
+          "sd_upper_bound": 118865.50166040142
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F7",
+        "arm": "GWO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 22256.430895652313,
+          "sd_upper_bound": 83019.41264255767
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 22636.91026680069,
+          "sd_upper_bound": 84438.65070743169
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F8",
+        "arm": "SLIM-SACCCA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 187.11011579750235,
+          "sd_upper_bound": 653.3023095100175
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 190.30881102082498,
+          "sd_upper_bound": 664.4706793648944
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F8",
+        "arm": "MadDE",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 534.8337059185935,
+          "sd_upper_bound": 1353.7504677125758
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 543.9768247344955,
+          "sd_upper_bound": 1376.8931777482499
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F8",
+        "arm": "LSHADE-RSP",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 224.15236797917652,
+          "sd_upper_bound": 827.7887141093179
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 227.98430996529237,
+          "sd_upper_bound": 841.9399736200941
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F8",
+        "arm": "LLaMEA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 534.5912490665014,
+          "sd_upper_bound": 1174.6844059172738
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 543.7302230205859,
+          "sd_upper_bound": 1194.7659358874953
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F8",
+        "arm": "DE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 1300.9605149884828,
+          "sd_upper_bound": 4025.244308919862
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 1323.2007672981365,
+          "sd_upper_bound": 4094.0568885538937
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F8",
+        "arm": "GA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 515.5129081975927,
+          "sd_upper_bound": 1815.9053175503975
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 524.3257330413193,
+          "sd_upper_bound": 1846.9486827928242
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F8",
+        "arm": "PSO",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 1258.0183886243674,
+          "sd_upper_bound": 3497.6025310957884
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 1279.524534315067,
+          "sd_upper_bound": 3557.394939761737
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F8",
+        "arm": "WOA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 1204.9209477527866,
+          "sd_upper_bound": 3340.1623773644906
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 1225.5193791290428,
+          "sd_upper_bound": 3397.2633063872727
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F8",
+        "arm": "GWO",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 1523.2129598322551,
+          "sd_upper_bound": 3010.463517846726
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 1549.2526744567256,
+          "sd_upper_bound": 3061.928160650672
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F9",
+        "arm": "SLIM-SACCCA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 21.837093571348202,
+          "sd_upper_bound": 72.71489647221449
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 22.210404263825758,
+          "sd_upper_bound": 73.9579762010614
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F9",
+        "arm": "MadDE",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 57.04396119344163,
+          "sd_upper_bound": 130.5299282515774
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 58.01914228085187,
+          "sd_upper_bound": 132.76137071645636
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F9",
+        "arm": "LSHADE-RSP",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 32.031790714359694,
+          "sd_upper_bound": 110.99782502913949
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 32.57938235854091,
+          "sd_upper_bound": 112.895361200322
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F9",
+        "arm": "LLaMEA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 86.14375057494043,
+          "sd_upper_bound": 237.05954786378334
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 87.61639999482196,
+          "sd_upper_bound": 241.1121413869232
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F9",
+        "arm": "DE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 18.376864414384265,
+          "sd_upper_bound": 55.745694304517464
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 18.69102160557298,
+          "sd_upper_bound": 56.69868118784365
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F9",
+        "arm": "GA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 184.78018760101676,
+          "sd_upper_bound": 518.2176190840581
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 187.93905210668407,
+          "sd_upper_bound": 527.0766816512564
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F9",
+        "arm": "PSO",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 119.54052398126007,
+          "sd_upper_bound": 372.0926850759055
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 121.58409977310106,
+          "sd_upper_bound": 378.45370457136494
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F9",
+        "arm": "WOA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 117.4683813557945,
+          "sd_upper_bound": 336.4458875203223
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 119.47653334016324,
+          "sd_upper_bound": 342.19751590626424
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F9",
+        "arm": "GWO",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 98.14688840458426,
+          "sd_upper_bound": 293.3020325300616
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 99.82473453163963,
+          "sd_upper_bound": 298.31610569465767
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F10",
+        "arm": "SLIM-SACCCA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 42.53673363555442,
+          "sd_upper_bound": 136.00894580257247
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 43.263909962263796,
+          "sd_upper_bound": 138.3340534719978
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F10",
+        "arm": "MadDE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 25.838131109542836,
+          "sd_upper_bound": 99.95390845944254
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 26.27984056072571,
+          "sd_upper_bound": 101.66264605590504
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F10",
+        "arm": "LSHADE-RSP",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 29.55109488921592,
+          "sd_upper_bound": 114.32606136209766
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 30.056278404619157,
+          "sd_upper_bound": 116.28049458352754
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F10",
+        "arm": "LLaMEA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 26.698924366465437,
+          "sd_upper_bound": 103.3089982982263
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 27.15534929824887,
+          "sd_upper_bound": 105.0750920124775
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F10",
+        "arm": "DE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 40.9375952973865,
+          "sd_upper_bound": 156.62861784697537
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 41.637433945735054,
+          "sd_upper_bound": 159.30622407690768
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F10",
+        "arm": "GA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 32.09991803792453,
+          "sd_upper_bound": 123.84284663860714
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 32.64867433610394,
+          "sd_upper_bound": 125.959971735223
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F10",
+        "arm": "PSO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 35.74185648312243,
+          "sd_upper_bound": 134.91514121781654
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 36.35287264928726,
+          "sd_upper_bound": 137.22155001847364
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F10",
+        "arm": "WOA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 43.442790543993205,
+          "sd_upper_bound": 165.9528505477606
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 44.18545614498756,
+          "sd_upper_bound": 168.78985691741292
+        }
+      },
+      {
+        "suite": "cec2020",
+        "problem": "F10",
+        "arm": "GWO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 37.3087416160929,
+          "sd_upper_bound": 138.39520703813758
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 37.94654408383723,
+          "sd_upper_bound": 140.76110845291052
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F1",
+        "arm": "SLIM-SACCCA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 0.007864000171931763,
+          "sd_upper_bound": 0.02719018673800251
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 0.00799843726358206,
+          "sd_upper_bound": 0.027655009925511113
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F1",
+        "arm": "MadDE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 0.16264106931808686,
+          "sd_upper_bound": 0.6278669403925665
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 0.1654214599416856,
+          "sd_upper_bound": 0.6386004861153932
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F1",
+        "arm": "LSHADE-RSP",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 0.2623004085956804,
+          "sd_upper_bound": 0.9085870331127517
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 0.26678450108033575,
+          "sd_upper_bound": 0.9241195605253045
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F1",
+        "arm": "LLaMEA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 0.11067913880096145,
+          "sd_upper_bound": 0.3736571679797641
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 0.11257122694967085,
+          "sd_upper_bound": 0.3800449327100828
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F1",
+        "arm": "DE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 0.014358006819894038,
+          "sd_upper_bound": 0.05082315715810205
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 0.014603460613963263,
+          "sd_upper_bound": 0.05169199201154062
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F1",
+        "arm": "GA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 21.188194056816737,
+          "sd_upper_bound": 69.62234609056173
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 21.550411646344184,
+          "sd_upper_bound": 70.81255788070037
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F1",
+        "arm": "PSO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 0.5446189691107326,
+          "sd_upper_bound": 2.1056268983108644
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 0.5539293695003659,
+          "sd_upper_bound": 2.1416231279803264
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F1",
+        "arm": "WOA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 5.104639909636779,
+          "sd_upper_bound": 17.2125108850542
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 5.191905032776397,
+          "sd_upper_bound": 17.50676315524678
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F1",
+        "arm": "GWO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 4.183542939614111,
+          "sd_upper_bound": 13.775723001894525
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 4.255061674774272,
+          "sd_upper_bound": 14.011222505361586
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F2",
+        "arm": "SLIM-SACCCA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 26.755158668653056,
+          "sd_upper_bound": 89.89186244638063
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 27.212544940196384,
+          "sd_upper_bound": 91.42858679608919
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F2",
+        "arm": "MadDE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 25.918510012504846,
+          "sd_upper_bound": 75.71246607489509
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 26.361593561565137,
+          "sd_upper_bound": 77.00679002177266
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F2",
+        "arm": "LSHADE-RSP",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 17.125719145292898,
+          "sd_upper_bound": 65.88689601489997
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 17.418487688524937,
+          "sd_upper_bound": 67.01324933184462
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F2",
+        "arm": "LLaMEA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 24.60502435634272,
+          "sd_upper_bound": 59.19901724600624
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 25.02565353260568,
+          "sd_upper_bound": 60.211039567103654
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F2",
+        "arm": "DE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 17.055621741622847,
+          "sd_upper_bound": 51.39244789700202
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 17.347191951834084,
+          "sd_upper_bound": 52.27101492103671
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F2",
+        "arm": "GA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 31.80860776687736,
+          "sd_upper_bound": 108.60291207170822
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 32.35238404156347,
+          "sd_upper_bound": 110.45950659414792
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F2",
+        "arm": "PSO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 25.36344357215394,
+          "sd_upper_bound": 82.92039427225
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 25.797038118635133,
+          "sd_upper_bound": 84.33793959279122
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F2",
+        "arm": "WOA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 29.740445069721027,
+          "sd_upper_bound": 68.32638790780327
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 30.248865574825942,
+          "sd_upper_bound": 69.49444496177948
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F2",
+        "arm": "GWO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 29.56112847035244,
+          "sd_upper_bound": 73.81450026299598
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 30.066483512388096,
+          "sd_upper_bound": 75.07637799951942
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F3",
+        "arm": "SLIM-SACCCA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 25.704824724940924,
+          "sd_upper_bound": 80.821616664885
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 26.144255269428417,
+          "sd_upper_bound": 82.203282846135
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F3",
+        "arm": "MadDE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 52.66329000383602,
+          "sd_upper_bound": 132.92734270594582
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 53.56358239829978,
+          "sd_upper_bound": 135.1997695832967
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F3",
+        "arm": "LSHADE-RSP",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 48.0155179326648,
+          "sd_upper_bound": 156.89023575196717
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 48.83635547638582,
+          "sd_upper_bound": 159.57231440681068
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F3",
+        "arm": "LLaMEA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 34.83119757247055,
+          "sd_upper_bound": 83.879029274532
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 35.42664579194707,
+          "sd_upper_bound": 85.31296270530254
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F3",
+        "arm": "DE",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 40.816803767484714,
+          "sd_upper_bound": 116.96520466204159
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 41.514577453775665,
+          "sd_upper_bound": 118.96475471230359
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F3",
+        "arm": "GA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 44.567575767912786,
+          "sd_upper_bound": 141.83460489349966
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 45.32946985961531,
+          "sd_upper_bound": 144.25930369313957
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F3",
+        "arm": "PSO",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 49.43126328300318,
+          "sd_upper_bound": 183.13110389972337
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 50.27630335511379,
+          "sd_upper_bound": 186.2617768982896
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F3",
+        "arm": "WOA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 42.90266335866568,
+          "sd_upper_bound": 119.06186259521043
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 43.63609534746152,
+          "sd_upper_bound": 121.09725554839184
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F3",
+        "arm": "GWO",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 69.54599158965429,
+          "sd_upper_bound": 207.30227643154254
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 70.7348980800966,
+          "sd_upper_bound": 210.8461617986122
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F4",
+        "arm": "SLIM-SACCCA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 54.230351922570414,
+          "sd_upper_bound": 166.3446040615483
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 55.15743364081147,
+          "sd_upper_bound": 169.1883075575849
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F4",
+        "arm": "MadDE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 111.26975717569577,
+          "sd_upper_bound": 357.73618052897217
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 113.17194209638363,
+          "sd_upper_bound": 363.85177191210244
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F4",
+        "arm": "LSHADE-RSP",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 81.5999131501078,
+          "sd_upper_bound": 299.8219828372987
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 82.99488450857389,
+          "sd_upper_bound": 304.94751621779585
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F4",
+        "arm": "LLaMEA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 90.75826508479814,
+          "sd_upper_bound": 306.31237403649766
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 92.30980080891673,
+          "sd_upper_bound": 311.5488623123936
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F4",
+        "arm": "DE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 103.25846393296732,
+          "sd_upper_bound": 344.0086238302391
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 105.02369374933636,
+          "sd_upper_bound": 349.889539125158
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F4",
+        "arm": "GA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 66.04523388125985,
+          "sd_upper_bound": 238.9786237060103
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 67.17429402447435,
+          "sd_upper_bound": 243.0640243208649
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F4",
+        "arm": "PSO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 116.24134393430104,
+          "sd_upper_bound": 351.88666371256573
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 118.2285194005257,
+          "sd_upper_bound": 357.9022561115703
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F4",
+        "arm": "WOA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 91.25599705464525,
+          "sd_upper_bound": 292.5135411561023
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 92.81604163392467,
+          "sd_upper_bound": 297.51413485925525
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F4",
+        "arm": "GWO",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 84.7814754542642,
+          "sd_upper_bound": 275.876367424267
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 86.23083643299019,
+          "sd_upper_bound": 280.59254439282074
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F5",
+        "arm": "SLIM-SACCCA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 22.439599581241097,
+          "sd_upper_bound": 57.456047181531396
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 22.82321026785661,
+          "sd_upper_bound": 58.43827298416765
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F5",
+        "arm": "MadDE",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 25.569772956212024,
+          "sd_upper_bound": 90.93170835239262
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 26.006894756216656,
+          "sd_upper_bound": 92.48620913347358
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F5",
+        "arm": "LSHADE-RSP",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 23.73906440432714,
+          "sd_upper_bound": 90.16385119917545
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 24.14488977401719,
+          "sd_upper_bound": 91.70522526608748
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F5",
+        "arm": "LLaMEA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 25.445362869810047,
+          "sd_upper_bound": 61.60478388427438
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 25.880357847609417,
+          "sd_upper_bound": 62.657933400560886
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F5",
+        "arm": "DE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 57.24107362728013,
+          "sd_upper_bound": 191.94897987409328
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 58.219624402095505,
+          "sd_upper_bound": 195.23039671480217
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F5",
+        "arm": "GA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 84.41425116081402,
+          "sd_upper_bound": 322.1282354833519
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 85.85733434644291,
+          "sd_upper_bound": 327.6350999505466
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F5",
+        "arm": "PSO",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 69.77038132631438,
+          "sd_upper_bound": 211.52236852751253
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 70.96312381662104,
+          "sd_upper_bound": 215.13839744690605
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F5",
+        "arm": "WOA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 58.43800156671408,
+          "sd_upper_bound": 212.2249668752955
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 59.437014130386835,
+          "sd_upper_bound": 215.85300689290995
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F5",
+        "arm": "GWO",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 79.77428809575981,
+          "sd_upper_bound": 191.61001620669163
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 81.1380499276002,
+          "sd_upper_bound": 194.88563837692436
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F6",
+        "arm": "SLIM-SACCCA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 254.68829972875136,
+          "sd_upper_bound": 924.1032290795711
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 259.04226126795635,
+          "sd_upper_bound": 939.9010098254975
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F6",
+        "arm": "MadDE",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 461.15552330817246,
+          "sd_upper_bound": 1464.3171512743932
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 469.03909477264153,
+          "sd_upper_bound": 1489.3500270077388
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F6",
+        "arm": "LSHADE-RSP",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 380.3038295545647,
+          "sd_upper_bound": 1281.765211016271
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 386.80522066226945,
+          "sd_upper_bound": 1303.67731470144
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F6",
+        "arm": "LLaMEA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 757.6264538911136,
+          "sd_upper_bound": 2900.7622842779724
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 770.5782716418282,
+          "sd_upper_bound": 2950.3515564729405
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F6",
+        "arm": "DE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 9424.065424518098,
+          "sd_upper_bound": 31185.627569733657
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 9585.172230150722,
+          "sd_upper_bound": 31718.753838821012
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F6",
+        "arm": "GA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 14635.577776315191,
+          "sd_upper_bound": 50682.84418661714
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 14885.77671678472,
+          "sd_upper_bound": 51549.28035396786
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F6",
+        "arm": "PSO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 10904.579730098412,
+          "sd_upper_bound": 38745.80429717282
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 11090.9963059545,
+          "sd_upper_bound": 39408.17371852088
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F6",
+        "arm": "WOA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 20308.597713096002,
+          "sd_upper_bound": 71218.9848329398
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 20655.778378451178,
+          "sd_upper_bound": 72436.49157021077
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F6",
+        "arm": "GWO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 15383.215487688636,
+          "sd_upper_bound": 56644.89588430628
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 15646.195485804104,
+          "sd_upper_bound": 57613.25484832311
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F7",
+        "arm": "SLIM-SACCCA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 222.6797324486182,
+          "sd_upper_bound": 563.1163841496472
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 226.4864993541821,
+          "sd_upper_bound": 572.7430025741878
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F7",
+        "arm": "MadDE",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 291.42089034444075,
+          "sd_upper_bound": 943.004174034546
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 296.4028049028712,
+          "sd_upper_bound": 959.1250712623691
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F7",
+        "arm": "LSHADE-RSP",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 242.1992619924863,
+          "sd_upper_bound": 650.7257328419597
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 246.33972024149975,
+          "sd_upper_bound": 661.8500554605579
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F7",
+        "arm": "LLaMEA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 312.0950225471553,
+          "sd_upper_bound": 863.3200556078979
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 317.4303666764099,
+          "sd_upper_bound": 878.0787324774061
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F7",
+        "arm": "DE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 256.1300621092112,
+          "sd_upper_bound": 750.3653644126348
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 260.5086709445813,
+          "sd_upper_bound": 763.1930519840059
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F7",
+        "arm": "GA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 227.6351027617079,
+          "sd_upper_bound": 625.5879741683164
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 231.52658298853032,
+          "sd_upper_bound": 636.2825603814205
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F7",
+        "arm": "PSO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 214.69648374716436,
+          "sd_upper_bound": 637.9795630894466
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 218.36677497700595,
+          "sd_upper_bound": 648.885986680356
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F7",
+        "arm": "WOA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 262.93117436531367,
+          "sd_upper_bound": 896.132296597918
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 267.4260499519182,
+          "sd_upper_bound": 911.4519071084212
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F7",
+        "arm": "GWO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 250.21221279406123,
+          "sd_upper_bound": 783.7145854371662
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 254.48965448378536,
+          "sd_upper_bound": 797.1123864603838
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F8",
+        "arm": "SLIM-SACCCA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 223.26339594889475,
+          "sd_upper_bound": 846.0969769966323
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 227.08014073108174,
+          "sd_upper_bound": 860.5612209379692
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F8",
+        "arm": "MadDE",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 277.3562223003174,
+          "sd_upper_bound": 950.7616951318681
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 282.09769776597835,
+          "sd_upper_bound": 967.0152091643629
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F8",
+        "arm": "LSHADE-RSP",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 313.73936600896997,
+          "sd_upper_bound": 1059.0476041232625
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 319.10282060972094,
+          "sd_upper_bound": 1077.1522934295665
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F8",
+        "arm": "LLaMEA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 264.911124636991,
+          "sd_upper_bound": 984.8602323525687
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 269.439847979231,
+          "sd_upper_bound": 1001.6966695886822
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F8",
+        "arm": "DE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 200.02569060211596,
+          "sd_upper_bound": 731.991121910027
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 203.4451808757644,
+          "sd_upper_bound": 744.504697112461
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F8",
+        "arm": "GA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 319.7394357102562,
+          "sd_upper_bound": 823.0046522311626
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 325.20546303515573,
+          "sd_upper_bound": 837.0741269821331
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F8",
+        "arm": "PSO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 322.04137211431816,
+          "sd_upper_bound": 807.3608352750423
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 327.54675163003157,
+          "sd_upper_bound": 821.1628749792287
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F8",
+        "arm": "WOA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 290.61664776038947,
+          "sd_upper_bound": 1098.3635857848544
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 295.5848135864169,
+          "sd_upper_bound": 1117.1403918401923
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F8",
+        "arm": "GWO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 374.20595684946164,
+          "sd_upper_bound": 888.1438071943729
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 380.6031032656856,
+          "sd_upper_bound": 903.326852438013
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F9",
+        "arm": "SLIM-SACCCA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 79.55489838987388,
+          "sd_upper_bound": 230.0272701390493
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 80.91490969865318,
+          "sd_upper_bound": 233.95964507822157
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F9",
+        "arm": "MadDE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 100.13357616330049,
+          "sd_upper_bound": 377.4920089955557
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 101.84538522505318,
+          "sd_upper_bound": 383.9453313125774
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F9",
+        "arm": "LSHADE-RSP",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 104.11580578196636,
+          "sd_upper_bound": 393.49151905889937
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 105.8956920762359,
+          "sd_upper_bound": 400.2183570872283
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F9",
+        "arm": "LLaMEA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 127.7044873624992,
+          "sd_upper_bound": 473.3959705602698
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 129.88762819367358,
+          "sd_upper_bound": 481.4887955971058
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F9",
+        "arm": "DE",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 374.7355271607896,
+          "sd_upper_bound": 1317.9298142345972
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 381.14172671675453,
+          "sd_upper_bound": 1340.460161049352
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F9",
+        "arm": "GA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 347.1629766016533,
+          "sd_upper_bound": 1157.3439668169651
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 353.09781636291973,
+          "sd_upper_bound": 1177.1290575514774
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F9",
+        "arm": "PSO",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 185.14976959939378,
+          "sd_upper_bound": 651.8080185032089
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 188.31495220372614,
+          "sd_upper_bound": 662.9508430716357
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F9",
+        "arm": "WOA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 293.8354734968692,
+          "sd_upper_bound": 1099.9839351558796
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 298.85866597105036,
+          "sd_upper_bound": 1118.7884414976031
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F9",
+        "arm": "GWO",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 331.2070638213792,
+          "sd_upper_bound": 1069.8528214432995
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 336.8691331780286,
+          "sd_upper_bound": 1088.1422286996794
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F10",
+        "arm": "SLIM-SACCCA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 130.1323908672644,
+          "sd_upper_bound": 342.2554877606132
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 132.35703732901507,
+          "sd_upper_bound": 348.1064327466162
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F10",
+        "arm": "MadDE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 231.26413823603028,
+          "sd_upper_bound": 895.4298753841624
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 235.21765775125516,
+          "sd_upper_bound": 910.7374778245962
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F10",
+        "arm": "LSHADE-RSP",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 191.62810301641193,
+          "sd_upper_bound": 500.70140330434475
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 194.90403438527676,
+          "sd_upper_bound": 509.26102168860064
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F10",
+        "arm": "LLaMEA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 265.4904397368825,
+          "sd_upper_bound": 726.1332008392058
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 270.02906661873027,
+          "sd_upper_bound": 738.5466333846382
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F10",
+        "arm": "DE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 245.00758452515592,
+          "sd_upper_bound": 715.5687769704318
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 249.1960517651986,
+          "sd_upper_bound": 727.8016079913439
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F10",
+        "arm": "GA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 113.15956630370891,
+          "sd_upper_bound": 435.2855293309649
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 115.0940579941564,
+          "sd_upper_bound": 442.7268466403896
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F10",
+        "arm": "PSO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 241.75427044644383,
+          "sd_upper_bound": 848.7071204656366
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 245.88712145131294,
+          "sd_upper_bound": 863.2159854762882
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F10",
+        "arm": "WOA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 235.9453704751288,
+          "sd_upper_bound": 780.5320114932472
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 239.97891685121394,
+          "sd_upper_bound": 793.8754056019648
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F10",
+        "arm": "GWO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 217.23608486209864,
+          "sd_upper_bound": 740.9485864315271
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 220.94979122169343,
+          "sd_upper_bound": 753.6152917779722
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F11",
+        "arm": "SLIM-SACCCA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 72.71016288925539,
+          "sd_upper_bound": 219.74669260678687
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 73.95316169629251,
+          "sd_upper_bound": 223.5033184470647
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F11",
+        "arm": "MadDE",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 141.19200237303417,
+          "sd_upper_bound": 468.07318056862965
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 143.605715718446,
+          "sd_upper_bound": 476.07501115095187
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F11",
+        "arm": "LSHADE-RSP",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 141.1100059205491,
+          "sd_upper_bound": 451.0605849409434
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 143.52231751566123,
+          "sd_upper_bound": 458.77158085546233
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F11",
+        "arm": "LLaMEA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 139.52971494108795,
+          "sd_upper_bound": 404.82529305863795
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 141.91501105825054,
+          "sd_upper_bound": 411.7458848484921
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F11",
+        "arm": "DE",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 396.844080056653,
+          "sd_upper_bound": 1025.1688240850392
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 403.62823097158724,
+          "sd_upper_bound": 1042.694346992892
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F11",
+        "arm": "GA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 453.47071496831774,
+          "sd_upper_bound": 1473.687848827563
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 461.22291267127713,
+          "sd_upper_bound": 1498.8809190291486
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F11",
+        "arm": "PSO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 244.57212828028125,
+          "sd_upper_bound": 857.3308588354658
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 248.75315128458865,
+          "sd_upper_bound": 871.9871488563215
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F11",
+        "arm": "WOA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 259.30627690903304,
+          "sd_upper_bound": 891.2341405613734
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 263.7391839477105,
+          "sd_upper_bound": 906.47001584329
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F11",
+        "arm": "GWO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 181.19423724282439,
+          "sd_upper_bound": 599.1872200736123
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 184.29179901115475,
+          "sd_upper_bound": 609.4304786518906
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F12",
+        "arm": "SLIM-SACCCA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 281.61648520711367,
+          "sd_upper_bound": 790.1015464553465
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 286.43079095537036,
+          "sd_upper_bound": 803.608534208599
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F12",
+        "arm": "MadDE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 268.3453005168628,
+          "sd_upper_bound": 841.9680679393557
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 272.9327319729648,
+          "sd_upper_bound": 856.361727125706
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F12",
+        "arm": "LSHADE-RSP",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 286.166956044536,
+          "sd_upper_bound": 929.3657847835225
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 291.05905325409077,
+          "sd_upper_bound": 945.253530263429
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F12",
+        "arm": "LLaMEA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 221.50737252180053,
+          "sd_upper_bound": 744.9706570651912
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 225.29409763495812,
+          "sd_upper_bound": 757.7061207364811
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F12",
+        "arm": "DE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 473.8162186036479,
+          "sd_upper_bound": 1523.331012245118
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 481.91622788812987,
+          "sd_upper_bound": 1549.3727450057406
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F12",
+        "arm": "GA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 496.7591376521829,
+          "sd_upper_bound": 1664.9809084790184
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 505.2513619981374,
+          "sd_upper_bound": 1693.4441823975644
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F12",
+        "arm": "PSO",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 379.20880581465633,
+          "sd_upper_bound": 1218.9400684439606
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 385.6914772118241,
+          "sd_upper_bound": 1239.7781602693535
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F12",
+        "arm": "WOA",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 478.9330662144465,
+          "sd_upper_bound": 1637.1947971381176
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 487.12054931583776,
+          "sd_upper_bound": 1665.183060385851
+        }
+      },
+      {
+        "suite": "cec2022",
+        "problem": "F12",
+        "arm": "GWO",
+        "ddof_0": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 448.6625452984072,
+          "sd_upper_bound": 1484.7296693100748
+        },
+        "ddof_1": {
+          "violations": [
+            "sd_below_extrema_lower_bound"
+          ],
+          "sd_lower_bound": 456.33254611270286,
+          "sd_upper_bound": 1510.1115022532347
+        }
+      },
+      {
+        "suite": "uav",
+        "problem": "small",
+        "arm": "SLIM-SACCCA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 220.5992940223084,
+          "sd_upper_bound": 793.6304444652731
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 224.3704953015656,
+          "sd_upper_bound": 807.197759631396
+        }
+      },
+      {
+        "suite": "uav",
+        "problem": "small",
+        "arm": "MadDE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 175.32187163986848,
+          "sd_upper_bound": 662.5182193131415
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 178.31904381823082,
+          "sd_upper_bound": 673.8441375001337
+        }
+      },
+      {
+        "suite": "uav",
+        "problem": "small",
+        "arm": "LSHADE-RSP",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 214.16151783320484,
+          "sd_upper_bound": 765.7099661775904
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 217.8226636841003,
+          "sd_upper_bound": 778.7999736356238
+        }
+      },
+      {
+        "suite": "uav",
+        "problem": "small",
+        "arm": "LLaMEA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 243.96798574349012,
+          "sd_upper_bound": 890.54466959696
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 248.13868077681423,
+          "sd_upper_bound": 905.7687581966276
+        }
+      },
+      {
+        "suite": "uav",
+        "problem": "small",
+        "arm": "GA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 166.22898374005132,
+          "sd_upper_bound": 604.735913134157
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 169.07071067715887,
+          "sd_upper_bound": 615.0740280376149
+        }
+      },
+      {
+        "suite": "uav",
+        "problem": "small",
+        "arm": "DE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 183.82471527905523,
+          "sd_upper_bound": 675.0862351427634
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 186.96724574132114,
+          "sd_upper_bound": 686.6270067706265
+        }
+      },
+      {
+        "suite": "uav",
+        "problem": "small",
+        "arm": "PSO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 210.54219739346541,
+          "sd_upper_bound": 763.5795699678795
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 214.14147003695615,
+          "sd_upper_bound": 776.6331577585381
+        }
+      },
+      {
+        "suite": "uav",
+        "problem": "small",
+        "arm": "WOA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 178.36916068261135,
+          "sd_upper_bound": 676.6310534911565
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 181.41842704553216,
+          "sd_upper_bound": 688.1982341832803
+        }
+      },
+      {
+        "suite": "uav",
+        "problem": "small",
+        "arm": "GWO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 197.7231610233755,
+          "sd_upper_bound": 745.4395206588117
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 201.10328896573745,
+          "sd_upper_bound": 758.182999672997
+        }
+      },
+      {
+        "suite": "uav",
+        "problem": "medium",
+        "arm": "SLIM-SACCCA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 607.7622249308123,
+          "sd_upper_bound": 2263.307679550747
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 618.1520754074485,
+          "sd_upper_bound": 2301.9995024520986
+        }
+      },
+      {
+        "suite": "uav",
+        "problem": "medium",
+        "arm": "GA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 241.03913340750594,
+          "sd_upper_bound": 901.205674818844
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 245.1597589620261,
+          "sd_upper_bound": 916.6120160259331
+        }
+      },
+      {
+        "suite": "uav",
+        "problem": "medium",
+        "arm": "MadDE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 410.6143906270822,
+          "sd_upper_bound": 1545.5315909850576
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 417.63394851858504,
+          "sd_upper_bound": 1571.95284830996
+        }
+      },
+      {
+        "suite": "uav",
+        "problem": "medium",
+        "arm": "LSHADE-RSP",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 380.7360221546346,
+          "sd_upper_bound": 1439.1146009125982
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 387.2448017052331,
+          "sd_upper_bound": 1463.7166326099907
+        }
+      },
+      {
+        "suite": "uav",
+        "problem": "medium",
+        "arm": "LLaMEA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 407.25882879005934,
+          "sd_upper_bound": 1553.9407429872933
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 414.2210224948431,
+          "sd_upper_bound": 1580.505756913634
+        }
+      },
+      {
+        "suite": "uav",
+        "problem": "medium",
+        "arm": "DE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 391.23191196848853,
+          "sd_upper_bound": 1493.1877232279253
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 397.9201214364327,
+          "sd_upper_bound": 1518.714148763262
+        }
+      },
+      {
+        "suite": "uav",
+        "problem": "medium",
+        "arm": "PSO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 498.2108113960889,
+          "sd_upper_bound": 1811.2892911281492
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 506.72785247549825,
+          "sd_upper_bound": 1842.2537442198104
+        }
+      },
+      {
+        "suite": "uav",
+        "problem": "medium",
+        "arm": "WOA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 490.24696767752954,
+          "sd_upper_bound": 1859.8075507202811
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 498.6278648143558,
+          "sd_upper_bound": 1891.6014358527477
+        }
+      },
+      {
+        "suite": "uav",
+        "problem": "medium",
+        "arm": "GWO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 478.80386906289357,
+          "sd_upper_bound": 1746.3531388390174
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 486.989143505978,
+          "sd_upper_bound": 1776.2074918205753
+        }
+      },
+      {
+        "suite": "uav",
+        "problem": "large",
+        "arm": "SLIM-SACCCA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 780.7606603689708,
+          "sd_upper_bound": 2895.5133636178657
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 794.1079632886228,
+          "sd_upper_bound": 2945.0129041734112
+        }
+      },
+      {
+        "suite": "uav",
+        "problem": "large",
+        "arm": "MadDE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 669.6088315690307,
+          "sd_upper_bound": 2558.0754197063143
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 681.0559655837011,
+          "sd_upper_bound": 2601.8063724185076
+        }
+      },
+      {
+        "suite": "uav",
+        "problem": "large",
+        "arm": "LSHADE-RSP",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 660.4941209735922,
+          "sd_upper_bound": 2503.7820957359368
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 671.7854366824519,
+          "sd_upper_bound": 2546.584890206647
+        }
+      },
+      {
+        "suite": "uav",
+        "problem": "large",
+        "arm": "GA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 504.13575876452467,
+          "sd_upper_bound": 1934.5339064550194
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 512.7540883326138,
+          "sd_upper_bound": 1967.6052577262153
+        }
+      },
+      {
+        "suite": "uav",
+        "problem": "large",
+        "arm": "LLaMEA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 731.3037209247625,
+          "sd_upper_bound": 2763.3349226257196
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 743.8055448317697,
+          "sd_upper_bound": 2810.5748389700047
+        }
+      },
+      {
+        "suite": "uav",
+        "problem": "large",
+        "arm": "DE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 898.7197444106445,
+          "sd_upper_bound": 3325.468121285305
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 914.0835880024213,
+          "sd_upper_bound": 3382.3178482470416
+        }
+      },
+      {
+        "suite": "uav",
+        "problem": "large",
+        "arm": "PSO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 913.6700690159562,
+          "sd_upper_bound": 3485.2787844809686
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 929.2894922256404,
+          "sd_upper_bound": 3544.860515550667
+        }
+      },
+      {
+        "suite": "uav",
+        "problem": "large",
+        "arm": "WOA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 1049.6506092963514,
+          "sd_upper_bound": 3903.5374958896973
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 1067.5946545758036,
+          "sd_upper_bound": 3970.2694664672595
+        }
+      },
+      {
+        "suite": "uav",
+        "problem": "large",
+        "arm": "GWO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 1101.0838682349124,
+          "sd_upper_bound": 4067.1341032426944
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 1119.907178213579,
+          "sd_upper_bound": 4136.662799610636
+        }
+      },
+      {
+        "suite": "wsn",
+        "problem": "small",
+        "arm": "SLIM-SACCCA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 6.207358387502131,
+          "sd_upper_bound": 21.57868305814157
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 6.313474764689579,
+          "sd_upper_bound": 21.947576156889745
+        }
+      },
+      {
+        "suite": "wsn",
+        "problem": "small",
+        "arm": "LLaMEA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 8.173095529876536,
+          "sd_upper_bound": 30.166051465299375
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 8.3128166856235,
+          "sd_upper_bound": 30.681747820449868
+        }
+      },
+      {
+        "suite": "wsn",
+        "problem": "small",
+        "arm": "MadDE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 9.007502573994389,
+          "sd_upper_bound": 31.204381699793668
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 9.161488131294155,
+          "sd_upper_bound": 31.737828575524787
+        }
+      },
+      {
+        "suite": "wsn",
+        "problem": "small",
+        "arm": "LSHADE-RSP",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 8.800134955964921,
+          "sd_upper_bound": 30.86416545320393
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 8.95057551086631,
+          "sd_upper_bound": 31.39179624529775
+        }
+      },
+      {
+        "suite": "wsn",
+        "problem": "small",
+        "arm": "GA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 9.710055898254058,
+          "sd_upper_bound": 32.858423855972234
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 9.876051784086092,
+          "sd_upper_bound": 33.42014700485722
+        }
+      },
+      {
+        "suite": "wsn",
+        "problem": "small",
+        "arm": "DE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 8.383578760172863,
+          "sd_upper_bound": 30.518479935305194
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 8.526898180505732,
+          "sd_upper_bound": 31.040201145171665
+        }
+      },
+      {
+        "suite": "wsn",
+        "problem": "small",
+        "arm": "PSO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 10.076486939849318,
+          "sd_upper_bound": 35.8511318843914
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 10.248747057935349,
+          "sd_upper_bound": 36.46401614145327
+        }
+      },
+      {
+        "suite": "wsn",
+        "problem": "small",
+        "arm": "GWO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 9.696387440865884,
+          "sd_upper_bound": 35.46921152453456
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 9.862149660927518,
+          "sd_upper_bound": 36.07556675549029
+        }
+      },
+      {
+        "suite": "wsn",
+        "problem": "small",
+        "arm": "WOA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 11.957905044335702,
+          "sd_upper_bound": 40.629466690275976
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 12.162328485490841,
+          "sd_upper_bound": 41.324037801380314
+        }
+      },
+      {
+        "suite": "wsn",
+        "problem": "medium",
+        "arm": "SLIM-SACCCA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 10.181984971951994,
+          "sd_upper_bound": 36.684098358969635
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 10.356048605844311,
+          "sd_upper_bound": 37.31122239068006
+        }
+      },
+      {
+        "suite": "wsn",
+        "problem": "medium",
+        "arm": "LLaMEA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 20.48520790674559,
+          "sd_upper_bound": 71.29363477904879
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 20.83540776847296,
+          "sd_upper_bound": 72.51241767621643
+        }
+      },
+      {
+        "suite": "wsn",
+        "problem": "medium",
+        "arm": "MadDE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 21.912103737546005,
+          "sd_upper_bound": 71.60042056242658
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 22.286696747974645,
+          "sd_upper_bound": 72.82444804092371
+        }
+      },
+      {
+        "suite": "wsn",
+        "problem": "medium",
+        "arm": "LSHADE-RSP",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 17.88614014452869,
+          "sd_upper_bound": 63.633224706263775
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 18.191908278977923,
+          "sd_upper_bound": 64.7210509365293
+        }
+      },
+      {
+        "suite": "wsn",
+        "problem": "medium",
+        "arm": "GA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 10.065502172096448,
+          "sd_upper_bound": 34.191691631122815
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 10.237574502771892,
+          "sd_upper_bound": 34.776207333182214
+        }
+      },
+      {
+        "suite": "wsn",
+        "problem": "medium",
+        "arm": "DE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 14.404157662467188,
+          "sd_upper_bound": 46.440574546743385
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 14.650400416978565,
+          "sd_upper_bound": 47.234488030992374
+        }
+      },
+      {
+        "suite": "wsn",
+        "problem": "medium",
+        "arm": "PSO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 13.65663141312661,
+          "sd_upper_bound": 49.25961609880497
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 13.890095015463972,
+          "sd_upper_bound": 50.101721818457655
+        }
+      },
+      {
+        "suite": "wsn",
+        "problem": "medium",
+        "arm": "GWO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 13.018463219503234,
+          "sd_upper_bound": 47.33555734449184
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 13.241017173562527,
+          "sd_upper_bound": 48.14477078827488
+        }
+      },
+      {
+        "suite": "wsn",
+        "problem": "medium",
+        "arm": "WOA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 13.488402822340234,
+          "sd_upper_bound": 49.62034577892427
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 13.71899051394727,
+          "sd_upper_bound": 50.468618264600224
+        }
+      },
+      {
+        "suite": "wsn",
+        "problem": "large",
+        "arm": "SLIM-SACCCA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 2.3955638389868565,
+          "sd_upper_bound": 8.623997951213873
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 2.4365166147161204,
+          "sd_upper_bound": 8.771427399028155
+        }
+      },
+      {
+        "suite": "wsn",
+        "problem": "large",
+        "arm": "GA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 1.7698464240339238,
+          "sd_upper_bound": 6.29246800419141
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 1.8001024007268072,
+          "sd_upper_bound": 6.400039352015814
+        }
+      },
+      {
+        "suite": "wsn",
+        "problem": "large",
+        "arm": "LLaMEA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 3.518039462114935,
+          "sd_upper_bound": 11.757954353328683
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 3.578181245336886,
+          "sd_upper_bound": 11.95895958634741
+        }
+      },
+      {
+        "suite": "wsn",
+        "problem": "large",
+        "arm": "MadDE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 4.019260225472587,
+          "sd_upper_bound": 14.005635788499958
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 4.087970505671566,
+          "sd_upper_bound": 14.245065709780938
+        }
+      },
+      {
+        "suite": "wsn",
+        "problem": "large",
+        "arm": "LSHADE-RSP",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 5.848547806015844,
+          "sd_upper_bound": 18.96557676496358
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 5.9485302246613605,
+          "sd_upper_bound": 19.289798144160958
+        }
+      },
+      {
+        "suite": "wsn",
+        "problem": "large",
+        "arm": "DE",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 5.736696015803461,
+          "sd_upper_bound": 19.4295874941977
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 5.834766299524858,
+          "sd_upper_bound": 19.761741255334165
+        }
+      },
+      {
+        "suite": "wsn",
+        "problem": "large",
+        "arm": "PSO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 9.264115347967966,
+          "sd_upper_bound": 29.93283794660738
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 9.422487766185723,
+          "sd_upper_bound": 30.44454745708581
+        }
+      },
+      {
+        "suite": "wsn",
+        "problem": "large",
+        "arm": "GWO",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 9.248028807763172,
+          "sd_upper_bound": 31.727336195626073
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 9.406126222467124,
+          "sd_upper_bound": 32.26972311204236
+        }
+      },
+      {
+        "suite": "wsn",
+        "problem": "large",
+        "arm": "WOA",
+        "ddof_0": {
+          "violations": [],
+          "sd_lower_bound": 11.721679816042215,
+          "sd_upper_bound": 38.04535695767963
+        },
+        "ddof_1": {
+          "violations": [],
+          "sd_lower_bound": 11.922064926580381,
+          "sd_upper_bound": 38.695752052842934
+        }
+      }
+    ]
+  },
+  "measured_verification": {
+    "archive": "paper/eswa/verification/wsn_small_500fe",
+    "records": 18,
+    "runs_per_arm": 2,
+    "max_fes": 500,
+    "arms": [
+      "DE",
+      "GA",
+      "GWO",
+      "LLaMEA-proxy",
+      "LSHADE-RSP",
+      "MadDE",
+      "PSO",
+      "SLIM-SACCCA",
+      "WOA"
+    ],
+    "seeds": [
+      42,
+      142
+    ],
+    "source_commit": "63023b9db6357e1a2e2c1bd360321c18fa3a8e80",
+    "source_tree_sha": "b2e39eefbe9fad924b6fea7c6f482761dd0fe1b7",
+    "source_dirty": false,
+    "provider_request_attempts": 0,
+    "historical_reference_regenerated": false,
+    "full_paper_matrix_gate": "rejected_as_expected",
+    "full_paper_matrix_errors": 255,
+    "artifact_sha256": {
+      "config_resolved.yaml": "8702e9f0032a2762e14c321598997fa6d92de45fcccea387beaedeb67117bf3d",
+      "convergence.jsonl": "0d76abcd2ebb3b9a37ec35b43738f78e8c8b35010ad3f0b4b1d11cd6d650e11e",
+      "manifest.json": "2d50c95ea669613954b07ae83e81ddebd0de6c1492d7bcda0090e82c4623c8df",
+      "objective_definitions.jsonl": "9ed96c992f6a1066d88c87787a731615fe1cd9ab66d3abf930c4445aec1bf784",
+      "raw_runs.csv": "20fb9f4f6034bc31e16a90c4f839438c80a40364bf2849953deae23991613951",
+      "report.md": "2a91fa0580570544883d2285eed4ec9743a0507987f32b6452f9f507cae0c461",
+      "statistics.json": "e1a8c9cf0e07e22ef089b54c1cef6ae0752d87cf4d91fee33201747d32d19b71",
+      "summary.csv": "784deaa48227e127598267587937b69040086c8cfdaa186087382a726b101fd8"
+    }
+  },
+  "missing_original_inputs": [
+    "WSN generating formula/source and score transformation",
+    "historical std/best/worst units, aggregation level and SD convention",
+    "original per-run outputs, seeds, resolved configuration and environment/date logs",
+    "original auxiliary experiments, per-call logs and solution/FE histories"
+  ]
+}

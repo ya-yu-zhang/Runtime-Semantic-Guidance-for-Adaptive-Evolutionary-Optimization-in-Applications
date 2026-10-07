@@ -34,7 +34,7 @@ full replay of the historical runs.
       SHA-256 `ef13c5f1b8fa43b6bc750c1572439258cf0911c4c89ee9a5a53ca2d846c3b894`.
 - [x] `python tools/sync_paper_results.py --check` detects stale tables,
       summary statistics, and the actual request-wrapper source listing.
-- [x] Full local Python regression: **149 passed, 1 skipped**. The skipped
+- [x] Full local Python regression: **154 passed, 1 skipped**. The skipped
       check concerns the private editable-highlights DOCX, not a code failure.
 - [x] Behavioral checks cover unclipped stagnation triggers, admission-aware
       milestones, normalized diversity, matching state-memory encoding,
@@ -44,6 +44,16 @@ full replay of the historical runs.
       FE axes rather than interpolated or reconstructed trajectories.
 - [x] New manifests distinguish revised execution from historical aggregates;
       diagnostic runs are not relabelled as the original paper experiments.
+- [x] Published main history/tree, tags, releases and Actions were checked for
+      original records; scope and absence are recorded without claiming to
+      inspect private author hosts.
+- [x] Exact released WSN terms and summary-field definitions have source
+      references; their unverified historical correspondence remains explicit.
+- [x] An 18-trial WSN-Small archive (nine arms, two seeds, 500 FEs, no LLM)
+      has verified source commit/tree, objective definitions and measured FE
+      traces. Archive accounting passes; the full paper-matrix gate rejects it.
+- [x] A generated provenance audit detects stale evidence and keeps historical
+      completeness false; `--require-complete` fails while inputs are missing.
 - [ ] Recover the original WSN score formula/source version and reporting
       scale. Do not invent a transformation to fit the retained table.
 - [ ] Recover original `std`, `best`, and `worst` units, aggregation levels,
@@ -55,6 +65,8 @@ full replay of the historical runs.
 - [ ] Complete the planned rule-based/RL-only and KG-reset comparisons before
       claiming their results or isolated causal effects.
 
+See [HISTORICAL_PROVENANCE_AUDIT.md](HISTORICAL_PROVENANCE_AUDIT.md) for the
+repository evidence, formulas, conditional field checks and measured archive.
 See [RESULTS_ALIGNMENT.md](RESULTS_ALIGNMENT.md) for the exact historical-data
 and revised-implementation correspondence. The declared reference matrix has
 5,940 CEC runs and 1,620 application runs; this is the aggregate reporting scope,
@@ -69,7 +81,7 @@ not evidence that a complete raw archive has been regenerated locally.
       primary references for related work and statistical methodology.
 - [x] Title pages, algorithms, tables, figures, and pagination were visually
       inspected. Main PDF: 32 physical pages (including the highlights page);
-      supplementary PDF: 6 pages. The CEC result panels use about 8-point type.
+      supplementary PDF: 7 pages. The CEC result panels use about 8-point type.
 - [ ] Review the actual editorial-system preview before final submission.
 - [ ] Upload the final source, PDFs, highlights, supplementary material,
       figures, and approved private cover letter in the requested categories.
