@@ -92,6 +92,28 @@ class ForestFireWSNOptimizer:
             communication_range=self.config['communication_range'],
             config=self.config
         )
+        weights = self.config['objectives']
+        self.deployment_optimizer.weights = {
+            'coverage': weights['coverage_weight'],
+            'connectivity': weights['connectivity_weight'],
+            'energy_balance': weights['energy_balance_weight'],
+            'compactness': weights['uniformity_weight'],
+        }
+
+        # Common random numbers: the coverage estimator is fixed for a
+        # problem instance and does not consume the optimizer's RNG stream.
+        sampling = self.config['sampling']
+        rng = np.random.default_rng(sampling['seed'])
+        self.coverage_points = rng.uniform(
+            [0., 0.], [forest_area['width'], forest_area['height']],
+            size=(sampling['coverage_points'], 2))
+        self.risk_zone_points = []
+        for zone in self.fire_risk_zones:
+            radii = zone['radius'] * np.sqrt(rng.random(sampling['risk_points_per_zone']))
+            angles = rng.uniform(0., 2 * np.pi, size=radii.size)
+            self.risk_zone_points.append(np.column_stack([
+                zone['x'] + radii * np.cos(angles), zone['y'] + radii * np.sin(angles)]))
+        self.name = 'ForestFireWSN normalized objective (eswa-alignment-v2)'
         
         # Optimization results
         self.optimal_deployment = None
@@ -110,6 +132,7 @@ class ForestFireWSNOptimizer:
             'sensing_range': 50.0,  # meters
             'communication_range': 100.0,  # meters
             'initial_energy': 1000.0,  # mJ
+            'sampling': {'seed': 42, 'coverage_points': 500, 'risk_points_per_zone': 50},
             'optimization': {
                 'max_iterations': 500,
                 'population_size': 30
@@ -186,7 +209,7 @@ class ForestFireWSNOptimizer:
         """
         # Reshape to (num_nodes, 2)
         num_nodes = self.deployment_optimizer.num_nodes
-        positions_2d = positions.reshape(num_nodes, 2)
+        positions_2d = np.asarray(positions, dtype=float).reshape(num_nodes, 2).copy()
         
         # Clip to area bounds
         area_width = self.deployment_optimizer.area_width
@@ -198,7 +221,7 @@ class ForestFireWSNOptimizer:
         self.deployment_optimizer.network.initialize_nodes(positions_2d)
         
         # Calculate metrics (all are better when higher)
-        coverage = self.deployment_optimizer.network.calculate_coverage(sample_points=500)
+        coverage = self._coverage_fraction(positions_2d, self.coverage_points)
         connectivity = self.deployment_optimizer.network.calculate_connectivity()
         energy_balance = min(self.deployment_optimizer.network.calculate_energy_balance() / 100.0, 1.0)
         
@@ -259,31 +282,13 @@ class ForestFireWSNOptimizer:
         total_weight = 0.0
         sensing_range = self.config['sensing_range']
         
-        for zone in self.fire_risk_zones:
+        for zone, samples in zip(self.fire_risk_zones, self.risk_zone_points):
             zone_x, zone_y = zone['x'], zone['y']
             zone_radius = zone['radius']
             priority_str = zone.get('priority', 'high')
             priority = 1.0 if priority_str == 'high' else 0.5
             
-            # Sample multiple points within the risk zone to calculate coverage
-            num_samples = 50  # 50 sample points per risk zone
-            covered_samples = 0
-            
-            for _ in range(num_samples):
-                # Uniform sampling within circular region
-                r = zone_radius * np.sqrt(np.random.rand())
-                theta = np.random.rand() * 2 * np.pi
-                sample_x = zone_x + r * np.cos(theta)
-                sample_y = zone_y + r * np.sin(theta)
-                
-                # Check if this sample point is covered by any node
-                for pos in positions:
-                    dist = np.sqrt((pos[0] - sample_x)**2 + (pos[1] - sample_y)**2)
-                    if dist <= sensing_range:
-                        covered_samples += 1
-                        break
-            
-            zone_coverage = covered_samples / num_samples
+            zone_coverage = self._coverage_fraction(positions, samples)
             total_weighted_coverage += priority * zone_coverage
             total_weight += priority
         
@@ -291,6 +296,28 @@ class ForestFireWSNOptimizer:
             return 1.0
         
         return total_weighted_coverage / total_weight
+
+    def _coverage_fraction(self, positions, samples) -> float:
+        positions = np.asarray(positions, dtype=float).reshape(-1, 2).copy()
+        positions[:, 0] = np.clip(positions[:, 0], 0., self.forest_area['width'])
+        positions[:, 1] = np.clip(positions[:, 1], 0., self.forest_area['height'])
+        distances_squared = np.sum((samples[:, None, :] - positions[None, :, :]) ** 2, axis=2)
+        return float(np.mean(np.any(distances_squared <= self.config['sensing_range'] ** 2, axis=1)))
+
+    def objective_specification(self) -> Dict:
+        """Describe this executable objective; do not infer a legacy score mapping."""
+        return {
+            'version': 'forestfire-wsn-normalized-v2',
+            'direction': 'minimize', 'benefit_range': [0., 1.],
+            'lower_bound': -sum(self.config['objectives'].values()),
+            'weights': dict(self.config['objectives']),
+            'area': dict(self.forest_area), 'risk_zones': self.fire_risk_zones,
+            'sampling': dict(self.config['sampling']),
+            'effective_sensing_range': self.config['sensing_range'],
+            'effective_communication_range': self.config['communication_range'],
+            'interference_distance': 10., 'interference_penalty_per_pair': 2.,
+            'historical_reported_score_mapping': None,
+        }
     
     def optimize_deployment(self, verbose: bool = True) -> Dict:
         """

@@ -1,0 +1,452 @@
+{
+  "ablation": {
+    "No-KG": {
+      "per_instance_retained_percent": {
+        "uav:large": 42.71513007162021,
+        "uav:medium": 49.21819790691693,
+        "uav:small": 56.23749265036582,
+        "wsn:large": 44.0497681573594,
+        "wsn:medium": 47.898169138309676,
+        "wsn:small": 53.725444370541105
+      },
+      "removal_percent": 51.02596628414781,
+      "retained_percent": 48.97403371585219
+    },
+    "No-LLM": {
+      "per_instance_retained_percent": {
+        "uav:large": 41.91507493826027,
+        "uav:medium": 39.01679367017513,
+        "uav:small": 36.82826733664237,
+        "wsn:large": 40.236206897748986,
+        "wsn:medium": 43.09600174958361,
+        "wsn:small": 44.32962631114043
+      },
+      "removal_percent": 59.09633818274153,
+      "retained_percent": 40.90366181725847
+    },
+    "No-RL": {
+      "per_instance_retained_percent": {
+        "uav:large": 23.815455689556178,
+        "uav:medium": 25.715116519693815,
+        "uav:small": 28.222250056177216,
+        "wsn:large": 21.417229610822492,
+        "wsn:medium": 20.89152740673302,
+        "wsn:small": 19.531595918786348
+      },
+      "removal_percent": 76.73447079970515,
+      "retained_percent": 23.265529200294846
+    }
+  },
+  "function_categories": {
+    "basic": {
+      "functions": [
+        "cec2020:F2",
+        "cec2020:F3",
+        "cec2020:F4",
+        "cec2022:F2",
+        "cec2022:F3",
+        "cec2022:F4",
+        "cec2022:F5"
+      ],
+      "n_functions": 7,
+      "smallest_mean_count": 4
+    },
+    "composition": {
+      "functions": [
+        "cec2020:F8",
+        "cec2020:F9",
+        "cec2020:F10",
+        "cec2022:F9",
+        "cec2022:F10",
+        "cec2022:F11",
+        "cec2022:F12"
+      ],
+      "n_functions": 7,
+      "smallest_mean_count": 5
+    },
+    "hybrid": {
+      "functions": [
+        "cec2020:F5",
+        "cec2020:F6",
+        "cec2020:F7",
+        "cec2022:F6",
+        "cec2022:F7",
+        "cec2022:F8"
+      ],
+      "n_functions": 6,
+      "smallest_mean_count": 5
+    },
+    "unimodal": {
+      "functions": [
+        "cec2020:F1",
+        "cec2022:F1"
+      ],
+      "n_functions": 2,
+      "smallest_mean_count": 1
+    }
+  },
+  "input_kind": "retained_reported_aggregates",
+  "n_runs_declaration": 30,
+  "raw_runs_generated": false,
+  "sha256": "ef13c5f1b8fa43b6bc750c1572439258cf0911c4c89ee9a5a53ca2d846c3b894",
+  "source": "results/planB/planB_results.json",
+  "statistical_unit": "function-level reported mean; not run-level observations",
+  "suites": {
+    "cec2020": {
+      "average_ranks": [
+        1.3,
+        3.8,
+        3.0,
+        2.8,
+        5.4,
+        7.6,
+        6.3,
+        7.8,
+        7.0
+      ],
+      "df": 8,
+      "friedman_chi_square": 59.226666666666574,
+      "friedman_p": 6.608327114477759e-10,
+      "n_algorithms": 9,
+      "n_function_blocks": 10,
+      "nemenyi_alpha": 0.05,
+      "nemenyi_critical_difference": 3.7991585910567087,
+      "nemenyi_q": 3.102,
+      "per_function_ranks": [
+        [
+          2.0,
+          1.0,
+          3.0,
+          4.0,
+          5.0,
+          9.0,
+          6.0,
+          8.0,
+          7.0
+        ],
+        [
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          9.0,
+          5.0,
+          8.0,
+          7.0,
+          6.0
+        ],
+        [
+          2.0,
+          3.0,
+          4.0,
+          1.0,
+          5.0,
+          9.0,
+          6.0,
+          7.0,
+          8.0
+        ],
+        [
+          1.0,
+          4.0,
+          3.0,
+          2.0,
+          5.0,
+          6.0,
+          7.0,
+          9.0,
+          8.0
+        ],
+        [
+          1.0,
+          4.0,
+          3.0,
+          2.0,
+          7.0,
+          9.0,
+          8.0,
+          6.0,
+          5.0
+        ],
+        [
+          1.0,
+          5.0,
+          4.0,
+          2.0,
+          3.0,
+          9.0,
+          6.0,
+          8.0,
+          7.0
+        ],
+        [
+          1.0,
+          4.0,
+          3.0,
+          2.0,
+          6.0,
+          9.0,
+          5.0,
+          8.0,
+          7.0
+        ],
+        [
+          1.0,
+          5.0,
+          2.0,
+          3.0,
+          9.0,
+          4.0,
+          6.0,
+          8.0,
+          7.0
+        ],
+        [
+          2.0,
+          4.0,
+          3.0,
+          5.0,
+          1.0,
+          9.0,
+          6.0,
+          8.0,
+          7.0
+        ],
+        [
+          1.0,
+          6.0,
+          2.0,
+          3.0,
+          4.0,
+          7.0,
+          5.0,
+          9.0,
+          8.0
+        ]
+      ],
+      "slim_comparisons": {
+        "DE": {
+          "rank_gap": 4.1000000000000005,
+          "significant": true
+        },
+        "GA": {
+          "rank_gap": 6.3,
+          "significant": true
+        },
+        "GWO": {
+          "rank_gap": 5.7,
+          "significant": true
+        },
+        "LLaMEA-proxy": {
+          "rank_gap": 1.4999999999999998,
+          "significant": false
+        },
+        "LSHADE-RSP": {
+          "rank_gap": 1.7,
+          "significant": false
+        },
+        "MadDE": {
+          "rank_gap": 2.5,
+          "significant": false
+        },
+        "PSO": {
+          "rank_gap": 5.0,
+          "significant": true
+        },
+        "WOA": {
+          "rank_gap": 6.5,
+          "significant": true
+        }
+      }
+    },
+    "cec2022": {
+      "average_ranks": [
+        2.0833333333333335,
+        3.0833333333333335,
+        2.9166666666666665,
+        3.5833333333333335,
+        5.666666666666667,
+        8.083333333333334,
+        5.5,
+        7.666666666666667,
+        6.416666666666667
+      ],
+      "df": 8,
+      "friedman_chi_square": 60.55555555555566,
+      "friedman_p": 3.626123991789433e-10,
+      "n_algorithms": 9,
+      "n_function_blocks": 12,
+      "nemenyi_alpha": 0.05,
+      "nemenyi_critical_difference": 3.468141433102174,
+      "nemenyi_q": 3.102,
+      "per_function_ranks": [
+        [
+          1.0,
+          4.0,
+          5.0,
+          3.0,
+          2.0,
+          9.0,
+          6.0,
+          8.0,
+          7.0
+        ],
+        [
+          1.0,
+          3.0,
+          4.0,
+          2.0,
+          6.0,
+          9.0,
+          5.0,
+          8.0,
+          7.0
+        ],
+        [
+          2.0,
+          4.0,
+          3.0,
+          1.0,
+          5.0,
+          9.0,
+          7.0,
+          8.0,
+          6.0
+        ],
+        [
+          4.0,
+          2.0,
+          1.0,
+          3.0,
+          5.0,
+          9.0,
+          7.0,
+          8.0,
+          6.0
+        ],
+        [
+          1.0,
+          3.0,
+          4.0,
+          2.0,
+          7.0,
+          9.0,
+          5.0,
+          8.0,
+          6.0
+        ],
+        [
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          6.0,
+          9.0,
+          5.0,
+          8.0,
+          7.0
+        ],
+        [
+          8.0,
+          3.0,
+          1.0,
+          9.0,
+          2.0,
+          5.0,
+          4.0,
+          7.0,
+          6.0
+        ],
+        [
+          1.0,
+          4.0,
+          5.0,
+          3.0,
+          2.0,
+          9.0,
+          6.0,
+          8.0,
+          7.0
+        ],
+        [
+          1.0,
+          3.0,
+          2.0,
+          4.0,
+          8.0,
+          9.0,
+          5.0,
+          7.0,
+          6.0
+        ],
+        [
+          1.0,
+          5.0,
+          3.0,
+          4.0,
+          9.0,
+          2.0,
+          6.0,
+          8.0,
+          7.0
+        ],
+        [
+          1.0,
+          3.0,
+          2.0,
+          4.0,
+          8.0,
+          9.0,
+          5.0,
+          7.0,
+          6.0
+        ],
+        [
+          3.0,
+          1.0,
+          2.0,
+          4.0,
+          8.0,
+          9.0,
+          5.0,
+          7.0,
+          6.0
+        ]
+      ],
+      "slim_comparisons": {
+        "DE": {
+          "rank_gap": 3.5833333333333335,
+          "significant": true
+        },
+        "GA": {
+          "rank_gap": 6.0,
+          "significant": true
+        },
+        "GWO": {
+          "rank_gap": 4.333333333333334,
+          "significant": true
+        },
+        "LLaMEA-proxy": {
+          "rank_gap": 1.5,
+          "significant": false
+        },
+        "LSHADE-RSP": {
+          "rank_gap": 0.833333333333333,
+          "significant": false
+        },
+        "MadDE": {
+          "rank_gap": 1.0,
+          "significant": false
+        },
+        "PSO": {
+          "rank_gap": 3.4166666666666665,
+          "significant": false
+        },
+        "WOA": {
+          "rank_gap": 5.583333333333334,
+          "significant": true
+        }
+      }
+    }
+  }
+}

@@ -183,7 +183,8 @@ class LLMRLCCCAOptimizer(GAOperatorsMixin):
         self.config = config
         
         # Get function name and global optimum (if available)
-        func_name = getattr(objective_func, 'name', 'unknown')
+        problem = getattr(objective_func, '__self__', objective_func)
+        func_name = getattr(problem, 'name', type(problem).__name__)
         self.global_optimum = getattr(objective_func, 'global_optimum', 
                                        getattr(objective_func, 'f_global', None))
         
@@ -287,6 +288,7 @@ class LLMRLCCCAOptimizer(GAOperatorsMixin):
         
         # History tracking (with max size to prevent memory issues)
         self.fitness_history = []
+        self.fe_history = []
         self.max_history_size = 10000  # Prevent unlimited growth
         self.diversity_history = []
         self.mean_fitness_history = []  # Paper Eq.10: f_bar(P), f_bar(P')
@@ -363,7 +365,7 @@ class LLMRLCCCAOptimizer(GAOperatorsMixin):
         self.max_diagnosis_calls = config['llm'].get('max_diagnosis_calls', 20)
         self.diagnosis_call_count = 0
         # Minimum interval even when conditions are met
-        self.min_diagnosis_interval = config['llm'].get('min_diagnosis_interval', 3)  # Paper: cooldown=3
+        self.min_diagnosis_interval = config['llm'].get('min_diagnosis_interval', 5)
         
         # ===== LOCAL OPTIMA ESCAPE MECHANISM =====
         # Track historical local optima to avoid repeated convergence
@@ -414,7 +416,7 @@ class LLMRLCCCAOptimizer(GAOperatorsMixin):
         f_std = np.std(self.ccca.fitness)
         
         # Diversity (Paper: search-space-based, avg pairwise Euclidean / L_diag)
-        diversity = compute_diversity(self.ccca.population)
+        diversity = compute_diversity(self.ccca.population, self.bounds)
         
         # Delta_f_rate: sliding window k = max(5, floor(0.01 * T_max))
         k = max(5, int(0.01 * self.ccca.max_iter))
@@ -429,7 +431,7 @@ class LLMRLCCCAOptimizer(GAOperatorsMixin):
         # n_stag: raw stagnation count (consecutive iterations without f_best improvement)
         stagnation_count = 0
         if len(self.fitness_history) > 1:
-            for i in range(len(self.fitness_history) - 1, max(0, len(self.fitness_history) - 50), -1):
+            for i in range(len(self.fitness_history) - 1, 0, -1):
                 if abs(self.fitness_history[i] - self.fitness_history[i-1]) < 1e-8:
                     stagnation_count += 1
                 else:
@@ -437,11 +439,6 @@ class LLMRLCCCAOptimizer(GAOperatorsMixin):
         
         # rho_sim: max cosine similarity with KG SAKR contexts (Paper Eq. state_vector)
         rho_sim = 0.0
-        if self.enable_kg and self.knowledge_graph is not None:
-            rho_sim = self.knowledge_graph.compute_max_cosine_similarity(
-                self.ccca.population, self.ccca.fitness, iteration, self.ccca.max_iter,
-                self.ccca.omega, diversity, stagnation_count
-            )
         
         # Average learning ability
         omega_avg = np.mean(self.ccca.omega)
@@ -504,7 +501,12 @@ class LLMRLCCCAOptimizer(GAOperatorsMixin):
         
         # Clean NaN/Inf values - critical for RL stability
         state = np.nan_to_num(state, nan=0.0, posinf=1.0, neginf=-1.0)
-        state = np.clip(state, -10.0, 10.0)  # Prevent extreme values
+        state = np.clip(state, -10.0, 10.0)
+        # This is an execution counter, not a neural-network normalization.
+        # Clipping it to 10 made the configured threshold of 15 unreachable.
+        state[5] = float(stagnation_count)
+        if self.enable_kg and self.knowledge_graph is not None:
+            state[6] = self.knowledge_graph.max_state_similarity(state)
         
         return state
     
@@ -638,7 +640,7 @@ class LLMRLCCCAOptimizer(GAOperatorsMixin):
             strategy_name = MACRO_STRATEGIES[macro_strategy]
             print(f"  [{strategy_name.upper()}] Reinitialized {num_reinit}/{self.ccca.N} individuals")
     
-    def _apply_strategy(self, strategy_adjustments: Dict):
+    def _apply_strategy(self, strategy_adjustments: Dict, parameter_adjustments=None):
         """
         Apply strategy adjustments to CCCA parameters
         
@@ -655,13 +657,42 @@ class LLMRLCCCAOptimizer(GAOperatorsMixin):
         help_scale = self.current_strategy['help_frequency_scale']
         
         # Adjust elimination intensity
-        base_z = self.config['ccca'].get('z_elimination', 10)
-        self.ccca.z = int(base_z * elim_intensity)
+        parameter_adjustments = parameter_adjustments or {}
+        base_z = parameter_adjustments.get('z_max', self.config['ccca'].get('z_elimination', 10))
+        self.ccca.z = max(1, int(round(base_z * elim_intensity)))
         
         # Adjust competition threshold (eta) based on help_frequency_scale
         # Higher help_scale → more cooperative → lower competition threshold
-        base_eta = self.config['ccca'].get('eta', 0.8)
+        base_eta = parameter_adjustments.get('eta', self.config['ccca'].get('eta', 0.8))
         self.ccca.eta = np.clip(base_eta / help_scale, 0.3, 1.0)
+
+    def _diagnosis_trigger(self, iteration: int, state: np.ndarray):
+        """Evaluate raw runtime counters; consume a milestone only on acceptance."""
+        if not self.llm_enabled or iteration <= 0:
+            return False, ""
+        if not self.smart_diagnosis_enabled:
+            return iteration % self.diagnosis_interval == 0, "interval"
+        if iteration - self.last_diagnosis_iter < self.min_diagnosis_interval:
+            return False, "cooldown"
+        if self.diagnosis_call_count >= self.max_diagnosis_calls:
+            return False, "diagnosis_cap"
+        stagnation, diversity, progress = int(state[5]), float(state[3]), float(state[0])
+        reason = ""
+        if stagnation >= self.stagnation_threshold:
+            reason = f"stagnation={stagnation}>={self.stagnation_threshold}"
+        elif diversity < self.diversity_threshold:
+            reason = f"diversity={diversity:.3f}<{self.diversity_threshold}"
+        milestone = next((m for m in self.milestone_ratios
+                          if m not in self.diagnosed_milestones and progress >= m), None)
+        if milestone is not None:
+            reason = f"milestone={int(milestone*100)}%"
+        if np.isfinite(self.last_best_fitness):
+            gain = (self.last_best_fitness - self.ccca.best_fitness) / (abs(self.last_best_fitness) + 1e-10)
+            if gain > 0.1:
+                reason = f"improvement={gain:.1%}"
+        if reason and milestone is not None:
+            self.diagnosed_milestones.add(milestone)
+        return bool(reason), reason
     
     def _execute_ma_dqn_action(self, agent_idx: int, action: int) -> np.ndarray:
         """
@@ -797,45 +828,7 @@ class LLMRLCCCAOptimizer(GAOperatorsMixin):
                 self.fitness_all_history = self.fitness_all_history[-self.max_history_size:]
             
             # ============ Step 2: TriggerCondition → LLMDiagnose ============
-            should_diagnose = False
-            diagnosis_reason = ""
-            
-            if self.llm_enabled and iteration > 0:
-                if self.smart_diagnosis_enabled:
-                    # Paper-specified trigger conditions:
-                    # Trigger_stag = 1[n_stag >= 15]
-                    # Trigger_div = 1[sigma_div < 0.1] 
-                    # Trigger_mile = 1[r_iter in {0.25, 0.50, 0.75, 0.90}]
-                    
-                    if stagnation >= self.stagnation_threshold:
-                        should_diagnose = True
-                        diagnosis_reason = f"stagnation={stagnation}>={self.stagnation_threshold}"
-                    elif diversity < self.diversity_threshold:
-                        should_diagnose = True
-                        diagnosis_reason = f"diversity={diversity:.3f}<{self.diversity_threshold}"
-                    
-                    milestone_thresholds = {0.25, 0.50, 0.75, 0.90}
-                    for milestone in milestone_thresholds:
-                        if milestone not in self.diagnosed_milestones:
-                            if iter_ratio >= milestone:
-                                should_diagnose = True
-                                diagnosis_reason = f"milestone={int(milestone*100)}%"
-                                self.diagnosed_milestones.add(milestone)
-                                break
-                    
-                    if self.last_best_fitness != float('inf'):
-                        improvement_ratio = abs(self.ccca.best_fitness - self.last_best_fitness) / (abs(self.last_best_fitness) + 1e-10)
-                        if improvement_ratio > 0.1:
-                            should_diagnose = True
-                            diagnosis_reason = f"improvement={improvement_ratio:.1%}"
-                    
-                    if should_diagnose and (iteration - self.last_diagnosis_iter) < self.min_diagnosis_interval:
-                        should_diagnose = False
-                    if should_diagnose and self.diagnosis_call_count >= self.max_diagnosis_calls:
-                        should_diagnose = False
-                else:
-                    should_diagnose = (iteration % self.diagnosis_interval == 0)
-                    diagnosis_reason = "interval"
+            should_diagnose, diagnosis_reason = self._diagnosis_trigger(iteration, state)
             
             # Execute LLM diagnosis when triggered
             if should_diagnose:
@@ -850,17 +843,18 @@ class LLMRLCCCAOptimizer(GAOperatorsMixin):
                         'phase': 'exploration' if iteration < self.ccca.max_iter * 0.5 else 'exploitation',
                         'diversity': diversity,
                         'urgency': 'critical' if stagnation > 15 else ('attention' if stagnation > 5 else 'normal'),
-                        'stagnation': stagnation
+                        'stagnation': stagnation,
+                        'state_vector': state.tolist(),
                     }
                     kg_context = self.knowledge_graph.get_context_for_llm(current_state)
 
                 landscape_context = None
-                if self.enable_landscape and self.landscape_analyzer:
+                if self.enable_landscape and self.landscape_analyzer and self.max_fes - self.fe_counter >= 3:
                     best_idx = np.argmin(self.ccca.fitness)
                     landscape_info = self.landscape_analyzer.analyze_local_landscape(
                         self.ccca.population[best_idx],
-                        self.objective_func,
-                        sample_size=20
+                        self._counted_evaluate,
+                        sample_size=min(20, self.max_fes - self.fe_counter - 1)
                     )
                     landscape_context = {
                         'ruggedness': landscape_info.get('ruggedness', 0),
@@ -927,6 +921,7 @@ class LLMRLCCCAOptimizer(GAOperatorsMixin):
             
             # ============ Step 4: θ_params ← π_AC(s_t, a_macro) ============
             # Paper Section III-C: AC outputs 8 continuous parameters
+            param_adjustments = {}
             if self.rl_enabled:
                 param_adjustments = self.rl_param.adjust_parameters(state)
                 if 'theta' in param_adjustments:
@@ -943,13 +938,16 @@ class LLMRLCCCAOptimizer(GAOperatorsMixin):
                 if 'R_scale' in param_adjustments:
                     base_R = self.config['ccca'].get('R_helpers', 5)
                     self.ccca.R = max(1, int(base_R * param_adjustments['R_scale']))
+                if 'k_scale' in param_adjustments:
+                    base_k = self.original_config.get('k_help', 20)
+                    self.ccca.k = max(1, int(round(base_k * param_adjustments['k_scale'])))
                 if 'z_max' in param_adjustments:
                     # Paper: z_max is an absolute restart threshold (in # of stagnant iterations)
                     self.ccca.z = max(1, int(round(param_adjustments['z_max'])))
             
             # Apply strategy adjustments to CCCA
             if strategy_adjustments:
-                self._apply_strategy(strategy_adjustments)
+                self._apply_strategy(strategy_adjustments, param_adjustments)
             
             # ============ Step 5: Execute macro-strategy special actions ============
             # Diversification and Restart require population-level operations
@@ -1099,8 +1097,9 @@ class LLMRLCCCAOptimizer(GAOperatorsMixin):
             
             # ============ Step 9: KGUpdate if significant change ============
             self.fitness_history.append(self.ccca.best_fitness)
+            self.fe_history.append(int(self.fe_counter))
             self.mean_fitness_history.append(float(np.mean(self.ccca.fitness)))
-            diversity = compute_diversity(self.ccca.population)
+            diversity = compute_diversity(self.ccca.population, self.bounds)
             self.diversity_history.append(diversity)
             strategy_record = self.current_strategy.copy()
             strategy_record['macro_strategy'] = macro_strategy
@@ -1143,6 +1142,7 @@ class LLMRLCCCAOptimizer(GAOperatorsMixin):
             # Truncate history if too long
             if len(self.fitness_history) > self.max_history_size:
                 self.fitness_history = self.fitness_history[-self.max_history_size:]
+                self.fe_history = self.fe_history[-self.max_history_size:]
                 self.mean_fitness_history = self.mean_fitness_history[-self.max_history_size:]
                 self.diversity_history = self.diversity_history[-self.max_history_size:]
                 self.strategy_history = self.strategy_history[-self.max_history_size:]
@@ -1193,6 +1193,7 @@ class LLMRLCCCAOptimizer(GAOperatorsMixin):
         # Return results
         history = {
             'fitness_history': self.fitness_history,
+            'fe_history': self.fe_history,
             'diversity_history': self.diversity_history,
             'strategy_history': self.strategy_history,
             'steps': []  # Detailed trajectory for knowledge graph
@@ -1284,4 +1285,3 @@ if __name__ == "__main__":
     print(f"Best Fitness: {best_fit:.6e}")
     if 'diversity_history' in history and history['diversity_history']:
         print(f"Final Diversity: {history['diversity_history'][-1]:.4f}")
-

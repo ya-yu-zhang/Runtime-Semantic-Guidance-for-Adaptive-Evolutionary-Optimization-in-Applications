@@ -28,7 +28,8 @@ class DE(BaseOptimizer):
         best_fitness = fitness[best_idx]
         
         self.history = [best_fitness]
-        
+        self.history_fes = [self.n_evals]
+
         for _ in range(self.max_iter):
             for i in range(self.pop_size):
                 # Select three random individuals
@@ -57,5 +58,7 @@ class DE(BaseOptimizer):
                         best_fitness = trial_fitness
             
             self.history.append(best_fitness)
+            self.history_fes.append(self.n_evals)
         
         return best, best_fitness, self.history
+

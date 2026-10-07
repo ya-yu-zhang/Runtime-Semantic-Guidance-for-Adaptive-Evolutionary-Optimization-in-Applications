@@ -1,8 +1,8 @@
 """
 Knowledge Graph Enhanced Evolutionary Memory System
 
-Innovation Enhancement 1: Novel causal reasoning and cross-problem
-transfer learning capabilities for optimization strategies.
+Run-local temporal experience retrieval, with optional transfer utilities.
+The graph records associations; edge labels do not establish causality.
 
 Based on Paper Chapter 7: Cross-Domain Analysis and Knowledge Transfer Validation
 Key Components:
@@ -21,9 +21,9 @@ from collections import defaultdict
 
 class EvolutionaryKnowledgeGraph:
     """
-    Evolutionary Knowledge Graph - Unprecedented Innovation
+    Evolutionary state--action--outcome experience graph.
     
-    Constructs a causal knowledge graph from optimization trajectories,
+    Constructs a temporal knowledge graph from optimization trajectories,
     enabling strategy reasoning, pattern extraction, and contradiction detection.
     
     Paper Reference: Chapter 7
@@ -150,8 +150,8 @@ class EvolutionaryKnowledgeGraph:
         self.edges['causes'].append(causal_edge)
 
         # Paper L382: SAKR 5-tuple node k = <context, strategy, outcome, confidence, timestamp>
-        # c_init = r_t+ (paper L278), and confidence is updated via EMA
-        # (exponential moving average) on every later retrieval.
+        # Confidence is nonnegative raw fitness gain, followed by decay on
+        # later insertions; it is not the shaped controller reward.
         sakr_id = self._generate_node_id()
         outcome_reward = float(trajectory['outcome'].get('fitness_improvement', 0))
         sakr_node = {
@@ -171,7 +171,7 @@ class EvolutionaryKnowledgeGraph:
         self.nodes['sakr'].append(sakr_node)
 
         # Apply temporal decay (λ=0.95) to existing SAKR confidence
-        # (paper L384: edge weights decay exponentially)
+        # This decay applies to SAKR confidence, not to the temporal edges.
         for n in self.nodes['sakr'][:-1]:
             n['confidence'] *= self.TEMPORAL_DECAY_FACTOR
 
@@ -192,15 +192,42 @@ class EvolutionaryKnowledgeGraph:
         """
         if not self.nodes['sakr']:
             return []
-        s = np.asarray(state_vector, dtype=np.float32).reshape(-1)
+        s = self._similarity_vector(state_vector)
         sims = []
         for n in self.nodes['sakr']:
-            ctx = np.asarray(n.get('context', np.zeros_like(s)), dtype=np.float32).reshape(-1)
+            ctx = self._similarity_vector(n.get('context', {}))
             denom = (np.linalg.norm(s) * np.linalg.norm(ctx)) + 1e-12
             sim = float(np.dot(s, ctx) / denom) if denom > 0 else 0.0
             sims.append((sim, n))
         sims.sort(key=lambda x: -x[0])
         return [n for _, n in sims[:top_k]]
+
+    def _similarity_vector(self, context) -> np.ndarray:
+        """Encode stored dictionaries and live states through the same path.
+
+        The similarity component itself is excluded to avoid recursively
+        matching previous similarity scores. Neural clipping is local here;
+        the raw stagnation counter remains available to the runtime trigger.
+        """
+        if isinstance(context, dict):
+            context = context.get('state_vector', self._state_dict_to_vector(context))
+        vector = np.asarray(context, dtype=float).reshape(-1)
+        if vector.size != 12:
+            raise ValueError("Knowledge retrieval requires a 12-dimensional state")
+        vector = np.clip(np.nan_to_num(vector, nan=0., posinf=10., neginf=-10.), -10., 10.)
+        vector[6] = 0.
+        return vector
+
+    def max_state_similarity(self, state_vector) -> float:
+        """Maximum cosine match with this run's stored SAKR contexts."""
+        query = self._similarity_vector(state_vector)
+        matches = self.query_topk_sakr_by_similarity(query, top_k=1)
+        if not matches:
+            return 0.
+        context = self._similarity_vector(matches[0]['context'])
+        denominator = np.linalg.norm(query) * np.linalg.norm(context)
+        similarity = np.dot(query, context) / denominator if denominator > 0 else 0.
+        return float(np.clip(similarity, 0., 1.))
     
     def _extract_successful_pattern(self, state_node: Dict, action_node: Dict, 
                                     outcome_node: Dict, causal_edge: Dict):
@@ -1043,9 +1070,9 @@ Provide JSON object only."""
         vec[0] = float(state_dict.get('iter_ratio', 0))
         vec[1] = float(state_dict.get('tilde_f_best', 0))
         vec[2] = float(state_dict.get('cv_f', 0))
-        vec[3] = float(state_dict.get('diversity', 0))
+        vec[3] = float(state_dict.get('sigma_div', state_dict.get('diversity', 0)))
         vec[4] = float(state_dict.get('delta_f_rate', 0))
-        vec[5] = float(state_dict.get('stagnation', 0))
+        vec[5] = float(state_dict.get('n_stag', state_dict.get('stagnation', 0)))
         vec[6] = 0.0  # rho_sim placeholder
         vec[7] = float(state_dict.get('omega_avg', 0))
         vec[8] = float(state_dict.get('omega_std', 0))
@@ -1070,6 +1097,22 @@ Provide JSON object only."""
             'similar_historical_states': [],
             'recommended_actions': []
         }
+
+        if 'state_vector' in current_state:
+            matches = self.query_topk_sakr_by_similarity(current_state['state_vector'], top_k=3)
+            for node in matches:
+                stored = node.get('context', {})
+                context['similar_historical_states'].append({
+                    'phase': stored.get('phase', 'unknown') if isinstance(stored, dict) else 'unknown',
+                    'state_vector': self._similarity_vector(stored).tolist(),
+                })
+                action = node.get('strategy', {})
+                context['recommended_actions'].append({
+                    'strategy': action.get('macro_strategy_name', action.get('strategy', 'unknown')),
+                    'effectiveness': node.get('outcome', {}).get('fitness_improvement', 0.),
+                    'confidence': node.get('confidence', 0.),
+                })
+            return context
         
         # Find similar historical states
         similar_states = self._find_similar_states(current_state, top_k=3)

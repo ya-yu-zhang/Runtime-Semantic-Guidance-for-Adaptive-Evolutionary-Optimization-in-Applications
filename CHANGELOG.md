@@ -5,6 +5,31 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] - 2026-10-07
+
+### Changed
+
+- Preserve the confirmed aggregate reference byte-for-byte and distinguish it
+  from the `eswa-alignment-v2` execution protocol.
+- Generate ESWA tables, function ranks, Friedman/Nemenyi summaries and the
+  actual request-wrapper listing from versioned sources; update the main
+  manuscript, supplement and vector architecture diagrams to the implemented
+  learning, memory and request-budget interfaces.
+- Record trial seeds, objective definitions and measured FE convergence axes
+  in new raw archives. Document original score/summary definitions still
+  required for historical replay in `paper/eswa/RESULTS_ALIGNMENT.md`.
+
+### Fixed
+
+- Preserve stagnation counters for diagnosis triggers, normalize diversity,
+  defer milestone consumption until admission, and retrieve SAKR context
+  through the same feature encoding as the live state.
+- Apply all eight continuous outputs, compose macro adjustments with emitted
+  thresholds, count landscape probes, and respect the FE cap as LSHADE-RSP's
+  population shrinks.
+- Evaluate WSN coverage against fixed seeded samples without mutating
+  candidates or consuming the optimizer RNG.
+
 ## [2.1.0] - 2026-09-16
 
 ### Added

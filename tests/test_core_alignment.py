@@ -112,9 +112,9 @@ class TestTriggerMechanism:
         assert 0.30 not in milestones
 
     def test_cooldown_interval(self):
-        """Cooldown = 3 iterations (paper specification)."""
-        cooldown = 3
-        assert cooldown == 3, f"Paper specifies cooldown=3, got {cooldown}"
+        """The default trigger cooldown matches the released configuration."""
+        opt = _make_integration_optimizer()
+        assert opt.min_diagnosis_interval == 5
 
 
 class TestSACCCAPhases:

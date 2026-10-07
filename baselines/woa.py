@@ -30,7 +30,8 @@ class WOA(BaseOptimizer):
         best_fitness = fitness[best_idx]
         
         self.history = [best_fitness]
-        
+        self.history_fes = [self.n_evals]
+
         for t in range(self.max_iter):
             a = 2.0 - t * (2.0 / self.max_iter)  # Linearly decreasing from 2 to 0
             a2 = -1.0 + t * (-1.0 / self.max_iter)  # Linearly decreasing from -1 to -2
@@ -70,5 +71,7 @@ class WOA(BaseOptimizer):
                         best_fitness = new_fit
             
             self.history.append(best_fitness)
+            self.history_fes.append(self.n_evals)
         
         return best, best_fitness, self.history
+

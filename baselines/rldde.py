@@ -128,6 +128,7 @@ class RLDDE(BaseOptimizer):
         best = population[best_idx].copy()
         best_fitness = float(fitness[best_idx])
         self.history = [best_fitness]
+        self.history_fes = [self.n_evals]
 
         for generation in range(self.max_iter):
             if not self._budget_left():
@@ -179,6 +180,8 @@ class RLDDE(BaseOptimizer):
 
             best_fitness = new_best_fitness
             self.history.append(best_fitness)
+            self.history_fes.append(self.n_evals)
             self.epsilon = max(self.epsilon_end, self.epsilon * self.epsilon_decay)
 
         return best, best_fitness, self.history
+

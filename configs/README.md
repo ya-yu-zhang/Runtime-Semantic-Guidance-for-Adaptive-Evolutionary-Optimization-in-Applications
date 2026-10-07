@@ -1,5 +1,7 @@
 # SLIM-SACCCA Configuration Guide
 
+For the current ESWA release, `default.yaml` and execution protocol `eswa-alignment-v2` are authoritative. Its changes do not retroactively redefine the retained historical outcomes. `active_module` examples below do not select a single controller in the integrated path: the configured PPO, continuous controller and MA-DQN are initialized together. Post-run distillation has no same-run contribution under the reset protocol. See `paper/eswa/RESULTS_ALIGNMENT.md` for the reporting and implementation mapping.
+
 **Version:** 2.0  
 **Date:** 2026-02-26
 
@@ -109,10 +111,12 @@ enable_distillation: true        # ✅ MUST enable for paper
 enable_landscape_analysis: true  # ✅ Recommended
 ```
 
-**⚠️ IMPORTANT:**
-- These are the **core innovations** of SLIM-SACCCA!
-- **Must enable** for SCI journal experiments
-- Disabling will significantly reduce algorithm performance
+The main protocol enables these interfaces and resets memory for each run.
+Within-run KG retrieval can influence later diagnoses. CLSD operates after
+termination and produces no rule from one fresh terminal case; disabling it
+does not change the already completed run's fitness. Landscape probes consume
+the shared FE budget. Follow the explicit ablation configuration when removing
+an interface.
 
 ---
 

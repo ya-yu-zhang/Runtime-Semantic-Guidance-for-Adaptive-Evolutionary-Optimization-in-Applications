@@ -18,9 +18,29 @@ private submission package retains the complete editorial metadata.
 
 ## Build order
 
-Compile the supplementary document first so that the external references used
-by the main manuscript are available, then compile the main document. A
-typical local sequence is:
+From the repository root, first synchronize the tables and, when architecture
+interfaces have changed, regenerate the vector diagrams:
+
+```text
+python tools/sync_paper_results.py
+python tools/sync_paper_results.py --check
+python tools/generate_architecture_figures.py
+```
+
+The generator retains all reference values. It computes descriptive ranks,
+function-block Friedman/Nemenyi summaries and per-instance removal indices;
+it never reconstructs raw runs or trajectories. See `RESULTS_ALIGNMENT.md`
+for the historical result/release-implementation mapping and pending original
+score definitions.
+
+The automated build checks the generated tables and compiles the supplement
+before the main manuscript, including bibliography and reference passes:
+
+```text
+python tools/build_eswa.py
+```
+
+With a complete TeX installation, a manual sequence from this directory is:
 
 ```text
 pdflatex SLIM_SACCCA_ESWA_sm.tex
@@ -38,3 +58,8 @@ The repository-level code, configuration, tests, and frozen reference-data
 digest remain the authoritative reproducibility materials. This directory is
 the manuscript source and does not contain generated auxiliary files,
 submission correspondence, API keys, or raw private run archives.
+
+The `generated/` directory is committed so the TeX package builds without
+running Python. New execution archives contain measured convergence axes in
+`convergence.jsonl` and objective definitions in `objective_definitions.jsonl`.
+New v2 code-path checks are separate from the retained historical results.

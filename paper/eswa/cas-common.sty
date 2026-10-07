@@ -1967,8 +1967,8 @@
 \def\lastpage{100}
 
 \AtEndDocument{%
-%   \clearpage
-   \immediate\write\@auxout{\string\csxdef{lastpage}{\thepage}}
+   \clearpage
+   \immediate\write\@auxout{\string\csxdef{lastpage}{\number\numexpr\value{page}-1\relax}}
 }
 
 \ExplSyntaxOn

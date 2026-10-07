@@ -24,9 +24,13 @@ class LSHADE_RSP(BaseOptimizer):
         self.H = H
         self.N_min = max(N_min, 4)
         self.N_init = pop_size
+        self.max_fes = None
+        self.history_fes = []
     
     def optimize(self, objective_func: Callable) -> Tuple[np.ndarray, float, list]:
         self._start_run()
+        if self.max_fes is not None and self.max_fes < self.N_init:
+            raise ValueError("FE budget must include the initial population")
         N = self.N_init
         population = self.initialize_population()
         fitness = np.array([self._evaluate(ind, objective_func) for ind in population])
@@ -45,18 +49,25 @@ class LSHADE_RSP(BaseOptimizer):
         arc_rate = 2.0
         
         self.history = [best_fitness]
+        self.history_fes = [self.n_evals]
         
         for gen in range(self.max_iter):
+            if self.max_fes is not None and self.n_evals >= self.max_fes:
+                break
+            progress = (self.n_evals / self.max_fes if self.max_fes is not None
+                        else gen / self.max_iter)
             S_F, S_CR, S_delta = [], [], []
             
             # Rank-based selection pressure: p decreases over generations
             p_min, p_max = 2.0 / N, 0.2
-            p = p_max - (p_max - p_min) * gen / self.max_iter
+            p = p_max - (p_max - p_min) * progress
             
             trials = []
             trial_fitness_list = []
             
             for i in range(N):
+                if self.max_fes is not None and self.n_evals >= self.max_fes:
+                    break
                 # Generate F and CR
                 r_idx = np.random.randint(self.H)
                 F_i = -1
@@ -132,7 +143,9 @@ class LSHADE_RSP(BaseOptimizer):
                 k = (k + 1) % self.H
             
             # Linear Population Size Reduction (LPSR)
-            new_N = int(round(self.N_init + (self.N_min - self.N_init) * gen / self.max_iter))
+            reduction_progress = (self.n_evals / self.max_fes if self.max_fes is not None
+                                  else gen / self.max_iter)
+            new_N = int(round(self.N_init + (self.N_min - self.N_init) * reduction_progress))
             new_N = max(new_N, self.N_min)
             
             if new_N < N:
@@ -157,5 +170,6 @@ class LSHADE_RSP(BaseOptimizer):
                     archive.pop(np.random.randint(len(archive)))
             
             self.history.append(best_fitness)
+            self.history_fes.append(self.n_evals)
         
         return best, best_fitness, self.history

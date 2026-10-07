@@ -6,13 +6,16 @@
 
 ## Overview
 
-SLIM-SACCCA is a hierarchical optimization framework integrating LLM semantic guidance, RL tactical control, and evolutionary population-based search. It operates through three synergistic layers:
+SLIM-SACCCA is a hierarchical optimization framework integrating LLM semantic guidance, learned tactical control, and evolutionary population-based search. It operates through three interacting layers:
 
 - **Layer 1 - LLM Orchestrator**: Semantic reasoning via GPT-4o-mini, 12D state encoding, smart trigger logic; per-run request attempts, successful responses, retries, tokens, parsing outcomes, and cost are recorded in the release manifest.
 - **Layer 2 - RL Controller**: PPO macro-strategy (5 actions), Actor-Critic parameter tuning (8 params), MA-DQN individual coordination (6 behaviors)
 - **Layer 3 - SACCCA Executor**: CCCA with SHADE adaptation, LPSR, archive, and smart restart
 
-Two supporting mechanisms: **Knowledge Graph** for cross-application experience transfer, and **CLSD** (Contrastive Learning-Driven Strategy Distillation).
+The **Knowledge Graph** supplies within-run experience to later diagnoses.
+The optional **CLSD** case interface operates after termination; with a fresh
+distiller and one terminal case it produces no rule. Cross-run transfer is a
+separate controlled protocol.
 
 ## Project Structure
 
@@ -46,9 +49,18 @@ SLIM-SACCCA/
 └── main.py                      # CLI entry point
 ```
 
-> Note: experimental results (`results/`) and the LaTeX paper sources are
-> intentionally not included in this repository. Run the scripts in
-> `experiments/` to regenerate results locally.
+The retained aggregate results are included at `results/planB/planB_results.json`,
+and the manuscript package is under [`paper/eswa`](paper/eswa/README.md).
+The revised code uses execution protocol `eswa-alignment-v2`; it is not asserted
+to have generated the historical values. See the
+[result and implementation mapping](paper/eswa/RESULTS_ALIGNMENT.md) for
+original score definitions still needed for historical replay.
+
+```bash
+python tools/verify_paper_reference.py
+python tools/sync_paper_results.py --check
+python tools/build_eswa.py  # requires a configured LaTeX installation
+```
 
 ## Quick Start
 
@@ -113,12 +125,11 @@ dataset `results/planB/planB_results.json`; the paper and this dataset are the
 source of truth for the release. The executable runner now records its
 protocol, reference-data digest, actual objective-function evaluations, and
 per-run LLM evidence so a fresh archive can be audited against that contract.
-The frozen aggregate was generated on the project's other execution host using
-the same protocol mirrored by this repository. It is therefore treated as the
-paper-data reference; a full matrix rerun is not required merely to prepare the
-submission or align the release materials. Local checks validate the schema,
-protocol, and digest; numerical regeneration requires the original raw-run
-archive or the original generating host/version.
+The aggregate is retained as the confirmed paper-data reference. Its original
+generating host, score definitions and source revision must be recovered from
+the originating record; the v2 code is not asserted to reproduce it. Local
+checks validate the schema, declared protocol and digest. A fresh matrix
+requires independent versioned raw records and cannot replace that provenance.
 The frozen aggregate dataset is not presented as a substitute for raw runs;
 when raw evidence is distributed, it must contain one record per
 `(algorithm, problem, run_id)`, the seed, resolved configuration, environment

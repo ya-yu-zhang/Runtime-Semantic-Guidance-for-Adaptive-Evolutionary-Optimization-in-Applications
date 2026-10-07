@@ -1,5 +1,6 @@
 %% SLIM-SACCCA Supplementary Materials for Expert Systems with Applications.
 \documentclass[a4paper,fleqn]{cas-sc}
+\usepackage{lmodern}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{graphicx}
 \usepackage{multirow}
@@ -17,7 +18,6 @@
 \usepackage{url}
 \usepackage{hyperref}
 \usepackage{verbatim}
-\usepackage{bbm}
 \usepackage{array}
 \allowdisplaybreaks
 \theoremstyle{plain}
@@ -53,7 +53,7 @@
 \affiliation[6]{organization={College of Marine Electrical Engineering, Dalian Maritime University}, city={Dalian}, country={China}}
 \cortext[cor1]{Corresponding author}
 \begin{abstract}
-This document provides convergence curves, extended-budget results, mathematical analysis, sensitivity studies, reproducibility notes, application-benchmark configurations, and implementation details for the main ESWA manuscript. It contains only supporting material for the results reported in the manuscript; uncompleted comparison protocols are maintained separately in the project repository.
+This document preserves reported convergence curves and sensitivity summaries, and provides extended-budget protocols, conditional mathematical analysis, reproducibility notes, application configurations, and versioned implementation details for the main ESWA manuscript. It contains only supporting material for the results reported in the manuscript; uncompleted comparison protocols are maintained separately in the project repository.
 \end{abstract}
 \begin{keywords}
 evolutionary optimization \sep reproducibility \sep benchmark protocol \sep application configuration \sep supplementary materials
@@ -63,7 +63,7 @@ evolutionary optimization \sep reproducibility \sep benchmark protocol \sep appl
 
 \section*{Supplementary Materials Overview}
 
-This document provides supplementary materials for the main ESWA manuscript ``Runtime Semantic Guidance for Adaptive Evolutionary Optimization in UAV and Wireless Sensor Network Applications'', including convergence curves for all benchmark functions, extended experimental results, mathematical analysis, parameter-sensitivity sweeps, reproducibility notes, the SACCCA executor specification, application-benchmark configurations, dimensionality scalability. All references to the main paper are to that article; section labels of the form ``S$ n $'' denote the $ n $-th section of this Supplementary Materials document.
+This document provides supplementary materials for the main ESWA manuscript ``Runtime Semantic Guidance for Adaptive Evolutionary Optimization in UAV and Wireless Sensor Network Applications'', including convergence curves for all benchmark functions, extended experimental protocols, mathematical analysis, parameter-sensitivity sweeps, reproducibility notes, the SACCCA executor specification, application-benchmark configurations, dimensionality scalability. All references to the main paper are to that article; section labels of the form ``S$ n $'' denote the $ n $-th section of this Supplementary Materials document.
 
 %% ============================================================================
 %% SECTION S1: CONVERGENCE CURVES
@@ -73,18 +73,18 @@ This document provides supplementary materials for the main ESWA manuscript ``Ru
 
 \subsection{CEC2020 Benchmark Convergence}
 
-Figure~S1 presents convergence profiles for all 10 CEC2020 functions (30D, 50,000 FEs) across 9 algorithms, averaged over 30 independent runs. SLIM-SACCCA achieves superior or competitive convergence on 7 of 10 functions, with the largest advantages on hybrid functions ($F_5$--$F_8$) where LLM semantic guidance coordinates exploration--exploitation transitions most effectively.
+Figure~S1 presents convergence profiles for all 10 CEC2020 functions (30D, 50,000 FEs) across 9 algorithms, averaged over 30 independent runs. The frozen final means are smallest for SLIM-SACCCA on seven functions. CEC2020 hybrid functions are $F_5$--$F_7$, while $F_8$--$F_{10}$ are composition functions. The reported profiles alone do not identify which control component causes a convergence pattern.
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{cec2020_convergence.pdf}
-\caption{Supplementary Figure S1: CEC2020 Benchmark Convergence Curves (30D, 50,000 FEs). Convergence profiles for all 10 functions across the nine in-repository implementations (including the LLaMEA-inspired proxy) averaged over 30 independent runs. Any superiority statement is conditional on the archived raw runs.}
+\caption{Supplementary Figure S1: CEC2020 Benchmark Convergence Curves (30D, 50,000 FEs). Convergence profiles for all 10 functions across the nine in-repository implementations (including the LLaMEA-inspired proxy) averaged over 30 independent runs. The original iteration axis is retained; FE-aligned trajectories cannot be reconstructed from endpoint aggregates. The legend key LLaMEA denotes the in-repository proxy.}
 \label{fig:s1_cec2020}
 \end{figure*}
 
 \subsection{CEC2022 Benchmark Convergence}
 
-Figure~S2 presents convergence profiles for all 12 CEC2022 functions (20D, 50,000 FEs) across 9 algorithms, averaged over 30 independent runs. SLIM-SACCCA achieves superior convergence on 8 of 12 functions, with the fastest convergence on hybrid and composition functions where LLM semantic guidance is most effective.
+Figure~S2 presents convergence profiles for all 12 CEC2022 functions (20D, 50,000 FEs) across 9 algorithms, averaged over 30 independent runs. The frozen final means are smallest for SLIM-SACCCA on eight functions; this count is descriptive and does not establish significant superiority over each competitor.
 
 \begin{figure*}[!t]
 \centering
@@ -111,7 +111,7 @@ The rank, call-frequency, cost, and significance statements for these budget con
 
 The main paper retains the conditional $\varepsilon$-reachability theorem. This section records its assumptions and proof, and distinguishes the conditional search-capability statement from finite-budget empirical performance. No asymptotic expected-rate theorem is claimed for the adaptive LLM--RL system.
 
-\subsection{Proof of Theorem 1 (main manuscript)}
+\subsection{Proof of the Conditional Reachability Result (main manuscript)}
 
 For this proof, $Z_t$ denotes the augmented runtime state defined in the main manuscript, $\mathcal{S}_{\varepsilon}=\{x\in\Omega:f(x)-f^*<\varepsilon\}$, and $\tau_{\varepsilon}$ is the first iteration at which the population contains a point in $\mathcal{S}_{\varepsilon}$.
 
@@ -151,7 +151,7 @@ LLM-integrated optimization introduces API non-determinism. Mitigation strategie
 \item \textbf{Fixed Temperature}: $\tau=0.3$ balances determinism and creative exploration
 \item \textbf{Model Versioning}: GPT-4o-mini version \texttt{gpt-4o-mini-2024-07-18} pinned across all experiments
 \item \textbf{Structured Output Parsing}: JSON fallback parser; success and retry rates are computed from archived per-call logs
-\item \textbf{Statistical Robustness}: 30 independent runs absorb LLM-induced variance
+\item \textbf{Statistical Robustness}: 30 declared runs summarize variability; no run count removes provider drift or guarantees exact replay
 \item \textbf{Seed Management}: Random seeds are fixed for the EA and RL components; LLM calls are represented by non-sensitive per-call metadata and prompt hashes, while full prompt-response replay is optional and subject to provider and privacy constraints
 \end{itemize}
 
@@ -171,7 +171,7 @@ For researchers without access to GPT-4o-mini:
 \section{SACCCA Executor: Detailed Description}
 \label{sec:sm_saccca}
 
-The Self-Adaptive Cooperative Co-evolutionary Cultural Algorithm (SACCCA) serves as the base evolutionary executor. Each iteration proceeds through four phases:
+The Self-Adaptive Candidates Cooperation and Competition Algorithm (SACCCA) serves as the base evolutionary executor. Each iteration proceeds through four phases:
 
 \textbf{(1) Self-Learning Phase:} Each individual $X_i$ updates toward the global best, scaled by learning ability $\omega_i$ and relative fitness gap $a_i = |f_{\text{best}} - f_i| / |f_{\text{best}} - f_{\text{worst}}|$:
 \begin{equation}
@@ -216,7 +216,9 @@ Problem scales:
 
 \subsection{Wireless Sensor Network (WSN) Deployment}
 
-WSN deployment optimizes $n$ sensor node positions within a 1000$\times$1000m monitoring area. The minimization score is the negative weighted utility of five normalized benefits---coverage (10), connectivity (15), energy balance (3), spatial uniformity (5), and high-risk-zone coverage (25)---plus the positive interference penalty. Candidate coordinates are projected to the area bounds before evaluation, so the reported ForestFireWSN objective has no separate out-of-bounds penalty. Thus larger service-quality benefits produce a more negative score, whereas close-node interference increases the score.
+WSN deployment optimizes $n$ sensor node positions within a 1000$\times$1000m monitoring area. The minimization score is the negative weighted utility of five normalized benefits---coverage (10), connectivity (15), energy balance (3), spatial uniformity (5), and high-risk-zone coverage (25)---plus the positive interference penalty. Candidate coordinates are projected to the area bounds before evaluation, so the normalized release objective has no separate out-of-bounds penalty. Its lower bound is $-58$; the historical table scores remain on their original reporting scale and require the original scoring definition for a mapping. Thus larger service-quality benefits produce a more negative score, whereas close-node interference increases the score.
+
+The revised evaluator uses fixed Monte Carlo points per instance (500 area points and 50 per risk zone). The sampling seed is the paired trial seed. Nominal sensing and communication radii are 50 m and 100 m; dense vegetation and mountainous terrain reduce the effective radii to 45 m and 80 m. Risk zones are centered at $(200,200)$ and $(800,800)$ with radii 120 m and 100 m. Weights are $(10,15,3,5,25)$, with a penalty of 2 per pair closer than 10 m. Candidate projection does not mutate the input. The runner exports these definitions with the measured FE trace. These are versioned release definitions, not an inferred historical score transform.
 
 Problem scales:
 \begin{itemize}
@@ -241,7 +243,7 @@ The LLM query contains the 12-dimensional summary state rather than the full pop
 From CEC2020 (30D) and CEC2022 (20D) experiments:
 \begin{itemize}
 \item SLIM-SACCCA's relative advantage over MadDE increases from Avg. Rank difference 1.00 (CEC2022) to 2.50 (CEC2020)
-\item Per-iteration time increases by $\sim$1.5$\times$ from 20D to 30D in the archived measurements; this is an empirical scaling observation rather than a proof of a universal $O(N^2D)$ law
+\item A historical runtime ratio of about $1.5$ between the 20D and 30D settings is retained as a reported observation. Because the CEC suites contain different functions, this comparison does not isolate a dimensionality effect or establish a universal complexity law
 \item LLM call frequency is logged per run and must be summarized from the release manifest; no fixed average is assumed across dimensions
 \end{itemize}
 
@@ -266,7 +268,7 @@ The authors declare the following:
 \item \textbf{Data availability}~The CEC2020 and CEC2022 suites are publicly available from the IEEE Congress on Evolutionary Computation (CEC) website. The MUCTA and WSN instances are application-inspired synthetic benchmarks generated by the procedures in the main paper and this section. The release includes the frozen aggregate reference, protocol metadata, and its SHA-256 digest; exact generated instances, seeds, manifests, and raw runs are released when available.
 \item \textbf{Materials availability}~Not applicable.
 \item \textbf{Code availability}~The source, prompt templates, configuration, locked dependencies, raw-run schema, and validation scripts are maintained at \href{https://github.com/ya-yu-zhang/Runtime-Semantic-Guidance-for-Adaptive-Evolutionary-Optimization-in-Applications}{GitHub repository}. The final release identifies the frozen reference-data digest, declared protocol, and source version corresponding to the manuscript. API-dependent runs require a user-supplied key; the no-LLM mode is provided for code-path verification and is not a substitute for the LLM-enabled results.
-\item \textbf{Author contribution}~Shu-Chuan Chu: Validation, Supervision, Writing - review \& editing. Ya-Yu Zhang: Methodology, Data curation, Software, Writing - original draft. Tong-Bang Jiang: Conceptualization, Methodology, Formal analysis. Shyi-Ming Chen: Methodology, Formal analysis. Vaclav Snasel: Methodology. Jeng-Shyang Pan: Methodology, Validation, Writing - review \& editing, Supervision. All authors have read and approved the final manuscript.
+\item \textbf{Author contribution}~Shu-Chuan Chu: Validation, Supervision, Writing - review \& editing. Ya-Yu Zhang: Methodology, Data curation, Software, Writing - original draft. Tong-Bang Jiang: Conceptualization, Methodology, Formal analysis. Shyi-Ming Chen: Methodology, Formal analysis. Vaclav Snasel: Methodology. Jeng-Shyang Pan: Methodology, Validation, Writing - review \& editing, Supervision. Final author approval is required before submission.
 \end{itemize}
 
 \begin{appendices}
@@ -277,7 +279,7 @@ The convergence profiles of all 22 CEC functions (10 from CEC2020 and 12 from CE
 
 \section*{Reference Implementations}
 \label{app:ref-impl}
-The LLM orchestrator used in the main paper is the GPT-4o-mini model accessed via the OpenRouter unified API. The full prompt templates, the call configuration, and the rule-based fallback are documented in Appendix~A of the main paper.
+The release LLM orchestrator is the GPT-4o-mini model accessed via the OpenRouter unified API. The full prompt templates, the call configuration, and the rule-based fallback are documented in Appendix~A of the main paper.
 
 \end{appendices}
 

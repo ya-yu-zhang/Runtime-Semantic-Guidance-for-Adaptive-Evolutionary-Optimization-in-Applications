@@ -34,7 +34,8 @@ class PSO(BaseOptimizer):
         gbest_fitness = pbest_fitness[gbest_idx]
         
         self.history = [gbest_fitness]
-        
+        self.history_fes = [self.n_evals]
+
         for _ in range(self.max_iter):
             for i in range(self.pop_size):
                 r1, r2 = np.random.rand(2)
@@ -61,5 +62,7 @@ class PSO(BaseOptimizer):
                         gbest_fitness = fitness
             
             self.history.append(gbest_fitness)
+            self.history_fes.append(self.n_evals)
         
         return gbest, gbest_fitness, self.history
+

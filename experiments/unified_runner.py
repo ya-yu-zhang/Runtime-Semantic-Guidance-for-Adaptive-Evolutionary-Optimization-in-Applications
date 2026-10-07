@@ -127,6 +127,8 @@ def _create_problem_instance(problem_suite: str, scale_config: Dict[str, Any], c
             'num_nodes': num_nodes,
             'sensing_range': sensing_r,
             'communication_range': comm_r,
+            'sampling': {'seed': config.get('experiment', {}).get('random_seed') or 42,
+                         'coverage_points': 500, 'risk_points_per_zone': 50},
             'optimization': {
                 'max_iterations': config.get('experiment', {}).get('max_iter', 500),
                 'population_size': config.get('experiment', {}).get('pop_size', 100)
@@ -187,10 +189,26 @@ def run_single_trial(
     
     # Ensure reproducibility for each trial
     trial_seed = (config['experiment'].get('seed') or config['experiment'].get('random_seed') or 42) + run_id * 100
+    config = copy.deepcopy(config)
+    config['experiment']['random_seed'] = trial_seed
     set_seed(trial_seed)
 
     # Get problem instance from the factory
     objective_func, dim, bounds, problem = _create_problem_instance(problem_suite, scale_config, config)
+    set_seed(trial_seed)
+    objective_spec = {
+        'problem_suite': problem_suite, 'dimension': dim, 'bounds': list(bounds),
+        'instance_seed': trial_seed, 'optimization_seed': trial_seed,
+        'version': 'eswa-alignment-v2', 'scale_config': copy.deepcopy(scale_config),
+    }
+    if hasattr(problem, 'objective_specification'):
+        objective_spec.update(problem.objective_specification())
+    elif problem_suite == 'uav':
+        objective_spec.update({
+            'version': 'uav-assignment-v2', 'weights': dict(problem.weights),
+            'targets': [{'position': t.position.tolist(), 'priority': float(t.priority.value)}
+                        for t in problem.environment.targets],
+        })
 
     # Record start time
     start_time = time.time()
@@ -241,6 +259,8 @@ def run_single_trial(
                 'macro_strategy_history': [s.get('macro_strategy_name', 'unknown') 
                                            for s in history_dict.get('strategy_history', [])],
                 'llm_usage': history_dict.get('llm_usage', {}),
+                'fe_history': history_dict.get('fe_history', []),
+                'objective_specification': objective_spec,
             }
         )
         
@@ -288,6 +308,8 @@ def run_single_trial(
                 success=best_fit < config.get('experiment', {}).get('target_fitness', 1e-8),
                 additional_metrics={
                     'algorithm': alg_name,
+                    'fe_history': list(getattr(alg, 'history_fes', [])),
+                    'objective_specification': objective_spec,
                     'llm_usage': {
                         'api_calls': 0,
                         'total_tokens': 0,
@@ -394,6 +416,9 @@ def run_benchmark_suite(
                             'success': bool(rr.success),
                             'error': str(rr.additional_metrics.get('error', '')),
                             'llm_usage': rr.additional_metrics.get('llm_usage', {}),
+                            'convergence_history': list(rr.convergence_history),
+                            'fe_history': rr.additional_metrics.get('fe_history', []),
+                            'objective_specification': rr.additional_metrics.get('objective_specification', {}),
                         })
                 except Exception as e:
                     logger.error(f"    Trial failed for {alg} on run {run}: {e}")

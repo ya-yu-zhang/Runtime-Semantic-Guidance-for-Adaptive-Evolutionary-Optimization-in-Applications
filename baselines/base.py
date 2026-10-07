@@ -18,6 +18,7 @@ class BaseOptimizer(ABC):
         self.best_fitness = float('inf')
         self.best_solution = None
         self.history = []
+        self.history_fes = []
         self.n_evals = 0 # Add a unified evaluation counter
     
     def initialize_population(self) -> np.ndarray:
@@ -37,6 +38,7 @@ class BaseOptimizer(ABC):
         """Reset per-run bookkeeping before an optimizer is reused."""
         self.n_evals = 0
         self.history = []
+        self.history_fes = []
         self.best_fitness = float('inf')
         self.best_solution = None
 

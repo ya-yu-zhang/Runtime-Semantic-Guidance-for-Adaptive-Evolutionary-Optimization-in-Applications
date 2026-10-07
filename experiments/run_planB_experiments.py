@@ -193,6 +193,25 @@ def write_raw_archive(records, config, mode, root: Path):
     (run_dir / 'config_resolved.yaml').write_text(
         yaml.safe_dump(config, sort_keys=False, allow_unicode=True), encoding='utf-8'
     )
+    # Histories are stored with the measured evaluation axis. They are not
+    # interpolated or reconstructed from endpoint means and variances.
+    with (run_dir / 'convergence.jsonl').open('w', encoding='utf-8') as curves, \
+         (run_dir / 'objective_definitions.jsonl').open('w', encoding='utf-8') as definitions:
+        for record in records:
+            identity = {key: record.get(key) for key in
+                        ('algorithm', 'suite', 'problem', 'run_id', 'seed')}
+            values = record.get('convergence_history', [])
+            fes = record.get('fe_history', [])
+            if record.get('error') or not all(np.isfinite(v) for v in values):
+                curves.write(json.dumps({**identity, 'error': record.get('error') or
+                    'nonfinite_trace', 'fitness': [], 'fes': [], 'axis_available': False}) + '\n')
+                continue
+            if fes and len(fes) != len(values):
+                raise ValueError(f"FE trace length mismatch: {identity}")
+            curves.write(json.dumps({**identity, 'fitness': values, 'fes': fes,
+                                     'axis_available': bool(fes)}, allow_nan=False) + '\n')
+            definitions.write(json.dumps({**identity, 'objective': record.get(
+                'objective_specification', {})}, allow_nan=False) + '\n')
     manifest = {
         'synthetic': False,
         'evidence_status': 'raw_objective_runs',
@@ -233,7 +252,8 @@ def write_raw_archive(records, config, mode, root: Path):
         'n_records': len(records),
         'archive_artifacts': [
             'raw_runs.csv', 'summary.csv', 'statistics.json',
-            'config_resolved.yaml', 'manifest.json', 'report.md'
+            'config_resolved.yaml', 'manifest.json', 'report.md',
+            'convergence.jsonl', 'objective_definitions.jsonl'
         ],
     }
     manifest.update(_git_provenance(root))

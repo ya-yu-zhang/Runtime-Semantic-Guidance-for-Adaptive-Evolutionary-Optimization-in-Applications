@@ -44,7 +44,8 @@ class MadDE(BaseOptimizer):
         arc_size = int(self.pop_size * 2.0)
         
         self.history = [best_fitness]
-        
+        self.history_fes = [self.n_evals]
+
         for gen in range(self.max_iter):
             S_F, S_CR, S_delta = [], [], []
             
@@ -138,5 +139,7 @@ class MadDE(BaseOptimizer):
                 k = (k + 1) % self.H
             
             self.history.append(best_fitness)
+            self.history_fes.append(self.n_evals)
         
         return best, best_fitness, self.history
+

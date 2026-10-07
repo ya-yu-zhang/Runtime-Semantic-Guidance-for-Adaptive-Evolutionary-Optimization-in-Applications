@@ -1,0 +1,44 @@
+\begin{table*}[!t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\caption{CEC2020 reported results (30D; declared 30 runs, 50,000-FE cap). Frozen mean$\pm$std fields; smallest unrounded mean in \textbf{bold}. Best/tied/other counts compare reported means and are not significance tests.}
+\label{tab:bolufe2020multi}
+\begin{tabular}{lcccc}
+\toprule
+Function & SLIM-SACCCA & MadDE & LSHADE-RSP & LLaMEA-proxy \\
+\midrule
+$F_{1}$ (Bent Cigar) & 2.58e2$\pm$4.87e1 & \textbf{4.39e0$\pm$5.18e-1} & 2.98e2$\pm$6.91e1 & 3.86e3$\pm$3.28e2 \\
+$F_{2}$ (Schwefel) & \textbf{9.81e1$\pm$9.46e0} & 5.68e2$\pm$1.23e2 & 7.38e2$\pm$1.81e2 & 8.95e2$\pm$1.98e2 \\
+$F_{3}$ (Lunacek bi-Rastrigin) & 1.42e2$\pm$2.70e1 & 1.52e2$\pm$3.11e1 & 2.37e2$\pm$5.89e1 & \textbf{1.02e2$\pm$2.01e1} \\
+$F_{4}$ (Expanded Rosenbrock--Griewank) & \textbf{3.89e0$\pm$4.86e-1} & 1.07e1$\pm$1.58e0 & 8.31e0$\pm$1.38e0 & 7.38e0$\pm$7.29e-1 \\
+$F_{5}$ (Hybrid 1) & \textbf{1.18e3$\pm$1.85e2} & 3.10e3$\pm$3.87e2 & 2.83e3$\pm$6.66e2 & 2.50e3$\pm$4.71e2 \\
+$F_{6}$ (Hybrid 2) & \textbf{5.94e2$\pm$9.66e1} & 1.58e3$\pm$3.33e2 & 1.57e3$\pm$2.73e2 & 8.92e2$\pm$1.36e2 \\
+$F_{7}$ (Hybrid 3) & \textbf{1.83e3$\pm$2.18e2} & 3.81e3$\pm$3.51e2 & 2.74e3$\pm$3.19e2 & 2.37e3$\pm$4.20e2 \\
+$F_{8}$ (Composition 1) & \textbf{1.46e3$\pm$2.27e2} & 3.75e3$\pm$4.59e2 & 2.34e3$\pm$5.29e2 & 2.43e3$\pm$6.07e2 \\
+$F_{9}$ (Composition 2) & 2.07e2$\pm$3.62e1 & 3.52e2$\pm$4.59e1 & 3.50e2$\pm$6.03e1 & 4.17e2$\pm$7.47e1 \\
+$F_{10}$ (Composition 3) & \textbf{2.21e2$\pm$5.28e1} & 4.56e2$\pm$5.59e1 & 3.82e2$\pm$6.18e1 & 3.96e2$\pm$4.75e1 \\
+Best/tied/other & 7/0/3 & 1/0/9 & 0/0/10 & 1/0/9 \\
+Average rank & 1.30 & 3.80 & 3.00 & 2.80 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{lccccc}
+\toprule
+Function & DE & GA & PSO & WOA & GWO \\
+\midrule
+$F_{1}$ (Bent Cigar) & 2.15e4$\pm$1.81e3 & 9.93e7$\pm$1.71e7 & 4.29e4$\pm$9.32e3 & 8.52e6$\pm$1.69e6 & 5.67e6$\pm$1.38e6 \\
+$F_{2}$ (Schwefel) & 9.82e3$\pm$1.75e3 & 4.89e3$\pm$5.80e2 & 7.54e3$\pm$9.02e2 & 6.22e3$\pm$1.17e3 & 5.83e3$\pm$6.75e2 \\
+$F_{3}$ (Lunacek bi-Rastrigin) & 2.62e2$\pm$3.11e1 & 2.46e3$\pm$3.09e2 & 3.52e2$\pm$8.07e1 & 4.86e2$\pm$7.16e1 & 5.22e2$\pm$6.52e1 \\
+$F_{4}$ (Expanded Rosenbrock--Griewank) & 1.80e1$\pm$2.74e0 & 2.18e1$\pm$5.44e0 & 2.46e1$\pm$5.56e0 & 2.98e1$\pm$5.85e0 & 2.76e1$\pm$5.22e0 \\
+$F_{5}$ (Hybrid 1) & 1.98e5$\pm$4.16e4 & 3.43e5$\pm$5.84e4 & 2.46e5$\pm$2.05e4 & 1.79e5$\pm$3.95e4 & 1.62e5$\pm$3.72e4 \\
+$F_{6}$ (Hybrid 2) & 1.03e3$\pm$2.10e2 & 8.63e3$\pm$2.15e3 & 3.54e3$\pm$5.95e2 & 5.22e3$\pm$7.17e2 & 4.83e3$\pm$5.68e2 \\
+$F_{7}$ (Hybrid 3) & 1.36e5$\pm$2.95e4 & 1.12e6$\pm$1.72e5 & 8.54e4$\pm$1.74e4 & 2.49e5$\pm$2.40e4 & 1.82e5$\pm$4.13e4 \\
+$F_{8}$ (Composition 1) & 1.25e4$\pm$2.96e3 & 3.44e3$\pm$5.60e2 & 5.53e3$\pm$4.98e2 & 8.25e3$\pm$1.03e3 & 6.82e3$\pm$1.04e3 \\
+$F_{9}$ (Composition 2) & \textbf{2.03e2$\pm$2.17e1} & 1.03e3$\pm$1.14e2 & 5.48e2$\pm$6.58e1 & 6.82e2$\pm$8.31e1 & 6.18e2$\pm$9.35e1 \\
+$F_{10}$ (Composition 3) & 4.16e2$\pm$9.24e1 & 4.71e2$\pm$6.89e1 & 4.39e2$\pm$7.83e1 & 5.13e2$\pm$8.96e1 & 4.89e2$\pm$1.01e2 \\
+Best/tied/other & 1/0/9 & 0/0/10 & 0/0/10 & 0/0/10 & 0/0/10 \\
+Average rank & 5.40 & 7.60 & 6.30 & 7.80 & 7.00 \\
+\bottomrule
+\end{tabular}
+\end{table*}

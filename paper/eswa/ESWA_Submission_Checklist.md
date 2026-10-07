@@ -1,82 +1,81 @@
 # ESWA submission checklist
 
-This checklist is for the ESWA submission package. The manuscript and frozen
-paper dataset are treated as the reporting baseline; executable-code checks
-and optional fresh raw archives are tracked separately.
+This is the review checklist for the public source package. Confirmed numerical
+results are retained; executable corrections are versioned separately as
+`eswa-alignment-v2`. This checklist does not certify a journal submission or
+full replay of the historical runs.
 
-## Journal fit and manuscript package
+## Source and reporting package
 
-- [x] Scope is framed around an intelligent system with UAV and wireless sensor network applications.
-- [x] The main manuscript uses the Elsevier CAS single-column class.
-- [x] The title, abstract, keywords, highlights, declarations, and references are in the ESWA package.
-- [x] Separate editable highlights files are present: `ESWA_Highlights.txt` and `ESWA_Highlights.docx`.
-- [x] A separate supplementary-materials manuscript is present.
-- [x] The cover letter names Expert Systems with Applications and states originality and exclusivity.
-- [ ] Confirm the current Editorial Manager article type and upload category at submission time.
+- [x] Main and supplementary manuscripts use the bundled Elsevier CAS template.
+- [x] Six author names and affiliations, title, abstract, keywords, plain-text
+      highlights, declarations, and bibliography are present.
+- [x] Main CEC/UAV/WSN tables are generated directly from the frozen aggregate file.
+- [x] Descriptive ranks and function-block Friedman/Nemenyi summaries use the
+      unrounded reported means; best-mean counts are not significance tests.
+- [x] Actual learning interfaces, training schedules, memory decay, request
+      accounting, and post-run CLSD scope are described consistently.
+- [x] Architecture diagrams are regenerated from the implementation interfaces;
+      original performance figures are retained as historical artifacts.
+- [x] Writing-assistance disclosure includes this revision's code review,
+      statistical-reporting scripts, and implementation diagrams.
+- [ ] Check the private cover letter and editable highlights before upload.
+      They are not included in the public package and were not audited here.
+- [ ] Restore private corresponding-author contact details and ORCIDs in the
+      submission copy; the public source intentionally omits them.
+- [ ] Obtain every author's approval of the final content, contributions,
+      declarations, and author order.
+- [ ] Confirm current journal article type and upload requirements at submission.
 
-## Author and declaration checks
+## Reference preservation and implementation checks
 
-- [x] All six authors and affiliations are listed in the CAS front matter.
-- [x] A corresponding author and email address are identified.
-- [x] Funding and competing-interest statements are included.
-- [x] Data availability and code availability statements are included.
-- [x] CRediT contributions are included.
-- [x] Generative-AI use in the writing process is disclosed.
-- [ ] Confirm every author has approved the final files and author order.
-- [ ] Confirm ORCID identifiers and institutional postal addresses in Editorial Manager.
+- [x] `results/planB/planB_results.json` is unchanged byte-for-byte.
+- [x] `python tools/verify_paper_reference.py` verifies the retained matrix and
+      SHA-256 `ef13c5f1b8fa43b6bc750c1572439258cf0911c4c89ee9a5a53ca2d846c3b894`.
+- [x] `python tools/sync_paper_results.py --check` detects stale tables,
+      summary statistics, and the actual request-wrapper source listing.
+- [x] Full local Python regression: **149 passed, 1 skipped**. The skipped
+      check concerns the private editable-highlights DOCX, not a code failure.
+- [x] Behavioral checks cover unclipped stagnation triggers, admission-aware
+      milestones, normalized diversity, matching state-memory encoding,
+      repeatable WSN scoring, trial seeds, FE-limited landscape probes, and
+      shrinking-population/partial-generation FE caps.
+- [x] New raw archives include objective definitions and measured convergence
+      FE axes rather than interpolated or reconstructed trajectories.
+- [x] New manifests distinguish revised execution from historical aggregates;
+      diagnostic runs are not relabelled as the original paper experiments.
+- [ ] Recover the original WSN score formula/source version and reporting
+      scale. Do not invent a transformation to fit the retained table.
+- [ ] Recover original `std`, `best`, and `worst` units, aggregation levels,
+      and SD convention before claiming run-level statistical replay.
+- [ ] Recover original execution-date/environment records and auxiliary
+      sensitivity, CMA-ES-P, cost-denominator, and solution-coordinate archives.
+- [ ] Release genuine run-level records when available. Any new full-matrix
+      archive must pass `tools/validate_reproducibility.py --paper-matrix`.
+- [ ] Complete the planned rule-based/RL-only and KG-reset comparisons before
+      claiming their results or isolated causal effects.
 
-## Reproducibility and experiment evidence
+See [RESULTS_ALIGNMENT.md](RESULTS_ALIGNMENT.md) for the exact historical-data
+and revised-implementation correspondence. The declared reference matrix has
+5,940 CEC runs and 1,620 application runs; this is the aggregate reporting scope,
+not evidence that a complete raw archive has been regenerated locally.
 
-- [x] Python regression suite passes after the submission-critical fixes.
-- [x] The MA-DQN observation now matches the declared 12-dimensional input.
-- [x] Successful knowledge-graph pattern extraction is reachable.
-- [x] The rule-based ablation cannot inherit ambient API credentials.
-- [x] All baseline objective evaluations use the shared function-evaluation counter.
-- [x] The baseline factory caps fixed-population iterations so initialization is included in the FE cap.
-- [x] Raw archives are checked by `tools/validate_reproducibility.py`; synthesized aggregate reconstructions are rejected.
-- [x] The frozen manuscript reference dataset is verified by `tools/verify_paper_reference.py` and its digest is recorded by new run manifests.
-- [x] The runner records per-run LLM availability, successful calls, token counts, parsing outcomes, and cost metadata without storing prompts or secrets.
-- [x] The integrated RL and SACCCA paths share one hard FE cap; the 2,000-FE smoke matrix records exactly 2,000 FEs for all 12 arms.
-- [x] Confirm the frozen paper matrix scope explicitly: 5,940 CEC runs (22 functions × 9 arms × 30 runs), plus 1,620 application runs if all six application scales use all nine arms.
-- [ ] Distribute a fresh raw per-run archive, configurations, environment information, and commit hash if the journal or repository release requires run-level evidence.
-- [ ] Recompute every table, p-value, effect size, rank, and figure from the archived raw results.
-- [ ] Add completed results for the rule-based replacement, RL-only comparison, and KG-reset protocol before claiming those conclusions.
-- [ ] Replace any “upon acceptance” wording if the repository is already public at submission.
-- [ ] Publish the exact repository release tag and verify that the canonical URL resolves before submission.
+## Build and final upload
 
-## Final upload audit
+- [x] `python tools/build_eswa.py` builds the supplement before the main PDF,
+      with bibliography and reference passes and no shell escape.
+- [x] The rebuilt PDFs have embedded outline fonts and resolved citations and
+      cross-references. Bibliography: 42 cited entries, including four added
+      primary references for related work and statistical methodology.
+- [x] Title pages, algorithms, tables, figures, and pagination were visually
+      inspected. Main PDF: 32 physical pages (including the highlights page);
+      supplementary PDF: 6 pages. The CEC result panels use about 8-point type.
+- [ ] Review the actual editorial-system preview before final submission.
+- [ ] Upload the final source, PDFs, highlights, supplementary material,
+      figures, and approved private cover letter in the requested categories.
+- [ ] Identify the exact repository commit/release and test access through
+      the availability link used in the submission.
 
-- [x] Compile main manuscript and supplementary materials with the CAS template; the current local build produces a 29-page main manuscript and a 6-page supplement.
-- [ ] Check all figures at publication resolution and confirm editable tables/equations.
-- [x] Check that every cited reference appears in the bibliography and vice versa; all 39 cited keys resolve against `references.bib`.
-- [x] Check that no old Springer, Applied Intelligence, MDPI, or anonymous-author files are uploaded accidentally.
-- [ ] Upload source files, manuscript PDF, highlights, figures, supplementary material, and cover letter as separate items.
-- [ ] Review the generated PDF and the Editorial Manager preview before final approval.
-
-## Local validation note
-
-The submission source passes the static CAS-front-matter checks and the Python
-regression suite. A full local MiKTeX build completed successfully: the main
-manuscript has 29 pages and the supplementary material has 6 pages. The final
-logs contain no missing-file, fatal-error, or undefined-reference messages.
-The remaining CAS warnings concern title-box spacing and duplicate PDF anchor
-names introduced by the external supplementary-document labels; visual checks
-show no clipped text or unreadable figures.
-
-## Current ESWA format audit
-
-- [x] The CAS single-column class and front matter are suitable for the Elsevier submission workflow.
-- [x] The abstract is standalone and defines the benchmark-suite name.
-- [x] The manuscript has six keywords, within the current maximum of six.
-- [x] The supplementary manuscript contains supporting analyses only; uncompleted comparison protocols remain in the repository.
-- [x] Submitted figure PDFs are below 10 MB, and tables and equations remain editable LaTeX source.
-
-## Reference-data and code gate
-
-The manuscript tables are tied to the frozen reference dataset. The local
-`python tools/verify_paper_reference.py` check passes with the recorded SHA-256
-digest. The available `results/planB_runs` folders are one-run smoke/diagnostic
-archives rather than the 30-run paper matrix; they must not be labelled as
-paper evidence. If a fresh raw archive is distributed, it must additionally
-pass `tools/validate_reproducibility.py` with `--paper-matrix`; a reduced
-no-LLM smoke run must never be labelled as the paper's LLM-enabled evidence.
+Public code-path verification, unchanged historical outcomes, and author
+submission approval are separate checks. The outstanding generating definitions
+must remain visible until supported by their original records.

@@ -161,7 +161,8 @@ class ActorCriticController:
         Returns:
             Parameter dictionary
         """
-        state_tensor = torch.FloatTensor(state).unsqueeze(0).to(self.device)
+        neural_state = np.clip(np.nan_to_num(state, nan=0.0, posinf=10.0, neginf=-10.0), -10.0, 10.0)
+        state_tensor = torch.FloatTensor(neural_state).unsqueeze(0).to(self.device)
         
         with torch.no_grad():
             normalized_params, value = self.network(state_tensor)
@@ -176,8 +177,8 @@ class ActorCriticController:
             exploration_weight = global_strategy[0] if len(global_strategy) > 0 else 0
             if exploration_weight > 0.5:  # Enhance exploration
                 # Fine-tune parameters to increase exploration
-                normalized_params[-2] = max(0, normalized_params[-2] - 0.1)  # Lower omega_min
-                normalized_params[-1] = min(1, normalized_params[-1] + 0.1)  # Increase omega_max
+                normalized_params[0] = max(0, normalized_params[0] - 0.1)
+                normalized_params[1] = min(1, normalized_params[1] + 0.1)
         
         # Map to actual range
         if self.param_ranges is None:
@@ -190,7 +191,7 @@ class ActorCriticController:
             actual_params = np.array(actual_params)
         
         # Store
-        self.buffer['states'].append(state)
+        self.buffer['states'].append(neural_state.copy())
         self.buffer['params'].append(normalized_params)
         self.buffer['values'].append(value.cpu().item())
         
@@ -287,7 +288,8 @@ class ActorCriticController:
         # new_params shape: (batch_size, param_dim)
         advantages_expanded = advantages.detach().unsqueeze(1)  # Expand dimension
         
-        # Actor loss: improved policy gradient loss
+        # Legacy deterministic, reward-weighted parameter-head objective.
+        # This is not a stochastic log-policy gradient or TD(0) update.
         actor_loss = -(advantages_expanded * new_params).mean()
         
         self.actor_optimizer.zero_grad()

@@ -21,6 +21,8 @@ seaborn==0.13.2
 
 # Benchmark Functions (CEC2020/2022)
 opfunu==1.0.1
+# opfunu imports pkg_resources, removed from newer setuptools releases.
+setuptools==80.9.0
 cma==4.4.1
 
 # Configuration

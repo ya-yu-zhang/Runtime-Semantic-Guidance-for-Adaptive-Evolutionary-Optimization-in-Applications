@@ -1,0 +1,48 @@
+\begin{table*}[!t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\caption{CEC2022 reported results (20D; declared 30 runs, 50,000-FE cap). Frozen mean$\pm$std fields; smallest unrounded mean in \textbf{bold}. Best/tied/other counts compare reported means and are not significance tests.}
+\label{tab:cec2022}
+\begin{tabular}{lcccc}
+\toprule
+Function & SLIM-SACCCA & MadDE & LSHADE-RSP & LLaMEA-proxy \\
+\midrule
+$F_{1}$ (Unimodal) & \textbf{5.16e-2$\pm$9.76e-3} & 1.44e0$\pm$3.02e-1 & 2.27e0$\pm$2.16e-1 & 1.07e0$\pm$1.75e-1 \\
+$F_{2}$ (Basic) & \textbf{1.43e2$\pm$1.16e1} & 1.49e2$\pm$3.08e1 & 1.50e2$\pm$2.42e1 & 1.49e2$\pm$1.83e1 \\
+$F_{3}$ (Basic) & 2.18e2$\pm$1.82e1 & 3.03e2$\pm$6.38e1 & 2.76e2$\pm$5.34e1 & \textbf{2.02e2$\pm$1.92e1} \\
+$F_{4}$ (Basic) & 5.92e2$\pm$9.18e1 & 5.75e2$\pm$1.24e2 & \textbf{5.71e2$\pm$6.69e1} & 5.88e2$\pm$1.07e2 \\
+$F_{5}$ (Basic) & \textbf{1.42e2$\pm$1.77e1} & 1.89e2$\pm$2.31e1 & 2.17e2$\pm$2.96e1 & 1.67e2$\pm$2.32e1 \\
+$F_{6}$ (Hybrid 1) & \textbf{1.68e3$\pm$1.75e2} & 2.62e3$\pm$4.42e2 & 3.52e3$\pm$6.51e2 & 5.90e3$\pm$6.36e2 \\
+$F_{7}$ (Hybrid 2) & 1.66e3$\pm$1.73e2 & 1.61e3$\pm$1.41e2 & \textbf{1.59e3$\pm$2.29e2} & 1.68e3$\pm$3.67e2 \\
+$F_{8}$ (Hybrid 3) & \textbf{1.71e3$\pm$2.03e2} & 1.88e3$\pm$2.22e2 & 1.90e3$\pm$1.89e2 & 1.87e3$\pm$3.34e2 \\
+$F_{9}$ (Composition 1) & \textbf{5.68e2$\pm$7.87e1} & 8.36e2$\pm$1.37e2 & 7.64e2$\pm$1.08e2 & 1.17e3$\pm$2.05e2 \\
+$F_{10}$ (Composition 2) & \textbf{7.62e2$\pm$1.01e2} & 2.14e3$\pm$2.47e2 & 1.66e3$\pm$2.57e2 & 1.76e3$\pm$3.01e2 \\
+$F_{11}$ (Composition 3) & \textbf{8.04e2$\pm$1.57e2} & 8.73e2$\pm$7.30e1 & 8.61e2$\pm$1.84e2 & 9.32e2$\pm$8.45e1 \\
+$F_{12}$ (Composition 4) & 1.64e3$\pm$3.51e2 & \textbf{1.63e3$\pm$2.91e2} & 1.63e3$\pm$3.50e2 & 1.66e3$\pm$2.58e2 \\
+Best/tied/other & 8/0/4 & 1/0/11 & 2/0/10 & 1/0/11 \\
+Average rank & 2.08 & 3.08 & 2.92 & 3.58 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{lccccc}
+\toprule
+Function & DE & GA & PSO & WOA & GWO \\
+\midrule
+$F_{1}$ (Unimodal) & 1.00e-1$\pm$1.69e-2 & 2.33e2$\pm$4.82e1 & 5.49e0$\pm$7.63e-1 & 4.53e1$\pm$8.52e0 & 3.19e1$\pm$5.86e0 \\
+$F_{2}$ (Basic) & 1.67e2$\pm$3.35e1 & 1.80e2$\pm$2.07e1 & 1.65e2$\pm$3.36e1 & 1.72e2$\pm$1.75e1 & 1.68e2$\pm$3.65e1 \\
+$F_{3}$ (Basic) & 3.14e2$\pm$3.49e1 & 4.21e2$\pm$5.17e1 & 3.79e2$\pm$3.15e1 & 3.95e2$\pm$7.94e1 & 3.63e2$\pm$6.16e1 \\
+$F_{4}$ (Basic) & 6.89e2$\pm$1.04e2 & 7.75e2$\pm$8.96e1 & 7.18e2$\pm$1.51e2 & 7.46e2$\pm$1.37e2 & 7.12e2$\pm$6.40e1 \\
+$F_{5}$ (Basic) & 4.89e2$\pm$1.01e2 & 6.35e2$\pm$9.95e1 & 4.52e2$\pm$6.34e1 & 5.18e2$\pm$7.52e1 & 4.83e2$\pm$7.06e1 \\
+$F_{6}$ (Hybrid 1) & 1.06e5$\pm$1.55e4 & 1.38e5$\pm$1.90e4 & 9.54e4$\pm$1.69e4 & 1.15e5$\pm$1.98e4 & 1.08e5$\pm$2.03e4 \\
+$F_{7}$ (Hybrid 2) & 1.59e3$\pm$3.27e2 & 1.64e3$\pm$2.46e2 & 1.62e3$\pm$3.33e2 & 1.65e3$\pm$1.92e2 & 1.64e3$\pm$3.07e2 \\
+$F_{8}$ (Hybrid 3) & 1.77e3$\pm$2.77e2 & 2.25e3$\pm$3.12e2 & 1.98e3$\pm$3.52e2 & 2.10e3$\pm$2.80e2 & 2.05e3$\pm$3.79e2 \\
+$F_{9}$ (Composition 1) & 2.34e3$\pm$3.40e2 & 2.34e3$\pm$1.96e2 & 1.85e3$\pm$1.55e2 & 2.11e3$\pm$3.05e2 & 1.95e3$\pm$2.14e2 \\
+$F_{10}$ (Composition 2) & 2.44e3$\pm$4.53e2 & 9.93e2$\pm$8.22e1 & 2.20e3$\pm$3.82e2 & 2.35e3$\pm$4.19e2 & 2.28e3$\pm$3.76e2 \\
+$F_{11}$ (Composition 3) & 2.30e3$\pm$2.17e2 & 2.30e3$\pm$3.78e2 & 1.80e3$\pm$3.41e2 & 2.10e3$\pm$2.77e2 & 1.95e3$\pm$3.88e2 \\
+$F_{12}$ (Composition 4) & 2.63e3$\pm$4.79e2 & 2.65e3$\pm$5.21e2 & 2.50e3$\pm$2.85e2 & 2.58e3$\pm$3.44e2 & 2.55e3$\pm$2.69e2 \\
+Best/tied/other & 0/0/12 & 0/0/12 & 0/0/12 & 0/0/12 & 0/0/12 \\
+Average rank & 5.67 & 8.08 & 5.50 & 7.67 & 6.42 \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,5 +1,7 @@
 ﻿# Models Module Documentation
 
+ESWA release interface: PPO receives 17 inputs (12 features plus five guidance entries). The continuous controller is state-only and uses a deterministic reward-weighted head objective with buffered returns, not TD(0). MA-DQN uses MSE with target-update counts measured in training calls. See `paper/eswa/RESULTS_ALIGNMENT.md` for the versioned protocol; examples below may illustrate generic component use.
+
 ## Overview
 
 This module contains Reinforcement Learning (RL) models used in the SLIM-SACCCA framework for adaptive optimization control.
@@ -295,4 +297,5 @@ pytest tests/test_models.py -v
 **Last Updated:** November 29, 2025  
 **Version:** 2.0.0  
 **Maintainer:** SLIM-SACCCA Team
+
 

@@ -133,7 +133,7 @@ class AlgorithmFactory:
         # most floor((max_fes - N) / N) generations.  This prevents the old
         # 50,100-FE off-by-one overshoot when N=100 and max_fes=50,000.
         max_fes = exp_config.get('max_fes')
-        if max_fes is not None and pop_size > 0:
+        if max_fes is not None and pop_size > 0 and name != 'LSHADE-RSP':
             max_iter = min(
                 max_iter,
                 max(0, (int(max_fes) - int(pop_size)) // int(pop_size)),
@@ -141,12 +141,18 @@ class AlgorithmFactory:
 
         # Instantiate — baselines take (dim, bounds, pop_size, max_iter)
         try:
-            return algorithm_class(
+            optimizer = algorithm_class(
                 dim=dim,
                 bounds=bounds,
                 pop_size=pop_size,
                 max_iter=max_iter
             )
+            if name == 'LSHADE-RSP' and max_fes is not None:
+                # Shrinking populations cannot use the fixed-N generation
+                # conversion. The algorithm stops at the actual FE budget.
+                optimizer.max_fes = int(max_fes)
+                optimizer.max_iter = max(1, (int(max_fes) - int(pop_size) + optimizer.N_min - 1) // optimizer.N_min)
+            return optimizer
         except TypeError as e:
             # Some algorithms may accept extra kwargs
             try:

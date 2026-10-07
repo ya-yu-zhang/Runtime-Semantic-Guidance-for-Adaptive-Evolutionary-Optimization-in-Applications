@@ -35,7 +35,8 @@ class GWO(BaseOptimizer):
         delta_fit = fitness[sorted_idx[2]]
         
         self.history = [alpha_fit]
-        
+        self.history_fes = [self.n_evals]
+
         for t in range(self.max_iter):
             a = 2.0 - t * (2.0 / self.max_iter)  # Linearly decreasing from 2 to 0
             
@@ -84,5 +85,7 @@ class GWO(BaseOptimizer):
                     delta_fit = fitness[i]
             
             self.history.append(alpha_fit)
+            self.history_fes.append(self.n_evals)
         
         return alpha, alpha_fit, self.history
+

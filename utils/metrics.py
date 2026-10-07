@@ -6,7 +6,7 @@ import numpy as np
 from typing import List, Dict
 
 
-def compute_diversity(population: np.ndarray) -> float:
+def compute_diversity(population: np.ndarray, bounds=None) -> float:
     """
     Compute population diversity
     
@@ -14,7 +14,8 @@ def compute_diversity(population: np.ndarray) -> float:
         population: Population position matrix (N, dim)
         
     Returns:
-        Diversity score
+        Average pairwise distance. If bounds are supplied, divide by the
+        search-box diagonal so the score and thresholds are scale independent.
     """
     N = len(population)
     if N <= 1:
@@ -27,7 +28,15 @@ def compute_diversity(population: np.ndarray) -> float:
             dist = np.linalg.norm(population[i] - population[j])
             distances.append(dist)
     
-    return np.mean(distances) if distances else 0.0
+    diversity = float(np.mean(distances)) if distances else 0.0
+    if bounds is not None:
+        lower, upper = (np.asarray(value, dtype=float) for value in bounds)
+        widths = np.broadcast_to(upper - lower, (population.shape[1],))
+        diagonal = float(np.linalg.norm(widths))
+        if diagonal <= 0 or not np.isfinite(diagonal):
+            raise ValueError("Diversity normalization requires finite, positive bounds")
+        diversity /= diagonal
+    return diversity
 
 
 # Alias for compatibility

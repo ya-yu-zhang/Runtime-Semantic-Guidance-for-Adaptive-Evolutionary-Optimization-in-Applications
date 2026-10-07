@@ -42,7 +42,8 @@ class LLaMEA(BaseOptimizer):
         strategy_total = np.ones(self.n_strategies)
         
         self.history = [best_fitness]
-        
+        self.history_fes = [self.n_evals]
+
         for gen in range(self.max_iter):
             # Compute selection probabilities from success rates
             probs = strategy_success / (strategy_total + 1e-10)
@@ -122,5 +123,7 @@ class LLaMEA(BaseOptimizer):
                 strategy_total = strategy_total * 0.5 + 0.5
             
             self.history.append(best_fitness)
+            self.history_fes.append(self.n_evals)
         
         return best, best_fitness, self.history
+

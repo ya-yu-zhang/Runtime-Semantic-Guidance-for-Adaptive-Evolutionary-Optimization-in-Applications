@@ -86,7 +86,8 @@ class GA(BaseOptimizer):
         best_fitness = fitness[best_idx]
         
         self.history = [best_fitness]
-        
+        self.history_fes = [self.n_evals]
+
         for _ in range(self.max_iter):
             # Selection
             selected = self.tournament_selection(population, fitness)
@@ -120,5 +121,7 @@ class GA(BaseOptimizer):
                 best_fitness = fitness[current_best_idx]
             
             self.history.append(best_fitness)
+            self.history_fes.append(self.n_evals)
         
         return best, best_fitness, self.history
+

@@ -244,6 +244,7 @@ class PGDE(BaseOptimizer):
         best = population[best_idx].copy()
         best_fitness = float(fitness[best_idx])
         self.history = [best_fitness]
+        self.history_fes = [self.n_evals]
 
         for generation in range(self.max_iter):
             if not self._budget_left():
@@ -295,6 +296,7 @@ class PGDE(BaseOptimizer):
 
             best_fitness = new_best
             self.history.append(best_fitness)
+            self.history_fes.append(self.n_evals)
 
         # Final update on any residual transitions
         if self.buffer:
@@ -302,3 +304,4 @@ class PGDE(BaseOptimizer):
             self._maybe_update()
 
         return best, best_fitness, self.history
+

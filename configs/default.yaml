@@ -36,6 +36,8 @@ experiment:
 paper_protocol:
   reference_results: "results/planB/planB_results.json"
   reference_status: "frozen_aggregate_reference"
+  execution_protocol_version: "eswa-alignment-v2"
+  reference_relationship: "retained_historical_aggregates_not_generated_by_v2"
   algorithms:
     - "SLIM-SACCCA"
     - "MadDE"

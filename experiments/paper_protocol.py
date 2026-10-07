@@ -53,6 +53,7 @@ PAPER_STATE_DIM = 12
 PAPER_PPO_ACTIONS = 5
 PAPER_AC_PARAMETERS = 8
 PAPER_DQN_ACTIONS = 6
+EXECUTION_PROTOCOL_VERSION = "eswa-alignment-v2"
 
 
 def load_reference_results(path: Optional[Path | str] = None) -> Dict[str, Any]:
@@ -121,6 +122,8 @@ def paper_protocol_metadata() -> Dict[str, Any]:
     """Return a serializable protocol block for manifests and reports."""
 
     return {
+        "execution_protocol_version": EXECUTION_PROTOCOL_VERSION,
+        "reference_relationship": "retained_historical_aggregates_not_generated_by_v2",
         "reference_data": "results/planB/planB_results.json",
         "algorithms": list(PAPER_ALGORITHMS),
         "cec_suites": PAPER_CEC_SUITES,
