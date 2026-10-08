@@ -49,6 +49,8 @@ jobs:
                   raise RuntimeError('Unresolved document references: ' + stem)
               for extension in ('.tex', '.pdf', '.log', '.bbl'):
                   path = root / (stem + extension)
+                  if extension == '.bbl' and not path.exists():
+                      continue  # A document with no citations has no bibliography output.
                   items[path.name] = {'bytes': path.stat().st_size,
                                       'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
           (root / 'recovery_document_build.json').write_text(json.dumps({
