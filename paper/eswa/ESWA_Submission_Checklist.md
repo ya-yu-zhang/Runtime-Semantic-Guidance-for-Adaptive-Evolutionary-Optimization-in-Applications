@@ -95,3 +95,24 @@ not evidence that a complete raw archive has been regenerated locally.
 Public code-path verification, unchanged historical outcomes, and author
 submission approval are separate checks. The outstanding generating definitions
 must remain visible until supported by their original records.
+
+## New-evidence route selected on 2026-10-08
+
+- [x] Record the author's choice to support main empirical claims with explicitly
+      new experiments; preserve the frozen historical aggregates.
+- [x] Commit a candidate protocol, count/budget manifest and failed read-only
+      preflight; distinguish plans from completed records.
+- [x] Require successful, parsed LLM calls instead of treating failed HTTP
+      attempts as successful semantic evidence. Focused gate tests pass.
+- [ ] Obtain a clean pinned execution checkout and exact locked environment,
+      with provider access configured outside Git.
+- [ ] Implement/test explicit rule-guidance, neutral RL-only and within-run
+      KG-reset controls plus applied-guidance and per-trial checkpoint records.
+- [ ] Complete the pilot, record actual runtime/token costs and pin the final
+      protocol/source before full execution.
+- [ ] Execute/validate the 7,560-trial new main matrix and 2,520 planned control
+      trials, or document a reviewed scope revision before execution.
+- [ ] Base new main claims/tables/figures on accepted new raw evidence; keep
+      historical material explicitly disclosed and distinct.
+
+See [the new evidence protocol](new_experiments/NEW_EVIDENCE_PROTOCOL.md).

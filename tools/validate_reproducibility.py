@@ -104,7 +104,10 @@ def validate(
             errors.append(f"paper matrix contains unexpected {pair[0]}/{pair[1]}")
 
     if require_llm and rows:
-        llm_columns = {"llm_use_api", "llm_api_calls"}
+        # llm_api_calls is a compatibility field for request attempts, including
+        # failed retries. It cannot establish successful semantic guidance.
+        llm_columns = {"llm_use_api", "llm_request_attempts",
+                       "llm_successful_calls", "llm_parse_successes"}
         missing_llm_columns = llm_columns - set(rows[0].keys())
         if missing_llm_columns:
             errors.append(
@@ -116,13 +119,25 @@ def validate(
             errors.append("LLM-enabled archive contains no SLIM-SACCCA rows")
         for index, row in enumerate(slim_rows, start=2):
             use_api = str(row.get("llm_use_api", "")).strip().lower()
-            try:
-                calls = int(float(row.get("llm_api_calls", "0")))
-            except (TypeError, ValueError):
-                calls = 0
-            if use_api not in {"true", "1", "yes"} or calls <= 0:
+            counts = {}
+            for field in ("llm_request_attempts", "llm_successful_calls", "llm_parse_successes"):
+                try:
+                    value = float(row.get(field, "0"))
+                    count = int(value)
+                    if count < 0 or count != value:
+                        raise ValueError("not a nonnegative integer")
+                    counts[field] = count
+                except (TypeError, ValueError, OverflowError):
+                    errors.append(f"row {index}: invalid LLM count: {field}")
+                    counts[field] = 0
+            attempts = counts["llm_request_attempts"]
+            successful = counts["llm_successful_calls"]
+            parsed = counts["llm_parse_successes"]
+            if not 0 <= parsed <= successful <= attempts:
+                errors.append(f"row {index}: inconsistent LLM attempt/success/parse counts")
+            if use_api not in {"true", "1", "yes"} or successful <= 0 or parsed <= 0:
                 errors.append(
-                    f"row {index}: SLIM-SACCCA has no recorded successful LLM call"
+                    f"row {index}: SLIM-SACCCA has no recorded successful, parsed LLM call"
                 )
 
     groups: Dict[tuple[str, str], List[Dict[str, str]]] = defaultdict(list)

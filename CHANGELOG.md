@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Record the new-experiment evidence route with a candidate main/control
+  matrix, disclosure policy and read-only preflight; no performance runs
+  are relabelled or fabricated. Require successful, parsed LLM calls in
+  the archive gate rather than counting failed request attempts as success.
+
 - Restore exact published code/manuscript/review snapshots and their complete
   four-commit history through a read-only archival workflow. Commit an offline
   Git bundle as checksum-verified binary parts, per-file manifest and recovery

@@ -157,3 +157,13 @@ or a specific repository/storage link is sufficient to continue the recovery.
 Until these inputs exist, historical correspondence remains open and the PR
 remains a review draft. The absence of records is not repaired by relabelling
 new runs or creating plausible synthetic samples.
+
+## Chosen new-evidence route (2026-10-08)
+
+The author chose explicitly new experiments to support the primary empirical
+conclusions. The candidate matrix, controls, disclosure and launch gates are in
+[new_experiments/NEW_EVIDENCE_PROTOCOL.md](new_experiments/NEW_EVIDENCE_PROTOCOL.md).
+No new performance run has yet been executed. The saved preflight is blocked by
+the local verification checkout, locked dependencies and provider access. A
+successful new study will not turn missing historical records into recovered
+records or resolve the historical completeness flag.

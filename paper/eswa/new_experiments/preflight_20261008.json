@@ -1,0 +1,126 @@
+{
+  "evidence_role": "new_experiment_preflight",
+  "historical_reference_regenerated": false,
+  "experiments_executed": 0,
+  "provider_requests": 0,
+  "source_commit": "fc90d38396ef85960ecef49409682f27ac895fdc",
+  "source_tree": "ec79c56006a05a411c9fc2a862b6b994a90678ca",
+  "source_dirty": true,
+  "expected_source_commit": "0fb915470285647fd383068c372ca8495a883972",
+  "reference_sha256": "ef13c5f1b8fa43b6bc750c1572439258cf0911c4c89ee9a5a53ca2d846c3b894",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.44-x86_64-with-glibc2.39",
+  "provider_credential_present": false,
+  "packages": {
+    "numpy": {
+      "expected": "1.26.4",
+      "installed": "2.3.5"
+    },
+    "scipy": {
+      "expected": "1.16.3",
+      "installed": "1.17.0"
+    },
+    "pandas": {
+      "expected": "2.3.3",
+      "installed": "2.2.3"
+    },
+    "torch": {
+      "expected": "2.9.1",
+      "installed": null
+    },
+    "scikit-learn": {
+      "expected": "1.7.2",
+      "installed": "1.8.0"
+    },
+    "matplotlib": {
+      "expected": "3.10.7",
+      "installed": "3.10.8"
+    },
+    "seaborn": {
+      "expected": "0.13.2",
+      "installed": "0.13.2"
+    },
+    "opfunu": {
+      "expected": "1.0.1",
+      "installed": null
+    },
+    "setuptools": {
+      "expected": "80.9.0",
+      "installed": "84.0.0"
+    },
+    "cma": {
+      "expected": "4.4.1",
+      "installed": null
+    },
+    "pyyaml": {
+      "expected": "6.0.3",
+      "installed": "6.0.3"
+    },
+    "openai": {
+      "expected": "1.109.1",
+      "installed": null
+    },
+    "requests": {
+      "expected": "2.32.5",
+      "installed": null
+    },
+    "python-dotenv": {
+      "expected": "1.2.1",
+      "installed": null
+    },
+    "httpx": {
+      "expected": "0.28.1",
+      "installed": null
+    },
+    "networkx": {
+      "expected": "3.6",
+      "installed": null
+    },
+    "tqdm": {
+      "expected": "4.67.1",
+      "installed": null
+    },
+    "joblib": {
+      "expected": "1.5.2",
+      "installed": "1.5.3"
+    },
+    "pytest": {
+      "expected": "9.0.1",
+      "installed": null
+    },
+    "python-docx": {
+      "expected": "1.2.0",
+      "installed": "1.2.0"
+    }
+  },
+  "blockers": [
+    "source_commit_does_not_match_requested_commit",
+    "source_tree_is_dirty",
+    "dependency_not_locked:numpy",
+    "dependency_not_locked:scipy",
+    "dependency_not_locked:pandas",
+    "dependency_not_locked:torch",
+    "dependency_not_locked:scikit-learn",
+    "dependency_not_locked:matplotlib",
+    "dependency_not_locked:opfunu",
+    "dependency_not_locked:setuptools",
+    "dependency_not_locked:cma",
+    "dependency_not_locked:openai",
+    "dependency_not_locked:requests",
+    "dependency_not_locked:python-dotenv",
+    "dependency_not_locked:httpx",
+    "dependency_not_locked:networkx",
+    "dependency_not_locked:tqdm",
+    "dependency_not_locked:joblib",
+    "dependency_not_locked:pytest",
+    "openrouter_credential_not_configured"
+  ],
+  "environment_ready_for_pilot": false,
+  "full_study_ready": false,
+  "remaining_study_gates": [
+    "review_and_pin_final_protocol_and_source",
+    "implement_and_test_explicit_control_arms",
+    "pilot_validate_actual_semantic_use_and_archive_accounting",
+    "record_measured_runtime_and_provider_cost_projection"
+  ]
+}
