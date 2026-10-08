@@ -9,6 +9,7 @@ on:
       - paper/eswa/ESWA_Highlights.txt
       - paper/eswa/recovery_*json
       - tools/audit_recovery_scope.py
+      - paper/eswa/latexmkrc
   workflow_dispatch:
 
 permissions:
@@ -33,7 +34,8 @@ jobs:
           root_file: |
             SLIM_SACCCA_ESWA_sm.tex
             SLIM_SACCCA_ESWA.tex
-          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode -pdflatex="pdflatex -no-shell-escape %O %S"
+          pre_compile: rm -f SLIM_SACCCA_ESWA.pdf SLIM_SACCCA_ESWA_sm.pdf
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode -r latexmkrc
       - name: Record document-only build manifest
         run: |
           python - <<'PY'

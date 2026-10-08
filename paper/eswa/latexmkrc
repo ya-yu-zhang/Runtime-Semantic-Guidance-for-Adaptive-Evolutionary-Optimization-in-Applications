@@ -1,0 +1,2 @@
+# Document-only build: disable shell commands from TeX.
+$pdflatex = 'pdflatex -no-shell-escape %O %S';
