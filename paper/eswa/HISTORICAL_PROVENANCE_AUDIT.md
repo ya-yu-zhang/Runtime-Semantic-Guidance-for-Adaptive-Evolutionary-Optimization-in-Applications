@@ -11,7 +11,8 @@ Its history has two commits: the root code release
 `1a2a6c6d37c667bfbdce70ef3aa73323614baa73` and the manuscript-package commit.
 There is no parent before that code release. The published main tree contains
 183 files; its only file under `results/` is the aggregate reference. No tags,
-releases, or GitHub Actions runs were present when this scope was checked.
+releases, or GitHub Actions runs were present at the initial provenance audit,
+before the read-only recovery-backup workflow was added.
 The two JSON files in `experiments/templates/` are examples, not run records.
 
 The initial and current reference Git blob is
@@ -139,6 +140,13 @@ while the original generating record is absent. Successful integrity checks
 must not be interpreted as historical-replay certification.
 
 ## Inputs needed to close historical correspondence
+
+The recovery investigation subsequently restored all three published snapshots
+and their complete four-commit Git history, including the original large PDF.
+An offline clone and exact per-file Git/SHA-256 checks passed. The recovery
+workflow archives existing bytes and does not execute experiment code.
+See [the recovery record](../../recovery/README.md). These backups preserve
+published material; they do not resolve the missing original inputs below.
 
 Provide the original WSN scoring code and any score transformation; the export
 code defining historical mean/SD/best/worst, units and aggregation; and the

@@ -1,0 +1,79 @@
+{
+  "checked_on": "2026-10-07",
+  "repository": "ya-yu-zhang/Runtime-Semantic-Guidance-for-Adaptive-Evolutionary-Optimization-in-Applications",
+  "user_available_legacy_material": "none_currently_accessible",
+  "evidence_role": "recovery_search_and_exact_published_backup",
+  "historical_raw_runs_recovered": false,
+  "historical_wsn_score_mapping_recovered": false,
+  "historical_summary_export_contract_recovered": false,
+  "pre_recovery_remote_scope": {
+    "main_head": "cd49b4c3411721ef93770f6200266d412703d4de",
+    "branch_head": "fc90d38396ef85960ecef49409682f27ac895fdc",
+    "refs": [
+      {
+        "ref": "refs/heads/codex/eswa-results-alignment-20261007",
+        "sha": "fc90d38396ef85960ecef49409682f27ac895fdc"
+      },
+      {
+        "ref": "refs/heads/main",
+        "sha": "cd49b4c3411721ef93770f6200266d412703d4de"
+      },
+      {
+        "ref": "refs/pull/1/head",
+        "sha": "fc90d38396ef85960ecef49409682f27ac895fdc"
+      },
+      {
+        "ref": "refs/pull/1/merge",
+        "sha": "2b9e2ef60bd198e82a15f924074626cf6a01f5ff"
+      }
+    ],
+    "repository_fork_count": 0,
+    "pull_request_count": 1,
+    "issue_count_including_prs": 1,
+    "pr_comments_found": 0,
+    "matched_related_backup_repositories": [],
+    "search_scope": "matching accessible repository names/descriptions and indexed code; not all private storage or original hosts",
+    "fork_listing_endpoint": "not available through connector; fork count obtained from repository metadata"
+  },
+  "recovered_snapshots": {
+    "original_code": {
+      "commit": "1a2a6c6d37c667bfbdce70ef3aa73323614baa73",
+      "files": 165
+    },
+    "published_manuscript": {
+      "commit": "cd49b4c3411721ef93770f6200266d412703d4de",
+      "files": 183
+    },
+    "reviewed_package": {
+      "commit": "fc90d38396ef85960ecef49409682f27ac895fdc",
+      "files": 211
+    }
+  },
+  "recovery_workflow": {
+    "run_id": 37621381097,
+    "head_commit": "18e34a640468cc8361ebe067e2bda1584edc6bb1",
+    "url": "https://github.com/ya-yu-zhang/Runtime-Semantic-Guidance-for-Adaptive-Evolutionary-Optimization-in-Applications/actions/runs/37621381097",
+    "conclusion": "success",
+    "artifact_id": 11481689188,
+    "artifact_zip_sha256": "15a645c65576381db0241998077d036430f3b16abcd588b7f22481eddb92fc21",
+    "original_package_sha256": "3fad714de55c0532e31c977f3deccba7cefba6ce8a8b122608afc87d8bfd9ba5",
+    "method": "read-only repository token; archive exact Git objects; no experiment execution"
+  },
+  "verification": {
+    "complete_git_commits": 4,
+    "per_file_git_blob_and_sha256_checks": "passed",
+    "fresh_offline_clone_and_git_fsck": "passed",
+    "self_contained_verifier_with_python_optimization": "passed",
+    "independent_ci_and_local_snapshot_manifests": "identical",
+    "git_bundle_sha256": "bb88c323f433f0f03a6dfe9f2cd5439c2ba7153705a3130e2d6439bfa4c7c41f",
+    "git_bundle_blob": "c20f065beaa741d6e4b63ac5ee09a8bd0061e80b",
+    "self_contained_delivery_zip_sha256": "292d86f7482f9a489612c8289702e37f323bc1f399d6b0cab6ae6549f76cc68c",
+    "delivery_wrapper_note": "adds standalone verifier to the CI-sourced snapshots; snapshot files and Git bundle are unchanged"
+  },
+  "remaining_missing": [
+    "unpublished historical per-run outputs",
+    "original WSN score mapping/generating revision",
+    "historical statistical export definitions and environment/date logs",
+    "original auxiliary experiments, request logs and solution records"
+  ]
+}

@@ -1,0 +1,69 @@
+[
+  {
+    "sha": "0b6e593a9183d5cf8e9246ef952afd9ae6d6cf68",
+    "bytes": 8592,
+    "matching_workspace_files": [],
+    "json_document": true,
+    "json_keys": [
+      "ablation",
+      "function_categories",
+      "input_kind",
+      "n_runs_declaration",
+      "raw_runs_generated",
+      "sha256",
+      "source",
+      "statistical_unit",
+      "suites"
+    ],
+    "classification": "derived_aggregate_statistics_from_review",
+    "historical_raw_run_evidence": false
+  },
+  {
+    "sha": "322627243abf36e9afc4731f36d45cd3a6606eeb",
+    "bytes": 6291,
+    "matching_workspace_files": [],
+    "json_document": false,
+    "classification": "unreferenced_revision_text",
+    "historical_raw_run_evidence": false
+  },
+  {
+    "sha": "9a2e3bd1e496873793c4ea8239b13964e9bbe4be",
+    "bytes": 5131,
+    "matching_workspace_files": [],
+    "json_document": false,
+    "classification": "unreferenced_revision_text",
+    "historical_raw_run_evidence": false
+  },
+  {
+    "sha": "ffe0d645908c8a898f5c2c53907742be1f69d168",
+    "bytes": 1318250,
+    "matching_workspace_files": [],
+    "json_document": false,
+    "classification": "unreferenced_revision_pdf",
+    "historical_raw_run_evidence": false
+  },
+  {
+    "sha": "3b53682f68e6a20fe4000ab2200f6b151cae4ebf",
+    "bytes": 5612,
+    "matching_workspace_files": [],
+    "json_document": false,
+    "classification": "unreferenced_revision_text",
+    "historical_raw_run_evidence": false
+  },
+  {
+    "sha": "917780e83916bce6943ef5ad37be697b5305b8a6",
+    "bytes": 831,
+    "matching_workspace_files": [],
+    "json_document": false,
+    "classification": "unreferenced_revision_text",
+    "historical_raw_run_evidence": false
+  },
+  {
+    "sha": "ece55577b0e0fc5294d3fc56fc3640b906186980",
+    "bytes": 836713,
+    "matching_workspace_files": [],
+    "json_document": false,
+    "classification": "unreferenced_revision_pdf",
+    "historical_raw_run_evidence": false
+  }
+]

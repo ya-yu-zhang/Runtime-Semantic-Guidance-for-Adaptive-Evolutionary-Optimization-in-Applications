@@ -34,7 +34,7 @@ full replay of the historical runs.
       SHA-256 `ef13c5f1b8fa43b6bc750c1572439258cf0911c4c89ee9a5a53ca2d846c3b894`.
 - [x] `python tools/sync_paper_results.py --check` detects stale tables,
       summary statistics, and the actual request-wrapper source listing.
-- [x] Full local Python regression: **154 passed, 1 skipped**. The skipped
+- [x] Full local Python regression: **156 passed, 1 skipped**. The skipped
       check concerns the private editable-highlights DOCX, not a code failure.
 - [x] Behavioral checks cover unclipped stagnation triggers, admission-aware
       milestones, normalized diversity, matching state-memory encoding,
@@ -73,6 +73,10 @@ and revised-implementation correspondence. The declared reference matrix has
 not evidence that a complete raw archive has been regenerated locally.
 
 ## Build and final upload
+
+- [x] Recover all three published snapshots and their four reachable commits
+      into an offline Git bundle; verify original PDFs, every file's Git/SHA-256
+      hash and a fresh offline restore. This does not recover unpublished runs.
 
 - [x] `python tools/build_eswa.py` builds the supplement before the main PDF,
       with bibliography and reference passes and no shell escape.

@@ -18,6 +18,11 @@ SNAPSHOTS = {
 REFERENCE_SHA256 = "ef13c5f1b8fa43b6bc750c1572439258cf0911c4c89ee9a5a53ca2d846c3b894"
 
 
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
 def git(root, *args, data=None):
     return subprocess.check_output(["git", "-C", str(root), *args], input=data,
                                    stderr=subprocess.PIPE)
@@ -69,9 +74,10 @@ def create_backup(root, output, snapshots=SNAPSHOTS, reference_sha256=REFERENCE_
             if sha not in cache:
                 cache[sha] = git(root, "cat-file", "blob", sha)
             content = cache[sha]
-            assert blob_sha(content) == sha
+            require(blob_sha(content) == sha, "Git blob content mismatch: " + path)
             if path == "results/planB/planB_results.json" and reference_sha256:
-                assert hashlib.sha256(content).hexdigest() == reference_sha256
+                require(hashlib.sha256(content).hexdigest() == reference_sha256,
+                        "Frozen reference digest mismatch.")
             files.append({"path": path, "git_blob_sha": sha,
                           "sha256": hashlib.sha256(content).hexdigest(),
                           "bytes": len(content), "mode": mode})
@@ -98,6 +104,7 @@ def create_backup(root, output, snapshots=SNAPSHOTS, reference_sha256=REFERENCE_
 
     manifest["reference_sha256"] = reference_sha256
     payloads["manifest.json"] = (json.dumps(manifest, indent=2) + "\n").encode()
+    payloads["verify_backup.py"] = Path(__file__).read_bytes()
     payloads["README.txt"] = (
         "Recovered published versions, not recovered original performance runs.\n\n"
         "original_code.zip: first published code commit.\n"
@@ -112,15 +119,16 @@ def create_backup(root, output, snapshots=SNAPSHOTS, reference_sha256=REFERENCE_
         "The initial published code is not identified as the historical generating code.\n"
         "No original run records, score mapping or missing statistical definitions were invented.\n"
         "Old source and original figures are preserved without endorsing their unreconciled claims.\n"
-        "Verify with: python tools/create_recovery_backup.py --verify RECOVERED_RELEASES.zip\n"
+        "Verify with: python verify_backup.py --verify RECOVERED_RELEASES.zip\n"
     ).encode()
     payloads["SHA256SUMS"] = "".join(
         hashlib.sha256(data).hexdigest() + "  " + name + "\n"
         for name, data in sorted(payloads.items())
     ).encode()
     package = output / "RECOVERED_RELEASES.zip"
-    package.write_bytes(zip_bytes([(name, data, "100644")
-                                  for name, data in sorted(payloads.items())]))
+    with package.open("xb") as handle:
+        handle.write(zip_bytes([(name, data, "100644")
+                                for name, data in sorted(payloads.items())]))
     verify_backup(package, snapshots)
     return package
 
@@ -140,18 +148,27 @@ def verify_backup(package, expected_snapshots=SNAPSHOTS):
         if checked != set(names) - {"SHA256SUMS"}:
             raise ValueError("Unverified package members.")
         manifest = json.loads(archive.read("manifest.json"))
-        assert manifest["evidence_role"] == "recovered_published_snapshots"
-        assert manifest["historical_raw_runs_recovered"] is False
-        assert manifest["original_generating_revision_identified"] is False
-        assert {label: item["commit"] for label, item in manifest["snapshots"].items()} == expected_snapshots
+        require(manifest["evidence_role"] == "recovered_published_snapshots",
+                "Unexpected evidence role.")
+        require(manifest["historical_raw_runs_recovered"] is False,
+                "Published snapshots must not be relabelled as historical raw runs.")
+        require(manifest["original_generating_revision_identified"] is False,
+                "Historical generating revision has not been identified.")
+        require({label: item["commit"] for label, item in manifest["snapshots"].items()} == expected_snapshots,
+                "Unexpected snapshot commits.")
         for label, snapshot in manifest["snapshots"].items():
             with zipfile.ZipFile(io.BytesIO(archive.read(label + ".zip"))) as source:
-                assert set(source.namelist()) == {item["path"] for item in snapshot["files"]}
+                require(len(source.namelist()) == len(set(source.namelist())),
+                        "Duplicate source archive members.")
+                require(set(source.namelist()) == {item["path"] for item in snapshot["files"]},
+                        "Unexpected source archive file set.")
                 for item in snapshot["files"]:
                     data = source.read(item["path"])
-                    assert len(data) == item["bytes"]
-                    assert blob_sha(data) == item["git_blob_sha"]
-                    assert hashlib.sha256(data).hexdigest() == item["sha256"]
+                    require(len(data) == item["bytes"], "Source byte count mismatch.")
+                    require(blob_sha(data) == item["git_blob_sha"], "Source Git blob mismatch.")
+                    require(hashlib.sha256(data).hexdigest() == item["sha256"], "Source SHA-256 mismatch.")
+                    require(source.getinfo(item["path"]).external_attr >> 16 == int(item["mode"], 8),
+                            "Source file mode mismatch.")
         with tempfile.TemporaryDirectory(prefix="paper-backup-verify-") as temporary:
             bare = Path(temporary) / "verify.git"
             subprocess.run(["git", "init", "--bare", str(bare)], check=True,
@@ -161,15 +178,20 @@ def verify_backup(package, expected_snapshots=SNAPSHOTS):
             git(bare, "bundle", "verify", str(bundle))
             git(bare, "fetch", str(bundle), "refs/heads/*:refs/heads/*")
             git(bare, "fsck", "--full", "--no-reflogs")
+            expected_refs = {"refs/heads/" + label.replace("_", "-") for label in expected_snapshots}
+            require(set(git(bare, "for-each-ref", "--format=%(refname)").decode().splitlines()) == expected_refs,
+                    "Unexpected bundled refs.")
             commits = int(git(bare, "rev-list", "--all", "--count").strip())
             for label, snapshot in manifest["snapshots"].items():
-                assert git(bare, "rev-parse", snapshot["commit"] + "^{tree}").decode().strip() == snapshot["tree"]
+                require(git(bare, "rev-parse", snapshot["commit"] + "^{tree}").decode().strip() == snapshot["tree"],
+                        "Restored Git tree mismatch.")
                 actual = {}
                 for record in git(bare, "ls-tree", "-rz", snapshot["commit"]).split(b"\0"):
                     if record:
                         attributes, name = record.split(b"\t", 1)
                         actual[name.decode()] = attributes.decode().split()[2]
-                assert actual == {item["path"]: item["git_blob_sha"] for item in snapshot["files"]}
+                require(actual == {item["path"]: item["git_blob_sha"] for item in snapshot["files"]},
+                        "Restored Git file set mismatch.")
     return {"verified": True, "historical_raw_runs_recovered": False,
             "reachable_commits": commits,
             "snapshots": {label: len(item["files"]) for label, item in manifest["snapshots"].items()},

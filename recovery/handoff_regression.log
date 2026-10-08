@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.1.1, pluggy-1.6.0
+rootdir: /workspace/scratch/2619adc7f8fb/review_checkout
+configfile: pytest.ini (WARNING: ignoring pytest config in pyproject.toml!)
+testpaths: tests
+collected 157 items
+
+tests/test_all.py ......                                                 [  3%]
+tests/test_benchmark_functions.py .....................                  [ 17%]
+tests/test_config_loader.py .......                                      [ 21%]
+tests/test_core/test_ccca_base.py ......                                 [ 25%]
+tests/test_core/test_config_validator.py .........                       [ 31%]
+tests/test_core/test_exceptions.py .......                               [ 35%]
+tests/test_core_alignment.py ..........                                  [ 42%]
+tests/test_eswa_submission_package.py ..s..                              [ 45%]
+tests/test_models.py ..............................                      [ 64%]
+tests/test_opfunu_integration.py .........                               [ 70%]
+tests/test_paper_protocol.py ....                                        [ 72%]
+tests/test_paper_provenance_audit.py .....                               [ 75%]
+tests/test_path_helper.py .......                                        [ 80%]
+tests/test_quick_uav.py .                                                [ 80%]
+tests/test_recovery_tools.py ..                                          [ 82%]
+tests/test_reproducibility_archive_validator.py ...                      [ 84%]
+tests/test_reproducibility_guards.py .......                             [ 88%]
+tests/test_runtime_reporting_alignment.py ..........                     [ 94%]
+tests/test_wsn.py ........                                               [100%]
+
+================= 156 passed, 1 skipped, 14 warnings in 8.78s ==================

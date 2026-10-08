@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Restore exact published code/manuscript/review snapshots and their complete
+  four-commit history through a read-only archival workflow. Commit an offline
+  Git bundle as checksum-verified binary parts, per-file manifest and recovery
+  scope; add an exact reassembly tool, standalone backup
+  verifier and explicit-root legacy scanner without inventing missing runs.
+
 - Audit the published repository history and retained score/summary contracts;
   preserve the distinction between verified release definitions and missing
   historical generating records. Add an exact-source 18-trial WSN-Small archive,

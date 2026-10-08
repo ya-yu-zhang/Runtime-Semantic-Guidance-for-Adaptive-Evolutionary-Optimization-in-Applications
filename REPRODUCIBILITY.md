@@ -33,6 +33,13 @@ that a changed implementation has regenerated the reported aggregates.
 
 ## Main-paper protocol
 
+An offline Git bundle and per-file manifest now preserve the first published
+code, original manuscript package and reviewed package. All three snapshots
+and their four reachable commits have been restored and verified. This is
+recovery of existing published bytes, not recovery of unpublished performance
+runs or their missing definitions. See [recovery/README.md](recovery/README.md)
+for the scope, checksums, restore commands and read-only legacy scanner.
+
 - 30 independent runs per algorithm/problem pair;
 - For the CEC comparison this is $22 \times 9 \times 30 = 5{,}940$ raw
   objective runs; if the six application scales are included for all nine arms,
