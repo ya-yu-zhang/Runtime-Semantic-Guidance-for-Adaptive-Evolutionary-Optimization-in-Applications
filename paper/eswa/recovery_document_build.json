@@ -1,0 +1,37 @@
+{
+  "source_commit": "07ab72a94e571349d041dc1d2fb6d9a8b98ba10b",
+  "source_tree": "b6bd0d5e98029a363cab182edc8130b39acc8f15",
+  "evidence_role": "document_build_only",
+  "optimization_trials_executed": 0,
+  "provider_requests_made": 0,
+  "files": {
+    "SLIM_SACCCA_ESWA_sm.tex": {
+      "bytes": 24536,
+      "sha256": "25b7dd1f103ab9d0d13e742904dc97a965584fa500e8e4f2045104bbb4350baf"
+    },
+    "SLIM_SACCCA_ESWA_sm.pdf": {
+      "bytes": 818971,
+      "sha256": "cfae30f7abe64975228176a395ce3dc71af31b30b54323f9b240eeca7089138c"
+    },
+    "SLIM_SACCCA_ESWA_sm.log": {
+      "bytes": 39770,
+      "sha256": "187676d1389fb565d27199ff3ecbc9e4ee099482e07fce5697387777ac3ac7a8"
+    },
+    "SLIM_SACCCA_ESWA.tex": {
+      "bytes": 92487,
+      "sha256": "64738509793b2685daa5771a5efaf63a0e5110773a6168ad30d76ff9f48e261c"
+    },
+    "SLIM_SACCCA_ESWA.pdf": {
+      "bytes": 1210899,
+      "sha256": "371bc6bef20848f7ac681d2fdcb2f612db0567846b61027d11bd97c0c6c5236c"
+    },
+    "SLIM_SACCCA_ESWA.log": {
+      "bytes": 49938,
+      "sha256": "72e4276a561c5601300e1d3fe0bf21f699e32e3329d6ce1beabca3113595c809"
+    },
+    "SLIM_SACCCA_ESWA.bbl": {
+      "bytes": 20532,
+      "sha256": "47f4b1d4f7ca7ef3b2bd7fcbefd767e19dc6b0b5b46a47c031c8a84d09efc3f7"
+    }
+  }
+}

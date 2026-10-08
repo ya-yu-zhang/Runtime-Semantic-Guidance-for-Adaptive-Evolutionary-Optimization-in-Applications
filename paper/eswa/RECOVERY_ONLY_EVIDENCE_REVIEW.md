@@ -88,6 +88,8 @@ the existing historical-provenance freshness check and generated-table freshness
 check. These perform reporting/integrity calculations, not experiments. The
 local TeX executable lacks its format and package data, so the document-only CI
 workflow supplies a complete pinned TeXLive year and saves exact PDFs, logs and
-source hashes. Visual inspection of newly built PDFs remains a separate gate.
+source hashes. The rebuilt 33-page main and 7-page supplement passed reference/font checks and all-page visual review; see `RECOVERY_DOCUMENT_QA.md` for exact records and residual template warnings.
 
-Three focused regression tests pass: preserved-reference corruption, historical numeric-cell changes and accidental resumption of the paused experiment plan are rejected. These are document/archive checks, not performance experiments or a rerun of the earlier full regression.
+Eleven focused regression tests pass (three recovery-scope, four bundle-transport and four LLM-evidence-gate tests). The three recovery-scope tests check: preserved-reference corruption, historical numeric-cell changes and accidental resumption of the paused experiment plan are rejected. These are document/archive checks, not performance experiments or a rerun of the earlier full regression.
+
+The PDF review also found incompatible math-font overrides in the CAS template. The revision keeps Latin Modern text without overriding the template's mathematical fonts, removes an empty supplementary bibliography and clarifies a residual component-complementarity statement. Mathematical statements and historical table cells are unchanged.

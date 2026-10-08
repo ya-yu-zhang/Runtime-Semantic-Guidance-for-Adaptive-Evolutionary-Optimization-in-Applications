@@ -1,0 +1,388 @@
+\begin{thebibliography}{38}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Inproceedings
+\bibitem[{Biswas et~al.(2021)Biswas, Saha, De, Cobb, Das and
+  Jalaian}]{biswas2021improving}
+\bibinfo{author}{Biswas, S.}, \bibinfo{author}{Saha, D.}, \bibinfo{author}{De,
+  S.}, \bibinfo{author}{Cobb, A.D.}, \bibinfo{author}{Das, S.},
+  \bibinfo{author}{Jalaian, B.A.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Improving differential evolution through bayesian
+  hyperparameter optimization}, in: \bibinfo{booktitle}{2021 IEEE Congress on
+  Evolutionary Computation (CEC)}, \bibinfo{organization}{IEEE}. pp.
+  \bibinfo{pages}{832--840}.
+\newblock \DOIprefix\doi{10.1109/CEC45853.2021.9504792}.
+%Type = Article
+\bibitem[{Brown et~al.(2020)Brown, Mann, Ryder, Subbiah, Kaplan, Dhariwal,
+  Neelakantan, Shyam, Sastry, Askell et~al.}]{brown2020language}
+\bibinfo{author}{Brown, T.}, \bibinfo{author}{Mann, B.},
+  \bibinfo{author}{Ryder, N.}, \bibinfo{author}{Subbiah, M.},
+  \bibinfo{author}{Kaplan, J.D.}, \bibinfo{author}{Dhariwal, P.},
+  \bibinfo{author}{Neelakantan, A.}, \bibinfo{author}{Shyam, P.},
+  \bibinfo{author}{Sastry, G.}, \bibinfo{author}{Askell, A.}, et~al.,
+  \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{Language models are few-shot learners}.
+\newblock \bibinfo{journal}{Advances in Neural Information Processing Systems}
+  \bibinfo{volume}{33}, \bibinfo{pages}{1877--1901}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2005.14165}.
+%Type = Article
+\bibitem[{Chen et~al.(2023)Chen, Dohan and So}]{chen2023evoprompting}
+\bibinfo{author}{Chen, A.}, \bibinfo{author}{Dohan, D.}, \bibinfo{author}{So,
+  D.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Evoprompting: Language models for code-level neural
+  architecture search}.
+\newblock \bibinfo{journal}{Advances in Neural Information Processing Systems}
+  \bibinfo{volume}{36}, \bibinfo{pages}{7787--7817}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2302.14838}.
+%Type = Inproceedings
+\bibitem[{Chen et~al.(2020)Chen, Kornblith, Norouzi and
+  Hinton}]{chen2020simple}
+\bibinfo{author}{Chen, T.}, \bibinfo{author}{Kornblith, S.},
+  \bibinfo{author}{Norouzi, M.}, \bibinfo{author}{Hinton, G.},
+  \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{A simple framework for contrastive learning of visual
+  representations}, in: \bibinfo{booktitle}{International Conference on Machine
+  Learning}, \bibinfo{organization}{PmLR}. pp. \bibinfo{pages}{1597--1607}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2002.05709}.
+%Type = Article
+\bibitem[{Cong et~al.(2025)Cong, Yang and Wei}]{cong2025novel}
+\bibinfo{author}{Cong, Y.}, \bibinfo{author}{Yang, B.}, \bibinfo{author}{Wei,
+  J.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{A novel meta-heuristic algorithm based on candidate
+  cooperation and competition}.
+\newblock \bibinfo{journal}{Scientific Reports} \bibinfo{volume}{15},
+  \bibinfo{pages}{24971}.
+\newblock \DOIprefix\doi{10.1038/s41598-025-08894-3}.
+%Type = Article
+\bibitem[{Dem{\v{s}}ar(2006)}]{demsar2006statistical}
+\bibinfo{author}{Dem{\v{s}}ar, J.}, \bibinfo{year}{2006}.
+\newblock \bibinfo{title}{Statistical comparisons of classifiers over multiple
+  data sets}.
+\newblock \bibinfo{journal}{Journal of Machine Learning Research}
+  \bibinfo{volume}{7}, \bibinfo{pages}{1--30}.
+\newblock \URLprefix \url{https://jmlr.org/papers/v7/demsar06a.html}.
+%Type = Inproceedings
+\bibitem[{Guo et~al.(2025a)Guo, Ma, Huang, Hu, Ma, Zhang and
+  Gong}]{guo2025reinforcement}
+\bibinfo{author}{Guo, H.}, \bibinfo{author}{Ma, S.}, \bibinfo{author}{Huang,
+  Z.}, \bibinfo{author}{Hu, Y.}, \bibinfo{author}{Ma, Z.},
+  \bibinfo{author}{Zhang, X.}, \bibinfo{author}{Gong, Y.J.},
+  \bibinfo{year}{2025}a.
+\newblock \bibinfo{title}{Reinforcement learning-based self-adaptive
+  differential evolution through automated landscape feature learning}, in:
+  \bibinfo{booktitle}{Proceedings of the Genetic and Evolutionary Computation
+  Conference}, pp. \bibinfo{pages}{1117--1126}.
+\newblock \DOIprefix\doi{10.1145/3712256.3726309}.
+%Type = Article
+\bibitem[{Guo et~al.(2025b)Guo, Ma, Chen, Ma, Cao, Zhang and
+  Gong}]{guo2025configx}
+\bibinfo{author}{Guo, H.}, \bibinfo{author}{Ma, Z.}, \bibinfo{author}{Chen,
+  J.}, \bibinfo{author}{Ma, Y.}, \bibinfo{author}{Cao, Z.},
+  \bibinfo{author}{Zhang, X.}, \bibinfo{author}{Gong, Y.J.},
+  \bibinfo{year}{2025}b.
+\newblock \bibinfo{title}{{ConfigX}: Modular configuration for evolutionary
+  algorithms via multitask reinforcement learning}.
+\newblock \bibinfo{journal}{Proceedings of the AAAI Conference on Artificial
+  Intelligence} \bibinfo{volume}{39}, \bibinfo{pages}{26982--26990}.
+\newblock \DOIprefix\doi{10.1609/aaai.v39i25.34904}.
+%Type = Article
+\bibitem[{He et~al.(2025)He, Tian and Lu}]{he2025artificial}
+\bibinfo{author}{He, C.}, \bibinfo{author}{Tian, Y.}, \bibinfo{author}{Lu, Z.},
+  \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Artificial evolutionary intelligence (aei):
+  Evolutionary computation evolves with large language models}.
+\newblock \bibinfo{journal}{Journal of Membrane Computing} \bibinfo{volume}{7},
+  \bibinfo{pages}{135--152}.
+\newblock \DOIprefix\doi{10.1007/s41965-024-00172-x}.
+%Type = Book
+\bibitem[{Holland(1992)}]{holland1992genetic}
+\bibinfo{author}{Holland, J.H.}, \bibinfo{year}{1992}.
+\newblock \bibinfo{title}{Adaptation in natural and artificial systems: An
+  introductory analysis with applications to biology, control, and artificial
+  intelligence}.
+\newblock \bibinfo{edition}{1st mit press ed.} ed., \bibinfo{publisher}{MIT
+  Press}.
+\newblock \bibinfo{note}{Originally published 1975 by University of Michigan
+  Press}.
+%Type = Article
+\bibitem[{Ji et~al.(2022)Ji, Pan, Cambria, Marttinen and Yu}]{ji2021survey}
+\bibinfo{author}{Ji, S.}, \bibinfo{author}{Pan, S.}, \bibinfo{author}{Cambria,
+  E.}, \bibinfo{author}{Marttinen, P.}, \bibinfo{author}{Yu, P.S.},
+  \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{A survey on knowledge graphs: Representation,
+  acquisition, and applications}.
+\newblock \bibinfo{journal}{IEEE Transactions on Neural Networks and Learning
+  Systems} \bibinfo{volume}{33}, \bibinfo{pages}{494--514}.
+\newblock \DOIprefix\doi{10.1109/TNNLS.2021.3070843}.
+%Type = Inproceedings
+\bibitem[{Kennedy and Eberhart(1995)}]{kennedy1995particle}
+\bibinfo{author}{Kennedy, J.}, \bibinfo{author}{Eberhart, R.},
+  \bibinfo{year}{1995}.
+\newblock \bibinfo{title}{Particle swarm optimization}, in:
+  \bibinfo{booktitle}{Proceedings of ICNN'95-international Conference on Neural
+  Networks}, \bibinfo{organization}{IEEE}. pp. \bibinfo{pages}{1942--1948}.
+\newblock \DOIprefix\doi{10.1109/ICNN.1995.488968}.
+%Type = Techreport
+\bibitem[{Kumar et~al.(2021)Kumar, Price, Mohamed and Suganthan}]{cec2022spec}
+\bibinfo{author}{Kumar, A.}, \bibinfo{author}{Price, K.V.},
+  \bibinfo{author}{Mohamed, A.W.}, \bibinfo{author}{Suganthan, P.N.},
+  \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Problem Definitions and Evaluation Criteria for the
+  CEC 2022 Special Session and Competition on Single Objective Bound
+  Constrained Numerical Optimization}.
+\newblock \bibinfo{type}{Technical Report}. Nanyang Technological University.
+%Type = Article
+\bibitem[{Mirjalili and Lewis(2016)}]{mirjalili2016whale}
+\bibinfo{author}{Mirjalili, S.}, \bibinfo{author}{Lewis, A.},
+  \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{The whale optimization algorithm}.
+\newblock \bibinfo{journal}{Advances in Engineering Software}
+  \bibinfo{volume}{95}, \bibinfo{pages}{51--67}.
+\newblock \DOIprefix\doi{10.1016/j.advengsoft.2016.01.008}.
+%Type = Article
+\bibitem[{Mirjalili et~al.(2014)Mirjalili, Mirjalili and
+  Lewis}]{mirjalili2014grey}
+\bibinfo{author}{Mirjalili, S.}, \bibinfo{author}{Mirjalili, S.M.},
+  \bibinfo{author}{Lewis, A.}, \bibinfo{year}{2014}.
+\newblock \bibinfo{title}{Grey wolf optimizer}.
+\newblock \bibinfo{journal}{Advances in Engineering Software}
+  \bibinfo{volume}{69}, \bibinfo{pages}{46--61}.
+\newblock \DOIprefix\doi{10.1016/j.advengsoft.2013.12.007}.
+%Type = Article
+\bibitem[{Mnih et~al.(2015)Mnih, Kavukcuoglu, Silver, Rusu, Veness, Bellemare,
+  Graves, Riedmiller, Fidjeland, Ostrovski et~al.}]{mnih2015human}
+\bibinfo{author}{Mnih, V.}, \bibinfo{author}{Kavukcuoglu, K.},
+  \bibinfo{author}{Silver, D.}, \bibinfo{author}{Rusu, A.A.},
+  \bibinfo{author}{Veness, J.}, \bibinfo{author}{Bellemare, M.G.},
+  \bibinfo{author}{Graves, A.}, \bibinfo{author}{Riedmiller, M.},
+  \bibinfo{author}{Fidjeland, A.K.}, \bibinfo{author}{Ostrovski, G.}, et~al.,
+  \bibinfo{year}{2015}.
+\newblock \bibinfo{title}{Human-level control through deep reinforcement
+  learning}.
+\newblock \bibinfo{journal}{Nature} \bibinfo{volume}{518},
+  \bibinfo{pages}{529--533}.
+\newblock \DOIprefix\doi{10.1038/nature14236}.
+%Type = Article
+\bibitem[{Nomura et~al.(2025)Nomura, Akimoto and Ono}]{nomura2025cma}
+\bibinfo{author}{Nomura, M.}, \bibinfo{author}{Akimoto, Y.},
+  \bibinfo{author}{Ono, I.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Cma-es with learning rate adaptation}.
+\newblock \bibinfo{journal}{ACM Transactions on Evolutionary Learning and
+  Optimization} \bibinfo{volume}{5}, \bibinfo{pages}{1--28}.
+\newblock \DOIprefix\doi{10.1145/3698203}.
+%Type = Misc
+\bibitem[{{OpenRouter}(2024)}]{openrouter2024}
+\bibinfo{author}{{OpenRouter}}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Openrouter: A unified interface for llms}.
+\newblock \bibinfo{howpublished}{\url{https://openrouter.ai/}}.
+%Type = Misc
+\bibitem[{{Paszke, Adam and Gross, Sam and Massa, Francisco and Lerer, Adam and
+  Bradbury, James and others}(2024)}]{pytorch2024}
+\bibinfo{author}{{Paszke, Adam and Gross, Sam and Massa, Francisco and Lerer,
+  Adam and Bradbury, James and others}}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Pytorch: An open source machine learning framework}.
+\newblock \bibinfo{howpublished}{\url{https://pytorch.org/}}.
+\newblock \bibinfo{note}{Version 2.9.1 used in this work}.
+%Type = Article
+\bibitem[{Pei et~al.(2025)Pei, Mei, Liu, Zhang and Yao}]{pei2025adaptive}
+\bibinfo{author}{Pei, J.}, \bibinfo{author}{Mei, Y.}, \bibinfo{author}{Liu,
+  J.}, \bibinfo{author}{Zhang, M.}, \bibinfo{author}{Yao, X.},
+  \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Adaptive operator selection for meta-heuristics: A
+  survey}.
+\newblock \bibinfo{journal}{IEEE Transactions on Artificial Intelligence}
+  \bibinfo{volume}{6}, \bibinfo{pages}{1991--2012}.
+\newblock \DOIprefix\doi{10.1109/TAI.2025.3545792}.
+%Type = Article
+\bibitem[{Peng et~al.(2026)Peng, Chi, Dai, Wang and
+  Yuan}]{peng2026multioperator}
+\bibinfo{author}{Peng, L.}, \bibinfo{author}{Chi, M.}, \bibinfo{author}{Dai,
+  G.}, \bibinfo{author}{Wang, M.}, \bibinfo{author}{Yuan, Z.},
+  \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Multi-operator differential evolution with a novel
+  local search framework based on reinforcement learning for engineering
+  optimization problems}.
+\newblock \bibinfo{journal}{Applied Intelligence} \bibinfo{volume}{56},
+  \bibinfo{pages}{299}.
+\newblock \DOIprefix\doi{10.1007/s10489-026-07318-7}.
+%Type = Inproceedings
+\bibitem[{Pluhacek et~al.(2023)Pluhacek, Kazikova, Kadavy, Viktorin and
+  Senkerik}]{pluhacek2023leveraging}
+\bibinfo{author}{Pluhacek, M.}, \bibinfo{author}{Kazikova, A.},
+  \bibinfo{author}{Kadavy, T.}, \bibinfo{author}{Viktorin, A.},
+  \bibinfo{author}{Senkerik, R.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Leveraging large language models for the generation
+  of novel metaheuristic optimization algorithms}, in:
+  \bibinfo{booktitle}{Proceedings of the Companion Conference on Genetic and
+  Evolutionary Computation}, pp. \bibinfo{pages}{1812--1820}.
+\newblock \DOIprefix\doi{10.1145/3583133.3596401}.
+%Type = Inproceedings
+\bibitem[{Reijnen et~al.(2022)Reijnen, Zhang, Bukhsh and
+  Guzek}]{reijnen2022deep}
+\bibinfo{author}{Reijnen, R.}, \bibinfo{author}{Zhang, Y.},
+  \bibinfo{author}{Bukhsh, Z.}, \bibinfo{author}{Guzek, M.},
+  \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Deep reinforcement learning for adaptive parameter
+  control in differential evolution for multi-objective optimization}, in:
+  \bibinfo{booktitle}{2022 IEEE Symposium Series on Computational Intelligence
+  (SSCI)}, \bibinfo{organization}{IEEE}. pp. \bibinfo{pages}{804--811}.
+\newblock \DOIprefix\doi{10.1109/SSCI51031.2022.10022227}.
+%Type = Inproceedings
+\bibitem[{Stanovov et~al.(2018)Stanovov, Akhmedova and
+  Semenkin}]{stanovov2018lshade}
+\bibinfo{author}{Stanovov, V.}, \bibinfo{author}{Akhmedova, S.},
+  \bibinfo{author}{Semenkin, E.}, \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{Lshade algorithm with rank-based selective pressure
+  strategy for solving cec 2017 benchmark problems}, in:
+  \bibinfo{booktitle}{2018 IEEE Congress on Evolutionary Computation (CEC)},
+  \bibinfo{organization}{IEEE}. pp. \bibinfo{pages}{1--8}.
+\newblock \DOIprefix\doi{10.1109/CEC.2018.8477977}.
+%Type = Article
+\bibitem[{Storn and Price(1997)}]{storn1997differential}
+\bibinfo{author}{Storn, R.}, \bibinfo{author}{Price, K.}, \bibinfo{year}{1997}.
+\newblock \bibinfo{title}{Differential evolution: a simple and efficient
+  heuristic for global optimization over continuous spaces}.
+\newblock \bibinfo{journal}{Journal of Global Optimization}
+  \bibinfo{volume}{11}, \bibinfo{pages}{341--359}.
+\newblock \DOIprefix\doi{10.1023/A:1008202821328}.
+%Type = Inproceedings
+\bibitem[{Tanabe and Fukunaga(2014)}]{tanabe2014improving}
+\bibinfo{author}{Tanabe, R.}, \bibinfo{author}{Fukunaga, A.S.},
+  \bibinfo{year}{2014}.
+\newblock \bibinfo{title}{Improving the search performance of shade using
+  linear population size reduction}, in: \bibinfo{booktitle}{2014 IEEE Congress
+  on Evolutionary Computation (CEC)}, \bibinfo{organization}{IEEE}. pp.
+  \bibinfo{pages}{1658--1665}.
+\newblock \DOIprefix\doi{10.1109/CEC.2014.6900380}.
+%Type = Article
+\bibitem[{Tang and Li(2017)}]{tang2017adaptive}
+\bibinfo{author}{Tang, R.l.}, \bibinfo{author}{Li, X.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{Adaptive multi-context cooperatively coevolving in
+  differential evolution}.
+\newblock \bibinfo{journal}{Applied Intelligence} \bibinfo{volume}{47},
+  \bibinfo{pages}{807--823}.
+\newblock \DOIprefix\doi{10.1007/s10489-017-1113-y}.
+%Type = Article
+\bibitem[{Tao et~al.(2025)Tao, Liu, Zhao, Yang, Todo and Yang}]{tao2025state}
+\bibinfo{author}{Tao, S.}, \bibinfo{author}{Liu, S.}, \bibinfo{author}{Zhao,
+  R.}, \bibinfo{author}{Yang, Y.}, \bibinfo{author}{Todo, H.},
+  \bibinfo{author}{Yang, H.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{A state-of-the-art fractional order-driven
+  differential evolution for wind farm layout optimization}.
+\newblock \bibinfo{journal}{Mathematics} \bibinfo{volume}{13},
+  \bibinfo{pages}{282}.
+\newblock \DOIprefix\doi{10.3390/math13020282}.
+%Type = Article
+\bibitem[{Van~Stein and B{\"a}ck(2024)}]{van2024llamea}
+\bibinfo{author}{Van~Stein, N.}, \bibinfo{author}{B{\"a}ck, T.},
+  \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Llamea: A large language model evolutionary algorithm
+  for automatically generating metaheuristics}.
+\newblock \bibinfo{journal}{IEEE Transactions on Evolutionary Computation}
+  \bibinfo{volume}{29}, \bibinfo{pages}{331--345}.
+\newblock \DOIprefix\doi{10.1109/TEVC.2024.3497793}.
+%Type = Article
+\bibitem[{Wu et~al.(2024)Wu, Wu, Wu, Feng and Tan}]{wu2024evolutionary}
+\bibinfo{author}{Wu, X.}, \bibinfo{author}{Wu, S.h.}, \bibinfo{author}{Wu, J.},
+  \bibinfo{author}{Feng, L.}, \bibinfo{author}{Tan, K.C.},
+  \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Evolutionary computation in the era of large language
+  model: Survey and roadmap}.
+\newblock \bibinfo{journal}{IEEE Transactions on Evolutionary Computation}
+  \bibinfo{volume}{29}, \bibinfo{pages}{534--554}.
+\newblock \DOIprefix\doi{10.1109/TEVC.2024.3506731}.
+%Type = Article
+\bibitem[{Xu et~al.(2025a)Xu, Deng, Zhang and Lin}]{xu2025hybrid}
+\bibinfo{author}{Xu, H.}, \bibinfo{author}{Deng, Q.}, \bibinfo{author}{Zhang,
+  Z.}, \bibinfo{author}{Lin, S.}, \bibinfo{year}{2025}a.
+\newblock \bibinfo{title}{A hybrid differential evolution particle swarm
+  optimization algorithm based on dynamic strategies}.
+\newblock \bibinfo{journal}{Scientific Reports} \bibinfo{volume}{15},
+  \bibinfo{pages}{4518}.
+\newblock \DOIprefix\doi{10.1038/s41598-024-82648-5}.
+%Type = Article
+\bibitem[{Xu et~al.(2025b)Xu, Zhang, Bao, Wang, Chen, Ye, Jiang, Yan and
+  Wang}]{xu2025autoep}
+\bibinfo{author}{Xu, Z.}, \bibinfo{author}{Zhang, Y.}, \bibinfo{author}{Bao,
+  W.}, \bibinfo{author}{Wang, H.}, \bibinfo{author}{Chen, M.},
+  \bibinfo{author}{Ye, H.}, \bibinfo{author}{Jiang, W.}, \bibinfo{author}{Yan,
+  H.}, \bibinfo{author}{Wang, J.}, \bibinfo{year}{2025}b.
+\newblock \bibinfo{title}{{AutoEP}: {LLMs}-driven automation of hyperparameter
+  evolution for metaheuristic algorithms}.
+\newblock \bibinfo{journal}{arXiv preprint arXiv:2509.23189}
+  \DOIprefix\doi{10.48550/arXiv.2509.23189}. \bibinfo{note}{version 2, revised
+  March 2026}.
+%Type = Article
+\bibitem[{Ye et~al.(2024)Ye, Wang, Cao, Berto, Hua, Kim, Park and
+  Song}]{ye2024reevo}
+\bibinfo{author}{Ye, H.}, \bibinfo{author}{Wang, J.}, \bibinfo{author}{Cao,
+  Z.}, \bibinfo{author}{Berto, F.}, \bibinfo{author}{Hua, C.},
+  \bibinfo{author}{Kim, H.}, \bibinfo{author}{Park, J.}, \bibinfo{author}{Song,
+  G.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Reevo: Large language models as hyper-heuristics with
+  reflective evolution}.
+\newblock \bibinfo{journal}{Advances in Neural Information Processing Systems}
+  \bibinfo{volume}{37}, \bibinfo{pages}{43571--43608}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2402.01145}.
+%Type = Article
+\bibitem[{Yu and Meng(2025)}]{yu2025surrogate}
+\bibinfo{author}{Yu, L.}, \bibinfo{author}{Meng, Z.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Surrogate-assisted differential evolution with
+  multiple sampling mechanisms for high-dimensional expensive problems}.
+\newblock \bibinfo{journal}{Information Sciences} \bibinfo{volume}{687},
+  \bibinfo{pages}{121408}.
+\newblock \DOIprefix\doi{10.1016/j.ins.2024.121408}.
+%Type = Techreport
+\bibitem[{Yue et~al.(2019)Yue, Price, Suganthan, Liang, Ali, Qu, Awad and
+  Biswas}]{cec2020spec}
+\bibinfo{author}{Yue, C.T.}, \bibinfo{author}{Price, K.V.},
+  \bibinfo{author}{Suganthan, P.N.}, \bibinfo{author}{Liang, J.J.},
+  \bibinfo{author}{Ali, M.Z.}, \bibinfo{author}{Qu, B.Y.},
+  \bibinfo{author}{Awad, N.H.}, \bibinfo{author}{Biswas, P.P.},
+  \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{Problem Definitions and Evaluation Criteria for the
+  CEC 2020 Special Session and Competition on Single Objective Bound
+  Constrained Numerical Optimization}.
+\newblock \bibinfo{type}{Technical Report} \bibinfo{number}{201911}.
+  Computational Intelligence Laboratory, Zhengzhou University; Nanyang
+  Technological University.
+%Type = Article
+\bibitem[{Zhang and Sanderson(2009)}]{zhang2009jade}
+\bibinfo{author}{Zhang, J.}, \bibinfo{author}{Sanderson, A.C.},
+  \bibinfo{year}{2009}.
+\newblock \bibinfo{title}{Jade: adaptive differential evolution with optional
+  external archive}.
+\newblock \bibinfo{journal}{IEEE Transactions on Evolutionary Computation}
+  \bibinfo{volume}{13}, \bibinfo{pages}{945--958}.
+\newblock \DOIprefix\doi{10.1109/TEVC.2009.2014613}.
+%Type = Article
+\bibitem[{Zhang et~al.(2026)Zhang, Li, Wu, Feng and Tan}]{zhang2026ondesign}
+\bibinfo{author}{Zhang, Z.}, \bibinfo{author}{Li, Y.}, \bibinfo{author}{Wu,
+  X.}, \bibinfo{author}{Feng, L.}, \bibinfo{author}{Tan, K.C.},
+  \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Online automated algorithm design with large language
+  models}.
+\newblock \bibinfo{journal}{arXiv preprint arXiv:2609.25325} \URLprefix
+  \url{https://arxiv.org/html/2609.25325v1}.
+%Type = Article
+\bibitem[{Zhong et~al.(2025)Zhong, Hussien, Yu and Munetomo}]{zhong2025llmoa}
+\bibinfo{author}{Zhong, R.}, \bibinfo{author}{Hussien, A.G.},
+  \bibinfo{author}{Yu, J.}, \bibinfo{author}{Munetomo, M.},
+  \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Llmoa: A novel large language model assisted
+  hyper-heuristic optimization algorithm}.
+\newblock \bibinfo{journal}{Advanced Engineering Informatics}
+  \bibinfo{volume}{64}, \bibinfo{pages}{103042}.
+\newblock \DOIprefix\doi{10.1016/j.aei.2024.103042}.
+
+\end{thebibliography}

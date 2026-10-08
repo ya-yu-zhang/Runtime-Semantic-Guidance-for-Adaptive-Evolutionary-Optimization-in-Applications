@@ -1,0 +1,55 @@
+{
+  "source_commit": "07ab72a94e571349d041dc1d2fb6d9a8b98ba10b",
+  "source_tree": "b6bd0d5e98029a363cab182edc8130b39acc8f15",
+  "workflow_run_id": 37745407698,
+  "workflow_url": "https://github.com/ya-yu-zhang/Runtime-Semantic-Guidance-for-Adaptive-Evolutionary-Optimization-in-Applications/actions/runs/37745407698",
+  "artifact_id": 11535830727,
+  "artifact_sha256": "5ba29ccee289d860a204bcf5ce07fcde1c9aac9e63587615431e404af56f0af4",
+  "schema_version": 1,
+  "evidence_role": "document_validation_only",
+  "optimization_trials_executed": 0,
+  "provider_requests_made": 0,
+  "all_pages_rendered_and_overviews_reviewed": true,
+  "math_symbol_pages_reviewed_at_full_size": true,
+  "documents": {
+    "SLIM_SACCCA_ESWA": {
+      "physical_pages": 33,
+      "all_fonts_embedded": true,
+      "type_3_fonts": false,
+      "unresolved_markers": false,
+      "bibliography_entries": 38,
+      "pdf_sha256": "371bc6bef20848f7ac681d2fdcb2f612db0567846b61027d11bd97c0c6c5236c",
+      "log_warnings": [
+        "Package epstopdf Warning: Shell escape feature is not enabled.",
+        "Overfull \\hbox (117.0831pt too wide) detected at line 98",
+        "Package hyperref Warning: Ignoring empty anchor on input line 98.",
+        "Package hyperref Warning: Ignoring empty anchor on input line 98.",
+        "LaTeX Warning: No positions in optional float specifier.",
+        "LaTeX Warning: No positions in optional float specifier.",
+        "LaTeX Warning: Text page 4 contains only floats.",
+        "LaTeX Warning: No positions in optional float specifier.",
+        "Package hyperref Warning: Token not allowed in a PDF string (Unicode):",
+        "Package hyperref Warning: Token not allowed in a PDF string (Unicode):",
+        "Package hyperref Warning: Token not allowed in a PDF string (Unicode):",
+        "LaTeX Warning: No positions in optional float specifier.",
+        "LaTeX Warning: No positions in optional float specifier."
+      ]
+    },
+    "SLIM_SACCCA_ESWA_sm": {
+      "physical_pages": 7,
+      "all_fonts_embedded": true,
+      "type_3_fonts": false,
+      "unresolved_markers": false,
+      "bibliography_entries": 0,
+      "pdf_sha256": "cfae30f7abe64975228176a395ce3dc71af31b30b54323f9b240eeca7089138c",
+      "log_warnings": [
+        "Package epstopdf Warning: Shell escape feature is not enabled.",
+        "Overfull \\hbox (117.0831pt too wide) detected at line 62",
+        "Package hyperref Warning: Ignoring empty anchor on input line 62.",
+        "Package hyperref Warning: Ignoring empty anchor on input line 62.",
+        "LaTeX Warning: No positions in optional float specifier.",
+        "LaTeX Warning: No positions in optional float specifier."
+      ]
+    }
+  }
+}

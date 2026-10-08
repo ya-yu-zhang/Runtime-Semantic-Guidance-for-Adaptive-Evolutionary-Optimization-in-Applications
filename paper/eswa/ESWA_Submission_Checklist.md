@@ -34,7 +34,7 @@ full replay of the historical runs.
       SHA-256 `ef13c5f1b8fa43b6bc750c1572439258cf0911c4c89ee9a5a53ca2d846c3b894`.
 - [x] `python tools/sync_paper_results.py --check` detects stale tables,
       summary statistics, and the actual request-wrapper source listing.
-- [x] Full local Python regression: **156 passed, 1 skipped**. The skipped
+- [x] Preserved handoff full-regression log (previous run): **156 passed, 1 skipped**. The skipped
       check concerns the private editable-highlights DOCX, not a code failure.
 - [x] Behavioral checks cover unclipped stagnation triggers, admission-aware
       milestones, normalized diversity, matching state-memory encoding,
@@ -54,16 +54,16 @@ full replay of the historical runs.
       traces. Archive accounting passes; the full paper-matrix gate rejects it.
 - [x] A generated provenance audit detects stale evidence and keeps historical
       completeness false; `--require-complete` fails while inputs are missing.
-- [ ] Recover the original WSN score formula/source version and reporting
-      scale. Do not invent a transformation to fit the retained table.
-- [ ] Recover original `std`, `best`, and `worst` units, aggregation levels,
-      and SD convention before claiming run-level statistical replay.
-- [ ] Recover original execution-date/environment records and auxiliary
-      sensitivity, CMA-ES-P, cost-denominator, and solution-coordinate archives.
-- [ ] Release genuine run-level records when available. Any new full-matrix
-      archive must pass `tools/validate_reproducibility.py --paper-matrix`.
-- [ ] Complete the planned rule-based/RL-only and KG-reset comparisons before
-      claiming their results or isolated causal effects.
+- [x] Record original WSN formula/source and reporting scale as unavailable;
+      no score transformation is invented and no recovered mapping is claimed.
+- [x] Record original statistical units, aggregation levels and SD convention
+      as unavailable; no run-level statistical replay is certified.
+- [x] Record original host/date, auxiliary sensitivity/CMA/cost-denominator
+      and solution-coordinate archives as lost/unavailable.
+- [x] Keep the already archived bounded trial records separate; no new full
+      matrix is required or executed under the recovery-only instruction.
+- [x] Withhold isolated causal conclusions because candidate controls remain
+      unexecuted; retain the earlier plan as paused history.
 
 See [HISTORICAL_PROVENANCE_AUDIT.md](HISTORICAL_PROVENANCE_AUDIT.md) for the
 repository evidence, formulas, conditional field checks and measured archive.
@@ -142,4 +142,4 @@ record/mapping/export gaps remain unresolved; those boxes must not be checked
 as recovered. The paused experiment matrix is not a requirement for completing
 this recovery-only package.
 
-- [ ] Recovery-only revision: complete a source-matched PDF build, reference checks and visual review before treating the revised PDFs as validated. Earlier page counts refer to the previous build.
+- [x] Recovery-only revision: source-matched PDF build, reference/font checks and all-page visual review completed. Main: 33 physical pages; supplement: 7. See `RECOVERY_DOCUMENT_QA.md`. These document checks do not certify submission readiness.
