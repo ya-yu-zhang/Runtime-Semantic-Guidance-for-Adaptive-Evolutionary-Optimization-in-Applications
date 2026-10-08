@@ -2,7 +2,7 @@
 %% Elsevier CAS single-column template (ESWA submission format).
 
 \documentclass[a4paper,fleqn]{cas-sc}
-\usepackage{lmodern}
+\usepackage[nomath]{lmodern}
 
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{graphicx}
@@ -321,7 +321,7 @@ Here $g_{\mathrm{diag}}=(f_{\mathrm{last\ diagnosis}}-f_{\mathrm{best}})/(|f_{\m
 
 \subsection{RL Controller Layer}
 
-\textit{Motivation: Why three RL networks rather than one?}~The three RL components are designed for \emph{complementary decision granularities}: population-level macro-strategy selection, population-level continuous parameter tuning, and individual-level behaviour coordination. A monolithic controller would need to model a hybrid action space consisting of five discrete modes and an eight-dimensional continuous vector, together with per-individual actions. This factorized design avoids imposing an arbitrary ordering on heterogeneous decisions and allows each policy to use an update frequency appropriate to its role. The decomposition is a design choice rather than a claim that a monolithic policy is mathematically impossible or universally inferior. Removing components causes performance changes under the evaluated settings (Table~\ref{tab:ablation}); these results provide empirical evidence of complementarity, not a proof of functional non-substitutability. Their roles are summarized in Table~\ref{tab:rl_roles}.
+\textit{Motivation: Why three RL networks rather than one?}~The three RL components are designed for \emph{complementary decision granularities}: population-level macro-strategy selection, population-level continuous parameter tuning, and individual-level behaviour coordination. A monolithic controller would need to model a hybrid action space consisting of five discrete modes and an eight-dimensional continuous vector, together with per-individual actions. This factorized design avoids imposing an arbitrary ordering on heterogeneous decisions and allows each policy to use an update frequency appropriate to its role. The decomposition is a design choice rather than a claim that a monolithic policy is mathematically impossible or universally inferior. The historical component-removal reports (Table~\ref{tab:ablation}) contain descriptive differences; missing variant records prevent verifying the interventions or establishing complementarity or functional non-substitutability. Their roles are summarized in Table~\ref{tab:rl_roles}.
 
 \begin{table}[!t]
 \centering
