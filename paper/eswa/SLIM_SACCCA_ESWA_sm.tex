@@ -53,7 +53,7 @@
 \affiliation[6]{organization={College of Marine Electrical Engineering, Dalian Maritime University}, city={Dalian}, country={China}}
 \cortext[cor1]{Corresponding author}
 \begin{abstract}
-This document preserves reported convergence curves and sensitivity summaries, and provides extended-budget protocols, conditional mathematical analysis, reproducibility notes, application configurations, and versioned implementation details for the main ESWA manuscript. It contains only supporting material for the results reported in the manuscript; uncompleted comparison protocols are maintained separately in the project repository.
+This supplement preserves historical figures and reports, states conditional mathematical assumptions, and documents the released interfaces and the limits of recovery. Original trial records and generating definitions are unavailable after author-reported storage failure. No new optimization experiment is performed in this revision. Existing bounded no-LLM code checks, archival reports and unexecuted future protocols are explicitly separated.
 \end{abstract}
 \begin{keywords}
 evolutionary optimization \sep reproducibility \sep benchmark protocol \sep application configuration \sep supplementary materials
@@ -63,7 +63,7 @@ evolutionary optimization \sep reproducibility \sep benchmark protocol \sep appl
 
 \section*{Supplementary Materials Overview}
 
-This document provides supplementary materials for the main ESWA manuscript ``Runtime Semantic Guidance for Adaptive Evolutionary Optimization in UAV and Wireless Sensor Network Applications'', including convergence curves for all benchmark functions, extended experimental protocols, mathematical analysis, parameter-sensitivity sweeps, reproducibility notes, the SACCCA executor specification, application-benchmark configurations, dimensionality scalability. All references to the main paper are to that article; section labels of the form ``S$ n $'' denote the $ n $-th section of this Supplementary Materials document.
+This supplement accompanies ``Runtime Semantic Guidance for Adaptive Evolutionary Optimization in UAV and Wireless Sensor Network Applications.'' Historical curves and sensitivity summaries are retained artifacts with unavailable generating records. Source-defined executor/application contracts describe the released implementation, not a confirmed historical generating revision. Sections S2 and S8 are unexecuted optional protocols. The recovery-only scope does not certify original experimental quality, full replay or causal effects.
 
 %% ============================================================================
 %% SECTION S1: CONVERGENCE CURVES
@@ -73,23 +73,23 @@ This document provides supplementary materials for the main ESWA manuscript ``Ru
 
 \subsection{CEC2020 Benchmark Convergence}
 
-Figure~S1 presents convergence profiles for all 10 CEC2020 functions (30D, 50,000 FEs) across 9 algorithms, averaged over 30 independent runs. The frozen final means are smallest for SLIM-SACCCA on seven functions. CEC2020 hybrid functions are $F_5$--$F_7$, while $F_8$--$F_{10}$ are composition functions. The reported profiles alone do not identify which control component causes a convergence pattern.
+Figure~S1 preserves the published CEC2020 convergence illustration for ten functions, labelled 30D and 50,000 FEs. Its caption reports nine implementations and averaging over 30 runs; those labels cannot be independently verified because the original trajectories are lost. The frozen endpoint means give seven smallest reported means for SLIM-SACCCA. The figure does not establish exact FE trajectories, a convergence rate or a component-level cause.
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{cec2020_convergence.pdf}
-\caption{Supplementary Figure S1: CEC2020 Benchmark Convergence Curves (30D, 50,000 FEs). Convergence profiles for all 10 functions across the nine in-repository implementations (including the LLaMEA-inspired proxy) averaged over 30 independent runs. The original iteration axis is retained; FE-aligned trajectories cannot be reconstructed from endpoint aggregates. The legend key LLaMEA denotes the in-repository proxy.}
+\caption{Supplementary Figure S1: CEC2020 Benchmark Convergence Curves (30D, 50,000 FEs). Preserved historical profiles labelled as nine implementations and 30-run averages; the generating trajectories and metadata are unavailable. The original iteration axis is retained; FE-aligned trajectories cannot be reconstructed from endpoint aggregates. The legend key LLaMEA denotes the in-repository proxy.}
 \label{fig:s1_cec2020}
 \end{figure*}
 
 \subsection{CEC2022 Benchmark Convergence}
 
-Figure~S2 presents convergence profiles for all 12 CEC2022 functions (20D, 50,000 FEs) across 9 algorithms, averaged over 30 independent runs. The frozen final means are smallest for SLIM-SACCCA on eight functions; this count is descriptive and does not establish significant superiority over each competitor.
+Figure~S2 preserves the published CEC2022 illustration for twelve functions, labelled 20D, 50,000 FEs and 30 runs. These are historical figure labels, not certified execution metadata. The frozen endpoint means give eight smallest reported means for SLIM-SACCCA; no fastest-convergence or semantic-guidance benefit is inferred from the image.
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{cec2022_convergence.pdf}
-\caption{Supplementary Figure S2: CEC2022 Benchmark Convergence Curves (20D, 50,000 FEs). Convergence profiles for all 12 functions across 9 algorithms averaged over 30 independent runs. SLIM-SACCCA achieves fastest convergence on hybrid and composition functions, demonstrating the value of LLM-guided semantic analysis for complex landscape navigation.}
+\caption{Supplementary Figure S2: CEC2022 Benchmark Convergence Curves (20D, 50,000 FEs). Preserved historical profiles labelled as nine algorithms and 30-run averages. Original trajectories are unavailable; this image does not establish fastest convergence or an identified semantic-guidance effect.}
 \label{fig:s2_cec2022}
 \end{figure*}
 
@@ -135,7 +135,7 @@ No $O(1/t)$ or $O(\log t/t)$ expected-rate theorem is claimed. The empirical cur
 \section{Parameter Sensitivity Analysis}
 \label{sec:sm_sensitivity}
 
-Sensitivity analysis on CEC2020 $F_4$ (Expanded Rosenbrock--Griewank, 30D, bounds $[-100,100]^{30}$) over 30 independent runs at 50,000 FEs confirms robust performance across parameter ranges. The selected values ($\tau=0.3$, $n_{\text{stag}}=15$, $\epsilon_{\text{clip}}=0.2$, $N=100$) achieve near-optimal performance with moderate computational overhead.
+The main manuscript preserves historical CEC2020 $F_4$ (Expanded Rosenbrock--Griewank, 30D, bounds $[-100,100]^{30}$) sensitivity tables declaring 30 runs and 50,000 FEs. Their original samples, configuration sweeps and logs are lost. Values $\tau=0.3$, $n_{\text{stag}}=15$, $\epsilon_{\text{clip}}=0.2$ and $N=100$ are reported defaults; these tables do not establish robust, near-optimal parameter settings for the revised implementation.
 
 %% ============================================================================
 %% SECTION S5: REPRODUCIBILITY AND IMPLEMENTATION
@@ -151,12 +151,12 @@ A separate measured release-code archive contains nine WSN-Small arms with two s
 
 \subsection{LLM-Integrated Optimization Reproducibility}
 
-LLM-integrated optimization introduces API non-determinism. Mitigation strategies include:
+The following are declared release settings and recording facilities. They do not prove historical model identity, parameter compliance, success rates or remote-response replay. Original call logs and a historical response cache are unavailable.
 
 \begin{itemize}
-\item \textbf{Fixed Temperature}: $\tau=0.3$ balances determinism and creative exploration
-\item \textbf{Model Versioning}: GPT-4o-mini version \texttt{gpt-4o-mini-2024-07-18} pinned across all experiments
-\item \textbf{Structured Output Parsing}: JSON fallback parser; success and retry rates are computed from archived per-call logs
+\item \textbf{Declared Temperature}: $\tau=0.3$ is a released setting, not a guarantee of determinism or an experimentally established optimum
+\item \textbf{Model Versioning}: GPT-4o-mini version \texttt{gpt-4o-mini-2024-07-18} selected in the release configuration; historical requests cannot be verified
+\item \textbf{Structured Output Parsing}: JSON fallback parser; the release exposes separate success, attempt and parse counters; historical per-call logs are missing
 \item \textbf{Statistical Robustness}: 30 declared runs summarize variability; no run count removes provider drift or guarantees exact replay
 \item \textbf{Seed Management}: Random seeds are fixed for the EA and RL components; LLM calls are represented by non-sensitive per-call metadata and prompt hashes, while full prompt-response replay is optional and subject to provider and privacy constraints
 \end{itemize}
@@ -166,9 +166,9 @@ LLM-integrated optimization introduces API non-determinism. Mitigation strategie
 For researchers without access to GPT-4o-mini:
 
 \begin{itemize}
-\item A \texttt{--no-llm} mode using only RL+SACCCA is provided (corresponding to the ``No-LLM'' ablation configuration)
+\item The \texttt{--no-llm} mode disables provider-backed orchestration while RL, KG and fallback paths can remain; it does not certify a neutral-guidance RL-only control
 \item Cached LLM responses may enable replay only when the redacted cache, model identifier, request configuration, and hash of every response are included in the release; no cache is treated as present by default
-\item Alternative LLM backends (open-source models via Ollama, other OpenAI-compatible APIs) are supported through the configuration system
+\item The client accepts configurable OpenAI-compatible endpoints; compatibility and performance of an alternative backend are not established by this recovery
 \end{itemize}
 
 %% ============================================================================
@@ -248,11 +248,11 @@ T_{\mathrm{iter}} = T_{\mathrm{EA}}(N,D)+T_{\mathrm{RL}}(N)+I_tT_{\mathrm{LLM}}.
 
 The LLM query contains the 12-dimensional summary state rather than the full population, so its prompt-side input is approximately independent of $D$ for a fixed prompt template. The observed average call frequency and latency are reported as empirical quantities; no universal 2\% trigger rate is assumed. This separates the algorithmic executor complexity from provider-dependent API latency and cost.
 
-From CEC2020 (30D) and CEC2022 (20D) experiments:
+Cross-suite rank differences calculated from the retained CEC means are descriptive. Different functions and dimensions are confounded, so these comparisons do not establish dimensionality scaling:
 \begin{itemize}
-\item SLIM-SACCCA's relative advantage over MadDE increases from Avg. Rank difference 1.00 (CEC2022) to 2.50 (CEC2020)
+\item The retained mean ranks yield SLIM-SACCCA--MadDE gaps of 1.00 (CEC2022) and 2.50 (CEC2020); different suites prevent attribution to dimension alone
 \item A historical runtime ratio of about $1.5$ between the 20D and 30D settings is retained as a reported observation. Because the CEC suites contain different functions, this comparison does not isolate a dimensionality effect or establish a universal complexity law
-\item LLM call frequency is logged per run and must be summarized from the release manifest; no fixed average is assumed across dimensions
+\item Historical call frequency and latency cannot be recovered or compared across dimensions without the lost request logs
 \end{itemize}
 
 The UAV and WSN instances cover application dimensions up to $D=200$. They do not establish performance at $D=500$ or $D=1000$. The proposed extension should use a declared scalable benchmark family, a fixed FE budget, and a reduced exploratory run count; its results must be reported separately from the present application study. Historical performance statements refer to the frozen aggregate reference and declared protocol. The separately identified bounded release verification concerns executable accounting only; historical run records must not be reconstructed from aggregate values.
@@ -263,7 +263,7 @@ The UAV and WSN instances cover application dimensions up to $D=200$. They do no
 This document is the supplementary material for the main paper. It provides supporting analyses for the reported results; source code, configuration files, prompts, and reproducibility tests are supplied in the submission package and project repository. Uncompleted comparison protocols are not presented as experimental evidence in this supplementary file.
 
 \section*{Acknowledgements}
-The authors used OpenAI GPT-4o-mini via OpenRouter for the LLM orchestrator component of the SLIM-SACCCA framework described in this paper. GPT-4o-mini was also used for grammar checking and editing assistance during manuscript preparation. The authors take full responsibility for the content and integrity of this work.
+The manuscript reports GPT-4o-mini via OpenRouter as its configured orchestrator and writing-assistance tool. Original request logs are unavailable. AI-assisted release review and document revision are subject to author review; no experimental record was synthesized or replaced.
 
 \section*{Declarations}
 The authors declare the following:
@@ -273,9 +273,9 @@ The authors declare the following:
 \item \textbf{Conflict of interest/Competing interests}~The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
 \item \textbf{Ethics approval and consent to participate}~Not applicable. This study does not involve human participants, animal subjects, or sensitive personal data.
 \item \textbf{Consent for publication}~Not applicable.
-\item \textbf{Data availability}~The CEC2020 and CEC2022 suites are publicly available from the IEEE Congress on Evolutionary Computation (CEC) website. The MUCTA and WSN instances are application-inspired synthetic benchmarks generated by the procedures in the main paper and this section. The release includes the frozen aggregate reference, protocol metadata, and its SHA-256 digest; exact generated instances, seeds, manifests, and raw runs are released when available.
+\item \textbf{Data availability}~The CEC2020 and CEC2022 suites are publicly available from the IEEE Congress on Evolutionary Computation (CEC) website. The MUCTA and WSN instances are application-inspired synthetic benchmarks generated by the procedures in the main paper and this section. The release includes the frozen aggregate reference, protocol metadata, and its SHA-256 digest; the exact original instances, seeds, manifests and raw performance runs are lost and are not included. The existing 18 bounded no-LLM code checks have a separate evidence role.
 \item \textbf{Materials availability}~Not applicable.
-\item \textbf{Code availability}~The source, prompt templates, configuration, locked dependencies, raw-run schema, and validation scripts are maintained at \href{https://github.com/ya-yu-zhang/Runtime-Semantic-Guidance-for-Adaptive-Evolutionary-Optimization-in-Applications}{GitHub repository}. The final release identifies the frozen reference-data digest, declared protocol, and source version corresponding to the manuscript. API-dependent runs require a user-supplied key; the no-LLM mode is provided for code-path verification and is not a substitute for the LLM-enabled results.
+\item \textbf{Code availability}~The source, prompt templates, configuration, locked dependencies, raw-run schema, and validation scripts are maintained at \href{https://github.com/ya-yu-zhang/Runtime-Semantic-Guidance-for-Adaptive-Evolutionary-Optimization-in-Applications}{GitHub repository}. The final release identifies the frozen reference-data digest, declared protocol, and revised source version; the historical generating revision remains unidentified. API-dependent runs require a user-supplied key; the no-LLM mode is provided for code-path verification and is not a substitute for the LLM-enabled results.
 \item \textbf{Author contribution}~Shu-Chuan Chu: Validation, Supervision, Writing - review \& editing. Ya-Yu Zhang: Methodology, Data curation, Software, Writing - original draft. Tong-Bang Jiang: Conceptualization, Methodology, Formal analysis. Shyi-Ming Chen: Methodology, Formal analysis. Vaclav Snasel: Methodology. Jeng-Shyang Pan: Methodology, Validation, Writing - review \& editing, Supervision. Final author approval is required before submission.
 \end{itemize}
 

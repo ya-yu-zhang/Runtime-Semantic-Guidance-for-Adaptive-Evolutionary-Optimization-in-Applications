@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-10-08",
+  "active_scope": "recovery_only_no_new_experiments",
+  "author_reported_loss": "original experiment materials unavailable after hard-disk failure",
+  "new_optimization_trials_executed": 0,
+  "provider_requests_made": 0,
+  "historical_trial_records_recovered": false,
+  "complete_historical_replay_certified": false,
+  "submission_readiness_certified": false,
+  "reviewed_claims": [
+    {
+      "id": "R01",
+      "claim": "Published snapshots and four reachable commits",
+      "evidence_status": "verified_release_integrity",
+      "source": "recovery/published_snapshots_manifest.json",
+      "action": "Retain exact archives; no claim of restored unpublished runs"
+    },
+    {
+      "id": "R02",
+      "claim": "Event-triggered orchestration and request-attempt cap",
+      "evidence_status": "source_defined_release",
+      "source": "core/llm_orchestrator.py",
+      "action": "Describe released interfaces; historical calls unknown"
+    },
+    {
+      "id": "R03",
+      "claim": "Hierarchical state/action interfaces and updates",
+      "evidence_status": "source_defined_release",
+      "source": "core/integration.py",
+      "action": "Retain architecture; remove assumed semantic benefit"
+    },
+    {
+      "id": "R04",
+      "claim": "Within-run SAKR memory",
+      "evidence_status": "source_defined_release",
+      "source": "core/knowledge_graph_memory.py",
+      "action": "Describe temporal association; no causal identification"
+    },
+    {
+      "id": "R05",
+      "claim": "Post-run CLSD and fresh-case reset",
+      "evidence_status": "source_defined_release",
+      "source": "core/contrastive_distillation.py",
+      "action": "No same-run CLSD contribution"
+    },
+    {
+      "id": "R06",
+      "claim": "Box bounds, FE and request counters",
+      "evidence_status": "conditional_release_property",
+      "source": "paper/eswa/SLIM_SACCCA_ESWA.tex",
+      "action": "Retain assumptions; no field-feasibility guarantee"
+    },
+    {
+      "id": "R07",
+      "claim": "Conditional epsilon reachability",
+      "evidence_status": "conditional_mathematical_result",
+      "source": "paper/eswa/SLIM_SACCCA_ESWA_sm.tex",
+      "action": "Retain proof; A3 is not established for finite released process"
+    },
+    {
+      "id": "R08",
+      "claim": "CEC smallest-mean counts and average ranks",
+      "evidence_status": "recomputed_from_historical_aggregates",
+      "source": "paper/eswa/generated/reference_statistics.json",
+      "action": "Retain descriptive values; generating trials unavailable"
+    },
+    {
+      "id": "R09",
+      "claim": "Friedman/Nemenyi comparisons",
+      "evidence_status": "recomputed_from_historical_aggregates",
+      "source": "tools/sync_paper_results.py",
+      "action": "Functions are blocks; no paired trial reconstruction"
+    },
+    {
+      "id": "R10",
+      "claim": "UAV historical means and std fields",
+      "evidence_status": "preserved_unverified_historical_report",
+      "source": "results/planB/planB_results.json",
+      "action": "Keep values; do not infer constraints or deployment validity"
+    },
+    {
+      "id": "R11",
+      "claim": "Historical WSN scores",
+      "evidence_status": "preserved_unverified_historical_report",
+      "source": "results/planB/planB_results.json",
+      "action": "Keep scale; no inferred multiplier or revised-code mapping"
+    },
+    {
+      "id": "R12",
+      "claim": "Released normalized WSN lower bound -58",
+      "evidence_status": "source_defined_release",
+      "source": "wsn/wsn_optimizer.py",
+      "action": "Keep released formula separate from historical scale"
+    },
+    {
+      "id": "R13",
+      "claim": "80/252 variance-bound diagnostic",
+      "evidence_status": "conditional_field_contract_diagnostic",
+      "source": "paper/eswa/provenance/historical_provenance.json",
+      "action": "Report conditional assumptions, not a verdict of wrong results"
+    },
+    {
+      "id": "R14",
+      "claim": "76.7/59.1/51.0 removal indices",
+      "evidence_status": "recomputed_from_historical_aggregates",
+      "source": "paper/eswa/generated/reference_statistics.json",
+      "action": "Keep ratios; historical interventions and pairing unverified"
+    },
+    {
+      "id": "R15",
+      "claim": "Isolated semantic, RL or memory benefits",
+      "evidence_status": "unsupported_by_surviving_evidence",
+      "source": "paper/eswa/SLIM_SACCCA_ESWA.tex",
+      "action": "Withdraw causal conclusions; controls unexecuted"
+    },
+    {
+      "id": "R16",
+      "claim": "LLM calls, USD cost, parsing and reduction",
+      "evidence_status": "preserved_unverified_historical_report",
+      "source": "results/planB/planB_results.json",
+      "action": "Retain reported fields; logs and denominators missing"
+    },
+    {
+      "id": "R17",
+      "claim": "Parameter sensitivity tables",
+      "evidence_status": "preserved_unverified_historical_report",
+      "source": "paper/eswa/SLIM_SACCCA_ESWA.tex",
+      "action": "Keep cells; withdraw optimality/robustness/tuning claims"
+    },
+    {
+      "id": "R18",
+      "claim": "CMA-ES-P comparison",
+      "evidence_status": "preserved_unverified_historical_report",
+      "source": "paper/eswa/SLIM_SACCCA_ESWA.tex",
+      "action": "Keep report; penalty source, selection and runs absent"
+    },
+    {
+      "id": "R19",
+      "claim": "Historical convergence plots",
+      "evidence_status": "verified_published_artifact_only",
+      "source": "paper/eswa/cec2020_convergence.pdf",
+      "action": "Preserve originals; no exact FE axis or fastest-convergence claim"
+    },
+    {
+      "id": "R20",
+      "claim": "UAV/WSN solution illustrations",
+      "evidence_status": "verified_published_artifact_only",
+      "source": "paper/eswa/wsn_optimization_combined.pdf",
+      "action": "Preserve figures; original coordinates/feasibility unavailable"
+    },
+    {
+      "id": "R21",
+      "claim": "Dimension-dependent runtime and scaling",
+      "evidence_status": "unsupported_by_surviving_evidence",
+      "source": "paper/eswa/SLIM_SACCCA_ESWA_sm.tex",
+      "action": "Cross-suite confounding; no scalability conclusion"
+    },
+    {
+      "id": "R22",
+      "claim": "Historical environment, date, model, seeds and budget compliance",
+      "evidence_status": "unrecoverable_from_current_material",
+      "source": "paper/eswa/HISTORICAL_PROVENANCE_AUDIT.md",
+      "action": "Record declarations as unverified; do not assign release environment retroactively"
+    },
+    {
+      "id": "R23",
+      "claim": "Superiority over official LLaMEA, AutoEP or OnDesign",
+      "evidence_status": "unsupported_by_surviving_evidence",
+      "source": "paper/eswa/SLIM_SACCCA_ESWA.tex",
+      "action": "Use proxy label and withdraw unmatched comparison claims"
+    },
+    {
+      "id": "R24",
+      "claim": "Existing 18 measured no-LLM WSN-Small checks",
+      "evidence_status": "verified_existing_code_check",
+      "source": "paper/eswa/verification/wsn_small_500fe/manifest.json",
+      "action": "500 FEs, two seeds; no new experiment or semantic-performance evidence"
+    },
+    {
+      "id": "R25",
+      "claim": "10,080-trial future candidate plan",
+      "evidence_status": "paused_unexecuted_protocol",
+      "source": "paper/eswa/new_experiments/protocol_candidate.json",
+      "action": "Preserve prior plan; no external preregistration or current execution"
+    }
+  ],
+  "frozen_reference_sha256": "ef13c5f1b8fa43b6bc750c1572439258cf0911c4c89ee9a5a53ca2d846c3b894"
+}

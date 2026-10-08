@@ -154,7 +154,7 @@ def generate(reference_path=REFERENCE):
         rank_rows.append(["Average rank"] + [f"{v:.2f}" for v in stats["average_ranks"]])
         dim = data['_metadata'][f'{suite}_dimension']
         caption = (f"{suite.upper()} reported results ({dim}D; declared 30 runs, 50,000-FE cap). "
-                   r"Frozen mean$\pm$std fields; smallest unrounded mean in \textbf{bold}. "
+                   r"Frozen historical mean$\pm$std fields (export contract unverified); smallest unrounded mean in \textbf{bold}. "
                    "Best/tied/other counts compare reported means and are not significance tests.")
         table_label = "tab:bolufe2020multi" if suite == "cec2020" else "tab:cec2022"
         files[f"{suite}_results.tex"] = cec_result_table(caption, table_label, result_rows)
@@ -174,8 +174,8 @@ def generate(reference_path=REFERENCE):
                 cells.append(cell)
             rows.append([label(arm)] + cells)
         caption = (f"{suite.upper()} reported mean$\\pm$std (declared 30 runs). Lower is better; "
-                   "WSN values retain the historical reporting scale." if suite == "wsn" else
-                   "UAV reported mean$\\pm$std (declared 30 runs). Lower cost is better.")
+                   "WSN scale mapping and statistical export contract remain unverified." if suite == "wsn" else
+                   "UAV historical mean$\\pm$std (declared 30 runs; export contract unverified). Lower cost is better.")
         files[f"{suite}_results.tex"] = table(caption, f"tab:{suite}", ["Algorithm"] + list(sizes), rows)
     macros = [f"% Generated from frozen SHA256 {digest}", f"\\newcommand{{\\ReferenceDigest}}{{{digest}}}"]
     for suite, prefix in (("cec2020", "CECtwenty"), ("cec2022", "CECtwentytwo")):

@@ -80,15 +80,15 @@
 \cortext[cor1]{Corresponding author}
 
 \begin{abstract}
-Adaptive evolutionary optimizers react to numerical feedback but do not necessarily express an explicit diagnosis of search stagnation or diversity loss. This paper presents SLIM-SACCCA, a runtime decision architecture combining event-triggered language-model diagnosis, learned macro-strategy selection, continuous parameter control, individual action selection, and a self-adaptive evolutionary executor. Within-run state--action--outcome memory supplies context to later diagnoses; each independent run starts with fresh memory and controllers. An optional case-contrast interface operates after a run and has no same-run performance role. The reported evaluation covers 22 CEC benchmark functions and six synthetic UAV assignment and WSN deployment scales, with a declared 50,000-function-evaluation cap and 30 runs per configuration. The retained results give the smallest reported mean on 7 of 10 CEC2020 functions and 8 of 12 CEC2022 functions, with average ranks of 1.30 and 2.08. These descriptive rankings do not establish significant superiority over every strong baseline. The release preserves the original aggregate values and adds generated tables, explicit implementation-version metadata, function-evaluation traces, and request-attempt accounting for reproducibility.
+Adaptive evolutionary optimizers react to numerical feedback but do not necessarily express an explicit diagnosis of search stagnation or diversity loss. This paper documents SLIM-SACCCA, a runtime decision architecture combining event-triggered language-model diagnosis, hierarchical learned control, a self-adaptive evolutionary executor, and retrievable within-run memory. Independent release runs initialize fresh controllers and memory; optional case contrast occurs after termination. The recovered historical aggregate reference declares 22 CEC functions, six synthetic UAV/WSN scales, 30 runs per configuration and a 50,000-FE cap. Recalculation from the retained means gives the smallest reported mean on 7 of 10 CEC2020 functions and 8 of 12 CEC2022 functions, with average ranks of 1.30 and 2.08. These are descriptive properties of the preserved reports, not verified performance of the revised implementation. The author reports loss of the original experiment materials after storage failure; the original trial records, generating revision, historical WSN score mapping and statistical export definitions are unavailable. Three published snapshots and their four-commit history have been restored with exact file hashes. An existing, separately identified 18-trial no-LLM WSN-Small archive checks release execution and accounting only. This revision performs no new optimization experiment and does not establish semantic-guidance superiority or complete historical replay.
 \end{abstract}
 
 \begin{highlights}
-\item Semantic diagnoses steer evolutionary search at key optimization events
-\item Hierarchical control adapts strategies and search parameters online
-\item The evaluation protocol spans 22 standardized benchmark functions
-\item UAV assignment and sensor deployment validate application value
-\item Per-run language-model calls and cost are reported from release manifests
+\item Event-triggered diagnosis is coupled to bounded evolutionary control
+\item Hierarchical controllers use explicit state and action interfaces
+\item Within-run memory supports retrieval; case analysis follows termination
+\item Historical aggregate tables and published versions are preserved
+\item Release verification is distinct from lost original trial records
 \end{highlights}
 
 \begin{keywords}
@@ -104,11 +104,11 @@ large language model \sep reinforcement learning \sep evolutionary optimization 
 \section{Introduction}
 \label{sec:introduction}
 
-Adaptive parameter control is central to the performance of evolutionary algorithms (EAs). Self-adaptive differential evolution (DE) variants---from JADE~\cite{zhang2009jade} with adaptive mutation factors to L-SHADE~\cite{tanabe2014improving} with success-history-based parameter memory---have pushed numerical-feedback-based adaptation to impressive levels. MadDE~\cite{biswas2021improving} combined Bayesian hyperparameter tuning with multi-strategy mutation, winning CEC~2021. Cooperative co-evolutionary schemes such as the adaptive multi-context CCDE~\cite{tang2017adaptive} have further demonstrated that decomposing the search into cooperating sub-contexts can stabilize adaptation under heterogeneous fitness landscapes. These advances share a common trait: adaptation is driven entirely by numerical signals such as fitness improvement ratios and diversity statistics, which cannot capture higher-level landscape semantics---for instance, whether a plateau reflects a narrow valley, a deceptive basin, or a composition boundary---and consequently cannot exploit the strategic reasoning that characterizes expert human problem-solving.
+Adaptive parameter control is central to evolutionary algorithms (EAs). Numerical-feedback methods include JADE~\cite{zhang2009jade}, L-SHADE~\cite{tanabe2014improving}, MadDE~\cite{biswas2021improving}, and cooperative co-evolutionary approaches~\cite{tang2017adaptive}. Their numerical features can encode landscape structure. Language-based diagnosis offers an additional representation and control interface; its incremental value must be evaluated rather than assumed from the distinction between numerical and textual feedback.
 
 Large Language Models (LLMs)~\cite{brown2020language} have recently been explored as a source of semantic reasoning for EAs. Wu et al.~\cite{wu2024evolutionary} identified three LLM-EA paradigms: standalone optimizer, embedded component, and algorithm generator. LLaMEA~\cite{van2024llamea} uses GPT-4 to synthesize competitive metaheuristics, ReEvo~\cite{ye2024reevo} couples evolutionary search with LLM-based reflection, and LLMOA~\cite{zhong2025llmoa} leverages LLM reasoning for mutation strategy selection. These systems differ in whether language models generate algorithms or configure an executing optimizer. Runtime control is also addressed by AutoEP~\cite{xu2025autoep}, which couples online landscape analysis with language-model hyperparameter reasoning, and OnDesign~\cite{zhang2026ondesign}, a recent preprint on state-conditioned program synthesis. Runtime intervention alone is therefore not a novelty claim.
 
-Reinforcement learning (RL) offers a complementary route to adaptive control. Reijnen et al.~\cite{reijnen2022deep} demonstrated that deep RL agents can learn effective parameter policies for DE, and Guo et al.~\cite{guo2025reinforcement} showed policy gradient methods can adapt crossover and mutation rates online. In the multi-objective setting, multi-operator DE with RL-driven local search frameworks~\cite{peng2026multioperator} have shown that learned operator policies can outperform fixed schedules. However, these RL controllers observe only numerical state vectors and cannot exploit the structural characterization of the search space that LLMs provide. Bridging LLM-level reasoning with RL-level tactical control remains an open problem.
+Reinforcement learning (RL) offers a complementary route to adaptive control. Reijnen et al.~\cite{reijnen2022deep} and Guo et al.~\cite{guo2025reinforcement} study learned parameter policies, while multi-operator methods~\cite{peng2026multioperator} learn search choices. Combining numerical state features with language-model outputs is an architectural choice. The recovered historical reports do not isolate the value of semantic representation from controller capacity.
 
 The question addressed here is how to coordinate event-triggered semantic diagnosis, learned actions at several decision granularities, and retrievable within-run experience under explicit evaluation and request budgets. Existing online LLM controllers and learned EA configurators already address parts of this question. We study a specific bounded control interface for a fixed evolutionary executor rather than claiming the first online LLM optimizer or the absence of adaptive memory in prior RL systems.
 
@@ -120,13 +120,13 @@ This paper introduces SLIM-SACCCA, a hierarchical framework addressing these gap
 
 The contributions to the evolutionary computation community are as follows.
 
-\textbf{C1 (Runtime Semantic Guidance):} An LLM orchestrator diagnoses optimization states during execution and delivers strategic guidance through an event-triggered mechanism with a hard per-run request-attempt cap, including retries. The final reduction and parsing-success percentages are reported only from the archived per-run request logs; the complete prompt template and a representative example are provided in the Appendix.
+\textbf{C1 (Runtime Semantic Guidance):} The released orchestrator exposes event-triggered diagnosis and bounded request admission, including retries. Prompt templates and an illustrative schema example are documented in the Appendix. Historical parsing-success and call-reduction percentages are retained reports with unavailable generating logs, not verified measurements from this release.
 
 \textbf{C2 (Hierarchical LLM-RL-EA Architecture):} A three-layer control framework couples LLM semantic reasoning with dual-layer RL---Proximal Policy Optimization (PPO) for discrete macro-strategy selection among five strategies, and Actor-Critic for continuous tuning of eight SACCCA parameters---above a SACCCA evolutionary executor, bridging high-level semantic guidance and low-level search execution. All eleven algorithmic sub-routines of the main loop (Algorithm~\ref{alg:main}) are given full formulations in Section~\ref{alg:sub}.
 
 \textbf{C3 (Auditable Runtime Memory):} A temporal state--action--outcome memory stores SAKR five-tuples and provides retrieved context to later diagnoses in the same run. Temporal associations are not interpreted as identified causal effects. The optional post-run CLSD interface contrasts successful and unsuccessful run cases only when both classes are available. With a fresh distiller and one case per run, the standard reset protocol produces no distilled rule; controlled case pooling and cross-run reuse are separate follow-up protocols.
 
-\textbf{C4 (Empirical Validation):} Experiments on the Congress on Evolutionary Computation (CEC) 2020 (10 functions, 30D) and CEC 2022 (12 functions, 20D) benchmark suites plus two application-inspired synthetic benchmarks (6 scales) are used to quantify search performance, robustness, and component-level effects. The ablation analysis reports a normalized component-contribution index; it is not interpreted as a formal causal or information-theoretic synergy test. Detailed comparison with recent adaptive DE variants~\cite{zhong2026parameter,ahandani2026rlhyper} and recent LLM-EC surveys~\cite{zhang2025systematic,zhao2026phyloevolve} is reported.
+\textbf{C4 (Evidence-Preserving Recovery):} The package preserves the reported CEC2020/CEC2022 and synthetic application results, regenerates descriptive tables and function-block comparisons from frozen aggregates, and records the correspondence limits between historical reports and revised code. Existing bounded release-code checks are documented separately. This contribution does not certify the original performance runs, robustness, or isolated component effects.
 
 %% ============================================================================
 %% SECTION II: RELATED WORK
@@ -292,7 +292,7 @@ The released continuous controller uses discounted buffered returns $G_t$, criti
 
 \subsection{LLM Orchestrator Layer}
 
-Semantic guidance flows through the pipeline in Fig.~\ref{fig:llm_interaction}. The State Encoder compresses population dynamics into 12 features $s_t \in \mathbb{R}^{12}$. The Trigger Logic evaluates stagnation ($n_{\text{stag}} \geq 15$), diversity collapse ($\sigma_{\text{div}} < 0.1$), crossed unconsumed progress milestones, and improvement since the last diagnosis ($g_{\text{diag}}>0.1$). The LLM Engine invokes GPT-4o-mini with sampling temperature $\tau=0.3$ to generate diagnostic recommendations. Call counts, token usage, estimated cost, and parsing success are reported only from the per-run manifests.
+Semantic guidance flows through the pipeline in Fig.~\ref{fig:llm_interaction}. The State Encoder compresses population dynamics into 12 features $s_t \in \mathbb{R}^{12}$. The Trigger Logic evaluates stagnation ($n_{\text{stag}} \geq 15$), diversity collapse ($\sigma_{\text{div}} < 0.1$), crossed unconsumed progress milestones, and improvement since the last diagnosis ($g_{\text{diag}}>0.1$). The LLM Engine invokes GPT-4o-mini with sampling temperature $\tau=0.3$ to generate diagnostic recommendations. The revised recording contract distinguishes attempts, responses, parses, tokens and estimated cost. Original LLM-enabled per-run manifests are unavailable, so no historical success or cost distribution is certified.
 
 \begin{figure*}[!t]
 \centering
@@ -340,7 +340,7 @@ MA-DQN & Individual & $\{6\}$ discrete & train every 50 iter & Individual behavi
 
 \textit{Execution schedule.}~PPO selects an action every iteration; updates are checked at multiples of ten and require at least 64 buffered states with matched rewards and values. Without early termination, this typically yields an update at iteration 70 after collecting states from iteration zero. The continuous controller selects parameters every iteration and trains every ten iterations when at least two transitions are available. MA-DQN acts every ten iterations and trains every fifty; its target-update counter counts these training calls, not optimizer iterations. All three schedules are recorded separately from the FE budget.
 
-\textit{Structured action factorization.}~The three action types occupy distinct spaces: a categorical phase label, a continuous parameter vector, and a per-individual discrete behaviour. The PPO policy head outputs a softmax over five phase classes, the Actor-Critic head outputs eight continuous parameters, and the MA-DQN head outputs six behaviours per candidate. We factorize these decisions into separate policies to preserve their semantic roles and update schedules. This is an engineering design for mixed discrete--continuous control, supported by the ablation and runtime analyses below; it is not presented as a formal optimality result.
+\textit{Structured action factorization.}~The three action types occupy distinct spaces: a categorical phase label, a continuous parameter vector, and a per-individual discrete behaviour. The PPO policy head outputs a softmax over five phase classes, the Actor-Critic head outputs eight continuous parameters, and the MA-DQN head outputs six behaviours per candidate. We factorize these decisions into separate policies to preserve their semantic roles and update schedules. This is an engineering design for mixed discrete--continuous control, described by the released interfaces; it is not presented as a formal optimality result.
 
 Three complementary networks translate strategic guidance into tactical decisions at different granularities.
 
@@ -402,7 +402,7 @@ The CLSD mechanism is a post-run trajectory-analysis procedure. The release impl
 \section{Formal Properties and Runtime Guarantees}
 \label{sec:theory}
 
-The purpose of this section is to formalize the runtime interfaces and guarantees that are relevant to an LLM-integrated intelligent optimization system. The results below do not claim that LLM guidance, reinforcement learning, or knowledge-graph retrieval is universally superior to alternative controllers. Their empirical value is assessed in Section~V through controlled comparisons and component-removal experiments.
+This section formalizes conditional runtime properties. It does not establish that LLM guidance, reinforcement learning or memory is superior to alternative controllers. Section~V distinguishes historical reports from the existing bounded release verification; neither supplies an identified causal effect of the semantic component.
 
 \subsection{Augmented runtime state}
 
@@ -447,26 +447,31 @@ and hence $\Pr(\tau_{\varepsilon}<\infty)=1$. If condition (A3) holds for every 
 \subsection{Interpretation and limits}
 The theorem requires a uniform positive-reachability condition that is stronger than merely having an archive or an occasional restart. It does not establish a finite-budget success probability, an expected convergence rate, a multiplicative improvement from LLM interventions, or superiority over any baseline. An absorbing termination state under a finite FE cap cannot satisfy (A3) in general. The result is therefore about an idealized uncapped process, not the released finite run; continuity is also not established for discrete UAV decoding. The retained convergence figures are historical finite-budget reports.
 
-In particular, the theorem should be read as a conditional search-capability statement for the bounded executor, while the value of semantic guidance, hierarchical control, and structured experience is established empirically.
+The theorem is a conditional search-capability statement. The reachability assumption is not proved for the released adaptive process or discrete application objectives. It supplies no experimental evidence for semantic guidance, controller capacity or memory benefits.
 
 %% ============================================================================
 %% SECTION V: EXPERIMENTAL EVALUATION
 %% ============================================================================
-\section{Experimental Evaluation}
+\section{Retained Historical Reports and Release Verification}
 \label{sec:experiments}
 
-\subsection{Experimental Setup}
-To validate the performance of the proposed SLIM-SACCCA, its search capability is evaluated on a suite of CEC benchmark functions, and its behaviour under application-inspired objectives and constraints is further assessed on two synthetic application benchmarks.
+\subsection{Evidence Scope and Recovery Limits}
+The author reports that the original experiment materials were lost after hard-disk failure. This revision uses only the surviving repository and recovery package and conducts no new performance experiment. Evidence has three roles: (i) exact restored publication artifacts and source-defined release interfaces; (ii) calculations from preserved historical aggregates or manuscript reports, whose experimental provenance remains unverified; and (iii) an already archived, explicitly separate release-code check. No missing raw sample, curve, score mapping or log is synthesized.
+
+The existing check contains 18 WSN-Small trials (nine arms, seeds 42/142, population 100, 500 actual FEs, LLM disabled, zero provider attempts) at verified clean source \texttt{63023b9}. It establishes neither historical replay nor an LLM-enabled performance result. Under a conditional same-sample/same-unit interpretation, 80 of 252 historical rows violate necessary variance bounds; unknown export definitions prevent interpreting that diagnostic as a verdict on the original values. These boundaries apply to every result table and figure below.
+
+\subsection{Declared Historical Setup}
+This section documents the declared historical evaluation setup and retained reports. It does not report a new experiment or assign the historical aggregate outcomes to the revised implementation.
 
 \textbf{Benchmark Test Suites:} CEC2020~\cite{cec2020spec} (10 functions, 30D) and CEC2022~\cite{cec2022spec} (12 functions, 20D) are employed. These benchmarks are selected for standardized comparison, diverse function types, and established baselines.
 
-\textbf{Baseline Algorithms:} Eight baselines are selected to span three generations of population-based metaheuristic design. \textbf{(i)~Classical EAs}---GA~\cite{holland1992genetic} and DE~\cite{storn1997differential}---serve as canonical anchors. \textbf{(ii)~Swarm intelligence}---PSO~\cite{kennedy1995particle}, WOA~\cite{mirjalili2016whale}, and GWO~\cite{mirjalili2014grey}---represent the swarm-based search paradigm. \textbf{(iii)~Adaptive and LLM-inspired methods}---MadDE~\cite{biswas2021improving}, LSHADE-RSP~\cite{stanovov2018lshade}, and an in-repository LLaMEA-inspired adaptive-operator proxy---provide reference points for numerical adaptation and LLM-inspired operator generation. The proxy is not the official LLaMEA implementation and must not be interpreted as a head-to-head reproduction of the published LLaMEA system. CMA-ES~\cite{nomura2025cma} is excluded from the main tables because it lacks native constraint handling required by both application benchmarks; the penalty-based variant is reported separately. All tables present the same nine in-repository implementations under the common evaluation protocol.
+\textbf{Baseline Algorithms:} Eight baselines are selected to span three generations of population-based metaheuristic design. \textbf{(i)~Classical EAs}---GA~\cite{holland1992genetic} and DE~\cite{storn1997differential}---serve as canonical anchors. \textbf{(ii)~Swarm intelligence}---PSO~\cite{kennedy1995particle}, WOA~\cite{mirjalili2016whale}, and GWO~\cite{mirjalili2014grey}---represent the swarm-based search paradigm. \textbf{(iii)~Adaptive and LLM-inspired methods}---MadDE~\cite{biswas2021improving}, LSHADE-RSP~\cite{stanovov2018lshade}, and an in-repository LLaMEA-inspired adaptive-operator proxy---provide reference points for numerical adaptation and LLM-inspired operator generation. The proxy is not the official LLaMEA implementation and must not be interpreted as a head-to-head reproduction of the published LLaMEA system. CMA-ES~\cite{nomura2025cma} is absent from the retained main matrix; an auxiliary historical penalty-based report is preserved separately without certification of its selection or execution. The historical main tables name nine implementations under a declared common protocol; the lost generating source and logs prevent independent confirmation of their execution correspondence.
 
-\textbf{Implementation:} The authoritative software environment is specified in \texttt{requirements\_locked.txt}. The frozen manuscript aggregates were generated on the designated execution host; the final release identifies the reference-data digest, declared protocol, generating environment metadata, and corresponding source version. A fresh local rerun is not required to treat the frozen aggregates as the paper reference. The LLM component uses GPT-4o-mini through the OpenRouter API with sampling temperature $\tau=0.3$ and a hard per-run request-attempt cap of 50 across all LLM operations, including retries. PPO uses learning rate $3\times10^{-4}$, discount factor $\gamma=0.99$, and clip ratio $\epsilon_{\text{clip}}=0.2$. The target protocol is 30 independent runs, population size $N=100$, and an objective-function evaluation cap of 50{,}000 FEs; when a raw manifest is available, it records the actual FEs for every run. Statistical significance is assessed via the Friedman test with Nemenyi post-hoc analysis at significance level $\alpha=0.05$. Parameter sensitivity analysis for the key hyperparameters ($\tau$, $n_{\text{stag}}$, $\epsilon_{\text{clip}}$, $N$) is interpreted only with the provenance stated for the corresponding reference results.
+\textbf{Released implementation and declared historical setup:}~\texttt{requirements\_locked.txt} specifies a current release environment; the actual historical execution environment and generating revision are not established. The released LLM configuration selects GPT-4o-mini through OpenRouter at $\tau=0.3$ with a 50-request-attempt cap including retries. PPO's declared learning rate is $3\times10^{-4}$, discount $\gamma=0.99$, and clip ratio $0.2$. Historical metadata declare 30 independent runs, population 100 and a 50,000-FE cap; missing trial records prevent verification of actual budget use, model calls, initialization and configuration compliance. Function-block Friedman/Nemenyi calculations use retained means and do not reconstruct run-level significance.
 
-\textbf{Evaluation Budget Justification:} A budget cap of 50,000 objective-function evaluations is adopted for the main comparison, below the standard CEC protocol ($10{,}000 \times D$). The initial population is included in the cap, and the runner records the actual FE count rather than inferring it from the number of history entries. This protocol targets cost-constrained optimization scenarios representative of LLM-augmented pipelines. Any algorithm-specific early termination or population-size reduction is reported through the per-run FE field; rankings are interpreted under the common cap, not under an unsupported claim that every implementation consumes exactly the same number of evaluations.
+\textbf{Declared evaluation budget:}~The historical comparison declares 50,000 FEs, below the cited CEC protocol ($10{,}000\times D$). The revised runner includes initialization and landscape probes and records actual objective calls. This released accounting contract is not evidence that the missing historical executions complied with the cap or used identical effective budgets.
 
-\textbf{Reported results and implementation versions.}~The numerical reference is preserved byte-for-byte at SHA-256 \texttt{\ReferenceDigest}. The generated tables and rank summaries derive from that aggregate file. The historical metadata are retained as declared provenance rather than silently corrected. The revised execution protocol, \texttt{eswa-alignment-v2}, fixes runtime counters, normalized diversity, memory retrieval, parameter application, seeded instance evaluation, and shrinking-population budget control; these fixes are not asserted to have generated the retained results. Original run-level records are needed to recover historical score definitions, standard-deviation conventions, paired tests, and FE-aligned trajectories. A revised-code smoke run verifies implementation behavior and does not replace the reported experiment matrix.
+\textbf{Reported results and implementation versions.}~The numerical reference remains byte-for-byte unchanged at SHA-256 \texttt{\ReferenceDigest}. Generated tables, ranks and removal indices are derivations from that file. The revised protocol, \texttt{eswa-alignment-v2}, changes trigger counters, diversity normalization, memory retrieval, parameter application, instance sampling and budget control. It is not identified as the historical generating revision. The original statistical units, SD convention, seeds and FE trajectories remain unknown; integrity of the retained bytes is distinct from validation of their experimental origin.
 
 \subsection{CEC Benchmark Results}
 
@@ -527,7 +532,7 @@ Table~\ref{tab:wsn} presents the WSN deployment results. SLIM-SACCCA has the sma
 
 \begin{table}[!t]
 \centering
-\caption{Ablation Study Results on UAV and WSN Application Benchmarks (30 Independent Runs Each, Mean of 6 Application Instances: UAV Small/Medium/Large + WSN Small/Medium/Large). ``w/o'' is shorthand for ``without''. The ``w/o LLM Orchestrator'' row corresponds to the \emph{No-LLM} baseline, i.e., the full framework with the LLM orchestrator disabled while RL, KG, and SACCCA remain active. CLSD is excluded from the performance ablation because it is executed after the terminal iteration under the reset protocol and cannot affect the completed run's fitness.}
+\caption{Archived Ablation Reports on UAV and WSN Application Benchmarks (Declared 30 Runs Each; Original Variant Records Unavailable; Mean of 6 Application Instances: UAV Small/Medium/Large + WSN Small/Medium/Large). ``w/o'' is shorthand for ``without''. The ``w/o LLM Orchestrator'' row retains the historical \emph{No-LLM} label; the released switch denotes the full framework with the LLM orchestrator disabled while RL, KG, and SACCCA remain active. CLSD is excluded from the performance ablation because it is executed after the terminal iteration under the reset protocol and cannot affect the completed run's fitness.}
 \label{tab:ablation}
 \begin{tabular}{lcc}
 \toprule
@@ -550,7 +555,7 @@ Base SACCCA & 0.0\%$^{\dagger}$ & 100.0\%$^{\ddagger}$ \\
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:ablation} presents the normalized component-contribution index for the three components whose removal can change the completed run under the reported protocol. The index is largest for the RL Controller (76.7\%), followed by the LLM Orchestrator (59.1\%) and Knowledge Graph (51.0\%). These values quantify the selected one-component-removal design; they are not independent causal effects, because the variants share the same optimizer and the component removals can interact. The sum of the normalized percentages (186.8\%) is descriptive and is not interpreted as a formal synergy coefficient. CLSD is retained as a post-run trajectory-analysis module, but no same-run performance contribution is claimed for it. Direct rule-based and RL-only controls are maintained as preregistered follow-up experiments and are required before making a causal claim about the marginal value of the LLM.
+Table~\ref{tab:ablation} recalculates historical component-removal indices from the retained application aggregates: RL 76.7\%, LLM 59.1\%, and KG 51.0\%. The underlying variant executions, seed pairing and configurations cannot be verified. These ratios are descriptive; their sum (186.8\%) is not a synergy coefficient and they do not establish isolated causal effects. CLSD has no same-run role in the released reset protocol. Rule-guidance, neutral RL-only and within-run KG-reset comparisons remain unexecuted candidate follow-ups, not completed or externally preregistered evidence; they are outside this recovery-only revision.
 
 \subsection{Cost-Effectiveness Analysis}
 
@@ -559,14 +564,14 @@ The retained cost-analysis block reports 9.5464 LLM calls per run, 850 input and
 \subsection{Parameter Sensitivity Analysis}
 \label{sec:sensitivity}
 
-Sensitivity of SLIM-SACCCA to key hyperparameters is analyzed on CEC2020 $F_4$ (Expanded Rosenbrock--Griewank, 30D, bounds $[-100,100]^{30}$) over 30 independent runs at the 50,000-FE cap. Tables~\ref{tab:sens_temperature}, \ref{tab:sens_stagnation}, \ref{tab:sens_clip} and~\ref{tab:sens_popsize} summarize the LLM/RL hyperparameter results; Table~\ref{tab:sens_shade} reports the SHADE memory parameters. These are retained historical aggregate reports, separate from the canonical main-result JSON. Their original runs and resolved configurations are needed to reproduce them; the revised code is not claimed to regenerate these values.
+Tables~\ref{tab:sens_temperature}, \ref{tab:sens_stagnation}, \ref{tab:sens_clip}, \ref{tab:sens_popsize} and~\ref{tab:sens_shade} preserve historical sensitivity reports, which declare CEC2020 $F_4$ (Expanded Rosenbrock--Griewank, 30D, bounds $[-100,100]^{30}$), 30 runs and 50,000 FEs. Their numerical cells are retained from the manuscript, outside the canonical main-result JSON. The generating runs and resolved configurations are lost; the tables therefore do not establish robustness, optimal hyperparameters, or the behavior of the revised code.
 
-In addition to the four primary hyperparameters, the protocol specifies the success-history memory size $H\in\{50, 100, 200\}$, the p-best ratio $p\in\{0.05, 0.10, 0.20\}$ and the external archive rate $r_{\text{arc}}\in\{1.0, 1.4, 1.8\}$. Table~\ref{tab:sens_shade} is a conditional robustness analysis: its means, standard deviations, and stability statements must be regenerated from the archived raw runs. Extended sweeps over reward shaping, knowledge-graph decay, and the contrastive margin are protocol items in Section~S4 rather than evidence unless those runs are present.
+The retained SHADE table lists $H\in\{50,100,200\}$, $p\in\{0.05,0.10,0.20\}$ and $r_{\text{arc}}\in\{1.0,1.4,1.8\}$. Bold entries preserve the reported defaults, not verified settings of every historical run. Additional reward, graph-decay and contrastive-margin sweeps remain optional unexecuted protocols and supply no evidence in this revision.
 
 \begin{table}[!t]
 \centering
 \small
-\caption{Sensitivity to SHADE memory parameters $H$, $p$ and $r_{\text{arc}}$ on CEC2020 $F_4$ (Expanded Rosenbrock--Griewank, 30D), 30 runs at 50{,}000 FEs. The bold row indicates the default setting used in all main experiments.}
+\caption{Archived sensitivity report: SHADE memory parameters $H$, $p$ and $r_{\text{arc}}$ on CEC2020 $F_4$ (Expanded Rosenbrock--Griewank, 30D), 30 runs at 50{,}000 FEs. Bold entries reproduce reported defaults; original configurations are unavailable.}
 \label{tab:sens_shade}
 \begin{tabular}{c|cc|cc|cc}
 \toprule
@@ -586,7 +591,7 @@ In addition to the four primary hyperparameters, the protocol specifies the succ
 \subsection{Reinforcement-Learning Training Protocol}
 \label{sec:rl-protocol}
 
-To ensure fair comparison and reproducibility, all three RL components (PPO macro-strategy selector, Actor-Critic continuous parameter tuner, and MA-DQN individual coordinator) are \emph{trained from scratch} for every independent run; no transfer learning across benchmarks or applications is employed. Concretely:
+The following is the released controller contract for PPO, the continuous AC-style controller and MA-DQN. It describes the source and configuration; the lost historical logs cannot establish whether every reported trial followed these settings.
 \begin{itemize}
 \item \textbf{Network initialisation.}~Linear layers use the default PyTorch~\cite{pytorch2024} Kaiming-uniform initialisation. Each independent run has its own fixed seed, varied across the 30 runs.
 \item \textbf{State and action shapes.}~PPO observes the 12-dim $s_t$ augmented with the LLM guidance $\mathcal{G}_{\text{LLM}}$ (one-hot) and outputs one of five discrete macro-strategies. The AC-style controller observes the 12-dim $s_t$ only and outputs eight continuous parameters in $\theta\in[0,1]^8$ scaled to their physical ranges. MA-DQN observes a 12-dim candidate-local state and outputs one of six individual coordination actions.
@@ -595,17 +600,17 @@ To ensure fair comparison and reproducibility, all three RL components (PPO macr
 \item \textbf{Budget and replay.}~Each run uses a $50{,}000$-FE cap including initialization; actual per-algorithm FEs are logged. The LLM call budget is capped at $50$ per run, and calls, tokens, parsing outcomes, and estimated cost are read from the per-run manifest. A small replay buffer of size $2{,}000$ is used for the MA-DQN experience replay.
 \item \textbf{No test-set pre-training.}~The RL controllers are exposed only to the optimisation trajectories of the run in which they are deployed; no pre-training on the test set is performed.
 \end{itemize}
-Fresh controllers and memories prevent unreported cross-run learning. The revised runner pairs generated instances and seeds across arms and records actual evaluations. Fixed seeds and temperature do not guarantee identical remote LLM responses; provider drift and unavailable historical logs limit exact replay.
+Fresh-controller and fresh-memory initialization is specified by the released runner. The same runner pairs instance seeds across arms and records actual FEs. Historical compliance is not established by these code properties. Fixed seeds and temperature also do not guarantee identical remote responses.
 
 \subsection{Comparison with CMA-ES under a Penalty Term}
 \label{sec:cmaes}
 
-To address the potential concern that CMA-ES~\cite{nomura2025cma} was excluded due to its lack of constraint handling, an additional constraint-aware CMA-ES variant (CMA-ES-P) was evaluated on the two synthetic application benchmarks. CMA-ES-P augments the standard CMA-ES sampler with an additive quadratic penalty $P(X) = \lambda_{\text{cma}} \cdot \max(0, g(X))^2$ for the UAV hard constraints and $P(X) = \lambda_{\text{cma}} \cdot \sum_{i=1}^{m} \max(0, h_i(X))^2$ for the WSN hard constraints. The penalty coefficient is tuned per problem via preliminary sweeps in $\{10, 100, 1000\}$. Table~\ref{tab:cmaes_p} reports this supplementary comparison; its interpretation remains conditional on the archived raw runs and the stated penalty-selection protocol.
+Table~\ref{tab:cmaes_p} preserves an auxiliary historical report for penalty-based CMA-ES~\cite{nomura2025cma}. The manuscript describes quadratic penalties $\lambda_{\text{cma}}\max(0,g(X))^2$ for UAV and $\lambda_{\text{cma}}\sum_i\max(0,h_i(X))^2$ for WSN, with a preliminary sweep over $\{10,100,1000\}$. The corresponding source, sweep records, trial outputs and penalty selection are unavailable. The comparison is retained as an unverified historical report and does not establish a controlled advantage over CMA-ES-P or justify exclusion of constraint-aware CMA-ES methods from a validated comparison.
 
 \begin{table*}[!t]
 \centering
 \small
-\caption{CMA-ES with penalty term (CMA-ES-P) on the two synthetic application benchmarks, 30 runs. Lower cost / score is better. Best in \textbf{bold}.}
+\caption{Archived CMA-ES-P comparison on synthetic applications (declared 30 runs; source and trial records unavailable). Lower cost / score is better. Best in \textbf{bold}.}
 \label{tab:cmaes_p}
 \begin{tabular}{lcccccc}
 \toprule
@@ -621,7 +626,7 @@ CMA-ES-P    & 4176$\pm$298 & 9473$\pm$812 & 19221$\pm$1233 & $-528.4$$\pm$13.7 &
 \begin{table}[!t]
 \centering
 \small
-\caption{Sensitivity to LLM Temperature $\tau$}
+\caption{Archived sensitivity report: LLM Temperature $\tau$}
 \label{tab:sens_temperature}
 \begin{tabular}{lccc}
 \toprule
@@ -638,7 +643,7 @@ $\tau$ & Mean$\pm$Std & LLM Calls & Parse Rate \\
 \begin{table}[!t]
 \centering
 \small
-\caption{Sensitivity to Stagnation Threshold $n_{\text{stag}}$}
+\caption{Archived sensitivity report: Stagnation Threshold $n_{\text{stag}}$}
 \label{tab:sens_stagnation}
 \begin{tabular}{lccc}
 \toprule
@@ -656,7 +661,7 @@ $n_{\text{stag}}$ & Mean$\pm$Std & LLM Calls & Overhead \\
 \begin{table}[!t]
 \centering
 \small
-\caption{Sensitivity to PPO Clip Ratio $\epsilon_{\text{clip}}$}
+\caption{Archived sensitivity report: PPO Clip Ratio $\epsilon_{\text{clip}}$}
 \label{tab:sens_clip}
 \begin{tabular}{lcc}
 \toprule
@@ -673,7 +678,7 @@ $\epsilon_{\text{clip}}$ & Mean$\pm$Std & Strategy Entropy \\
 \begin{table}[!t]
 \centering
 \small
-\caption{Sensitivity to Population Size $N$ (Fixed 50,000 FEs)}
+\caption{Archived sensitivity report: Population Size $N$ (Fixed 50,000 FEs)}
 \label{tab:sens_popsize}
 \begin{tabular}{lccc}
 \toprule
@@ -686,7 +691,7 @@ $N$ & Mean$\pm$Std & Iterations & Per-Iter Cost \\
 \end{tabular}
 \end{table}
 
-The selected value $\tau=0.3$ balances determinism and creative exploration; $n_{\text{stag}}=15$ achieves near-optimal performance with moderate overhead; $\epsilon_{\text{clip}}=0.2$ (standard PPO) provides stable policy updates; and $N=100$ balances diversity against iteration count under the fixed FEs budget. SLIM-SACCCA exhibits consistently stable performance across all tested parameter ranges, supporting practical applicability without extensive problem-specific tuning.
+The highlighted settings preserve the historical manuscript defaults. The lost samples and sweep logs prevent verification of near-optimality, stability across parameter ranges or reduced tuning requirements. No robustness conclusion is drawn from these archived tables in this recovery-only revision.
 
 \subsection{Discussion}
 
@@ -694,11 +699,11 @@ The selected value $\tau=0.3$ balances determinism and creative exploration; $n_
 \textbf{Statistical interpretation depends on the unit of analysis.} Function-block Friedman and Nemenyi calculations are regenerated from the retained means. Their non-rejection for the strongest baselines is not proof of equivalent performance. Paired run-level tests, effect-size confidence intervals, and historical auxiliary effect-size reports require their originating records and summary definitions. The in-repository LLaMEA-inspired proxy is not the official system, so the result cannot support a superiority claim over official LLaMEA.
 
 \textit{Extended Budget Robustness:}
-The 100K, 200K, and 300K conditions are defined in Supplementary Section~S2 but are not included as evidence in this submission draft. They must be rerun with the current budget-aware runner and added only together with their raw manifests and per-run records. No rank-stability, call-growth, or cost claim is inferred from the historical aggregate table.
+The 100K, 200K and 300K conditions in Supplementary Section~S2 are unexecuted candidate protocols, not evidence in this recovery-only revision. No rank-stability, call-growth or extended-budget robustness claim is made, and no new run is required to complete preservation of the existing artifacts.
 
 
 \textit{Reproducibility:}
-LLM-integrated optimization introduces API non-determinism; mitigation strategies include fixed temperature ($\tau=0.3$), a declared model identifier, a JSON fallback parser, a hard 50-request-attempt cap including retries, and 30 independent runs. The actual parsing-success distribution, request attempts, successful responses, and failed retries must be reported from the per-run logs. A \texttt{--no-llm} mode using only RL+SACCCA is provided for code-path verification; cached response replay is available only when a redacted, hashed cache is included in the release.
+Exact historical replay is unavailable: the original run records, actual model responses and caches are lost. The released configuration provides seeds, a declared temperature/model and bounded request accounting, but these settings do not restore historical calls. The \texttt{--no-llm} switch disables the provider-backed orchestrator while controller and fallback paths can remain active; it is a code-path condition, not certification of a pure neutral-guidance RL control. No historical response cache is included and no remote-response replay is claimed.
 
 \textit{Performance by Function Type:}
 Across both suites, SLIM-SACCCA has the smallest reported mean on $\UnimodalBestCount/\UnimodalFunctionCount$ unimodal, $\BasicBestCount/\BasicFunctionCount$ basic, $\HybridBestCount/\HybridFunctionCount$ hybrid, and $\CompositionBestCount/\CompositionFunctionCount$ composition functions. These counts are generated from the same unrounded means and declared function categories as the result tables. They describe where the complete framework ranks best; they do not isolate semantic reasoning, identify landscape diagnoses as correct, or establish why a baseline wins on a particular function.
@@ -712,21 +717,21 @@ On MUCTA, the reported mean gap to the next-smallest mean is 4.5\% at Small, 0.3
 \section{Conclusions and Future Work}
 \label{sec:conclusions}
 
-This paper presents SLIM-SACCCA, a three-layer framework in which an LLM orchestrator diagnoses optimization states at runtime, an RL controller translates those diagnoses into parameter and strategy decisions, and a SACCCA executor carries out population-based search. The empirical study covers 22 CEC benchmark functions and two application-inspired synthetic benchmarks at six scales. The main tables report aggregate performance and component-removal effects under a common FE cap; the normalized ablation indices are descriptive and are not treated as formal causal synergy estimates. Main result tables and descriptive rank and ablation calculations are generated from the retained reference. Sensitivity and additional CMA-ES-P values are historical manuscript reports outside that JSON. Original generating definitions remain necessary for score-scale mapping and run-level statistical claims.
+This paper documents SLIM-SACCCA's released runtime architecture and an evidence-preserving recovery of its published reports. Historical aggregates declare 22 CEC functions and six application scales. Main tables, ranks and removal indices are reproducible calculations from the frozen reference; sensitivity and CMA-ES-P tables remain manuscript-only historical reports. Three published snapshots and their four reachable commits are preserved exactly. No new optimization experiment was conducted for this revision. An existing 18-trial no-LLM archive verifies bounded execution only. The original run-level records and generating definitions were lost after author-reported storage failure, so full historical replay, score-scale correspondence and isolated semantic-guidance benefits are not established.
 
 The complete framework has the smallest reported mean on $\HybridBestCount/\HybridFunctionCount$ hybrid and $\CompositionBestCount/\CompositionFunctionCount$ composition functions. These descriptive category counts do not isolate the marginal value of LLM guidance. Application-scale comparisons do not establish an asymptotic convergence rate.
 
 Related online systems such as AutoEP and OnDesign also adapt during execution. SLIM-SACCCA studies a fixed-operator runtime interface with semantic guidance, learned action selection, and within-run memory. Its present comparisons do not establish superiority over those systems or isolate the benefit of semantic reasoning from controller capacity; matched online LLM and RL controls are required for those claims.
 
-\textit{Limitations.}~The current study has four explicit limitations. \emph{(L1) External LLM API dependency.}~The framework depends on GPT-4o-mini via OpenRouter; model deprecation, pricing, network availability, and response variation remain reproducibility risks. A deterministic fallback and a 50-request-attempt hard cap, including retries, are included, but do not make the external service fully deterministic. \emph{(L2) Scalability ceiling.}~The reported application dimensions reach $D=200$; behaviour at $D \in \{500,1000\}$ is not evidence in this study and is reserved for future work. Supplementary Section~S8 documents the proposed protocol rather than claiming completed high-dimensional experiments. \emph{(L3) Ablation scope.}~The current table removes one component at a time within SLIM-SACCCA and therefore does not isolate the LLM's marginal value against direct rule-based and RL-adaptive DE controls. Those comparisons are maintained as preregistered follow-up experiments. \emph{(L4) Knowledge-graph protocol scope.}~Each reported independent run starts with a fresh knowledge graph; shared-graph transfer is a separate condition and is not used in the main comparisons.
+\textit{Limitations.}~\emph{(L1) Irrecoverable historical inputs.}~Original per-run outputs, seeds, execution logs, generating code and export definitions are unavailable. Release hashes establish preservation of published bytes, not correctness of their experimental origin. \emph{(L2) WSN and statistical correspondence.}~The released normalized score has lower bound $-58$ and no established mapping to the historical scale. Historical SD/extrema definitions remain unresolved; the conditional variance diagnostic is not a determination that the reported values are wrong. \emph{(L3) Component and application scope.}~Historical removal indices do not isolate semantic or memory effects; the synthetic scenarios do not establish field feasibility or scalability beyond their reported dimensions. \emph{(L4) Implementation and provider scope.}~Runtime fixes change execution behavior. The current configured model, request cap and per-run reset describe the release, not verified historical compliance; provider drift also prevents a guarantee of exact remote replay. These limits remain even after document restoration.
 
-\textit{Future directions.}~Extensions include: (\emph{i})~rule-based and RL-adaptive DE comparisons, using the preregistered protocols maintained in the repository; (\emph{ii})~local-model substitution to reduce external API dependence; (\emph{iii})~multi-objective optimization with LLM-guided Pareto reference-point selection; (\emph{iv})~application to time-varying landscapes; (\emph{v})~scalability extension to $D \in \{500, 1000\}$; and (\emph{vi})~a shared-knowledge-graph transfer protocol that explicitly contrasts cross-run reuse with the reset protocol used here.
+\textit{Future directions.}~Matched rule-guidance, neutral RL-only, KG-reset, alternative-model, transfer, multi-objective and larger-dimensional comparisons remain possible future studies. Their candidate protocols are not evidence, are not externally preregistered studies and are paused under the current recovery-only scope. Any future measurement must have its own source, date and raw archive; it cannot be labelled as recovered original data.
 
 \section*{Supplementary information}
-The online version of this article contains a Supplementary Materials document organised as follows:~(S1)~convergence curves for all 22 benchmark functions (Figs.~S1--S2);~(S2)~the extended-budget protocol and results only when the corresponding raw runs are archived;~(S3)~the proof and assumptions of Theorem~\ref{thm:convergence};~(S4)~parameter-sensitivity protocol;~(S5)~reproducibility notes including the \texttt{--no-llm} mode and cache-replay protocol;~(S6)~a detailed description of the SACCCA executor;~(S7)~the full configurations of the MUCTA and WSN synthetic application benchmarks; and~(S8)~the dimensionality-scaling protocol. Additional uncompleted comparison protocols are maintained in the project repository and are not presented as evidence in this submission.
+The accompanying supplement contains preserved historical convergence illustrations; optional unexecuted extended-budget and dimensionality protocols; the assumptions and proof of Theorem~\ref{thm:convergence}; archived sensitivity summaries; recovery/reproducibility limits; and released executor and application definitions. Original curves and solution figures are retained artifacts rather than recovered FE traces or solution coordinates. Uncompleted protocols are not experimental evidence.
 
 \section*{Acknowledgements}
-This work was carried out without external funding. The authors thank the anonymous reviewers for their constructive feedback, which substantially improved the manuscript.
+This work was carried out without external funding, as declared by the authors. Final declarations and author approval remain required before submission.
 
 \section*{Declarations}
 
@@ -735,9 +740,9 @@ This work was carried out without external funding. The authors thank the anonym
 \item \textbf{Conflict of interest/Competing interests}~The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
 \item \textbf{Ethics approval and consent to participate}~Not applicable. This study does not involve human participants, animal subjects, or sensitive personal data.
 \item \textbf{Consent for publication}~Not applicable.
-\item \textbf{Data availability}~The CEC2020 and CEC2022 benchmark suites are publicly available from the IEEE Congress on Evolutionary Computation (CEC) competition repository (technical reports \cite{cec2020spec,cec2022spec}). The UAV and WSN instances in this study are application-inspired synthetic benchmarks generated from the procedures documented in Section~V and Section~S7. The release includes the frozen aggregate reference, protocol metadata, and its SHA-256 digest. A separate archive contains 18 measured no-LLM WSN-Small code checks at 500 FEs from clean source commit \href{https://github.com/ya-yu-zhang/Runtime-Semantic-Guidance-for-Adaptive-Evolutionary-Optimization-in-Applications/commit/63023b9db6357e1a2e2c1bd360321c18fa3a8e80}{\texttt{63023b9}}. Original performance-run records and field definitions remain unavailable in the inspected repository history; they are not reconstructed from aggregate values.
+\item \textbf{Data availability}~The CEC2020 and CEC2022 benchmark suites are publicly available from the IEEE Congress on Evolutionary Computation (CEC) competition repository (technical reports \cite{cec2020spec,cec2022spec}). The UAV and WSN instances in this study are application-inspired synthetic benchmarks generated from the procedures documented in Section~V and Section~S7. The release includes the frozen aggregate reference, protocol metadata, and its SHA-256 digest. A separate archive contains 18 measured no-LLM WSN-Small code checks at 500 FEs from clean source commit \href{https://github.com/ya-yu-zhang/Runtime-Semantic-Guidance-for-Adaptive-Evolutionary-Optimization-in-Applications/commit/63023b9db6357e1a2e2c1bd360321c18fa3a8e80}{\texttt{63023b9}}. The author reports loss of original performance-run records after storage failure; generating definitions remain unavailable in the inspected history; they are not reconstructed from aggregate values.
 \item \textbf{Materials availability}~Not applicable.
-\item \textbf{Code availability}~The source, configuration files, evaluation scripts, locked dependency specification, experiment manifests, and reproducibility tests are maintained in the project repository at \href{https://github.com/ya-yu-zhang/Runtime-Semantic-Guidance-for-Adaptive-Evolutionary-Optimization-in-Applications}{GitHub repository}. The release identifies the exact frozen reference-data digest, declared protocol, and source version corresponding to the manuscript. API-dependent runs require a user-supplied key and are subject to provider availability; the deterministic \texttt{--no-llm} mode is provided for code-path verification, not as a substitute for the LLM-enabled results. No API key is stored in the repository.
+\item \textbf{Code availability}~The source, configuration files, evaluation scripts, locked dependency specification, experiment manifests, and reproducibility tests are maintained in the project repository at \href{https://github.com/ya-yu-zhang/Runtime-Semantic-Guidance-for-Adaptive-Evolutionary-Optimization-in-Applications}{GitHub repository}. The release identifies the frozen reference-data digest and revised source version; the historical generating revision remains unknown. API-dependent runs require a user-supplied key and are subject to provider availability; the \texttt{--no-llm} code-path mode is provided for code-path verification, not as a substitute for the LLM-enabled results. No API key is stored in the repository.
 \item \textbf{Declaration of generative AI and AI-assisted technologies in the writing process}~The study uses GPT-4o-mini through OpenRouter as its runtime semantic-diagnosis engine. AI-assisted tools were also used for language editing and, during the release revision, code--manuscript consistency review, statistical-reporting scripts, and implementation diagrams. The retained experimental measurements were not altered or replaced by synthesized runs. Authors are responsible for reviewing all assisted material and approving the final scientific content before submission.
 \item \textbf{Author contribution}~Shu-Chuan Chu: Validation, Supervision, Writing - review \& editing. Ya-Yu Zhang: Methodology, Data curation, Software, Writing - original draft. Tong-Bang Jiang: Conceptualization, Methodology, Formal analysis. Shyi-Ming Chen: Methodology, Formal analysis. Vaclav Snasel: Methodology. Jeng-Shyang Pan: Methodology, Validation, Writing - review \& editing, Supervision. Final author approval is required before submission.
 \end{itemize}
@@ -956,7 +961,7 @@ Output Format (JSON):
 Ensure cooperation_weight + competition_weight ~= 1.0.
 \end{verbatim}
 
-\subsection{End-to-End Worked Example}
+\subsection{Illustrative Prompt and Response Schema}
 \label{app:example-prompt}
 
 The following abbreviated \texttt{analyze\_problem} example uses the standard unrotated Rastrigin function with bounds $[-5.12,5.12]^{30}$. It illustrates the request and response schema; it is not an archived CEC2020 $F_4$ call.
@@ -1023,7 +1028,7 @@ An illustrative response is:
 }
 \end{verbatim}
 
-This recommendation is then validated by \texttt{\_validate\_and\_constrain\_parameters} and bound-checked against the CCCA parameter ranges before being passed to the SACCCA executor.
+In the released code, a response of this form is validated by \texttt{\_validate\_and\_constrain\_parameters} and bound-checked against the CCCA parameter ranges before being passed to the SACCCA executor.
 
 \subsection{Deterministic Rule-Based Fallback}
 \label{app:fallback}

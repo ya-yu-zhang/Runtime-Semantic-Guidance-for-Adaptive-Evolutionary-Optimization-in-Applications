@@ -71,3 +71,18 @@ The `generated/` directory is committed so the TeX package builds without
 running Python. New execution archives contain measured convergence axes in
 `convergence.jsonl` and objective definitions in `objective_definitions.jsonl`.
 New v2 code-path checks are separate from the retained historical results.
+
+## Active recovery-only revision
+
+The author reports irrecoverable loss of original materials after hard-disk
+failure and requested the maximum work possible without new experiments.
+[RECOVERY_ONLY_EVIDENCE_REVIEW.md](RECOVERY_ONLY_EVIDENCE_REVIEW.md) reviews
+25 claims and maps their surviving evidence. Main/supplement sources explicitly
+distinguish verified release interfaces, derivations from historical aggregates,
+unverified historical reports and conditional theory. Existing bounded checks
+remain separate. The previous new-experiment plan is paused. No synthetic trial
+record, score mapping, curve or log fills the lost provenance.
+
+The package remains an author-review draft; no submission-readiness or complete
+historical replay certification is made. Updated sources require rebuilt PDFs;
+the document-only CI workflow retains the exact build logs and review PDFs.

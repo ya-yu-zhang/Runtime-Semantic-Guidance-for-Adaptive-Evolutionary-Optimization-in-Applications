@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Complete a recovery-only 25-claim evidence review after reported original
+  storage loss; revise manuscript/supplement/highlights without altering
+  historical numeric cells or executing new optimization runs. Pause the
+  previous candidate experiment plan and retain unresolved provenance limits.
+
 - Record the new-experiment evidence route with a candidate main/control
   matrix, disclosure policy and read-only preflight; no performance runs
   are relabelled or fabricated. Require successful, parsed LLM calls in

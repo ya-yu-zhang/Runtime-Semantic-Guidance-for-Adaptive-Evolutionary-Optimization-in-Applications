@@ -1,0 +1,68 @@
+name: Build recovery-only manuscript
+
+on:
+  push:
+    branches: [codex/eswa-results-alignment-20261007]
+    paths:
+      - .github/workflows/recovery-only-manuscript.yml
+      - paper/eswa/**.tex
+      - paper/eswa/ESWA_Highlights.txt
+      - paper/eswa/recovery_*json
+      - tools/audit_recovery_scope.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  documents:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Read source without persisted credentials
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check preserved bytes and reporting boundaries
+        run: python tools/audit_recovery_scope.py --check
+      - name: Build supplement before main manuscript
+        uses: xu-cheng/latex-action@6549dc21effb2730855a1281407ecfcececc6c1b # v4
+        with:
+          working_directory: paper/eswa
+          texlive_version: 2024
+          root_file: |
+            SLIM_SACCCA_ESWA_sm.tex
+            SLIM_SACCCA_ESWA.tex
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode -pdflatex="pdflatex -no-shell-escape %O %S"
+      - name: Record document-only build manifest
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          root = Path('paper/eswa')
+          items = {}
+          for stem in ('SLIM_SACCCA_ESWA_sm', 'SLIM_SACCCA_ESWA'):
+              log = (root / (stem + '.log')).read_text(errors='replace')
+              if 'undefined references' in log or 'undefined citations' in log:
+                  raise RuntimeError('Unresolved document references: ' + stem)
+              for extension in ('.tex', '.pdf', '.log', '.bbl'):
+                  path = root / (stem + extension)
+                  items[path.name] = {'bytes': path.stat().st_size,
+                                      'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
+          (root / 'recovery_document_build.json').write_text(json.dumps({
+              'source_commit': os.environ['GITHUB_SHA'], 'source_tree': subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip(),
+              'evidence_role': 'document_build_only', 'optimization_trials_executed': 0,
+              'provider_requests_made': 0, 'files': items}, indent=2) + '\n')
+          PY
+      - name: Retain review PDFs and exact compilation records
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: recovery-only-manuscript
+          path: |
+            paper/eswa/SLIM_SACCCA_ESWA*.pdf
+            paper/eswa/SLIM_SACCCA_ESWA*.log
+            paper/eswa/SLIM_SACCCA_ESWA*.bbl
+            paper/eswa/recovery_document_build.json
+          if-no-files-found: error
+          retention-days: 90

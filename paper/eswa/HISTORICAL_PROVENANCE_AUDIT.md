@@ -167,3 +167,13 @@ No new performance run has yet been executed. The saved preflight is blocked by
 the local verification checkout, locked dependencies and provider access. A
 successful new study will not turn missing historical records into recovered
 records or resolve the historical completeness flag.
+
+## Recovery-only scope update (2026-10-08)
+
+The author reports that hard-disk failure permanently lost original experiment
+materials and requested continued work without new experiments. No further
+request for the lost directory is made. The prior new-experiment route is paused,
+not completed or deleted. The 25-claim review and revised manuscript retain
+all historical numeric cells, disclose the loss and narrow unsupported
+convergence, robustness, causal and replay assertions. See
+[RECOVERY_ONLY_EVIDENCE_REVIEW.md](RECOVERY_ONLY_EVIDENCE_REVIEW.md).

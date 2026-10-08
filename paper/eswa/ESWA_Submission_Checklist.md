@@ -78,12 +78,12 @@ not evidence that a complete raw archive has been regenerated locally.
       into an offline Git bundle; verify original PDFs, every file's Git/SHA-256
       hash and a fresh offline restore. This does not recover unpublished runs.
 
-- [x] `python tools/build_eswa.py` builds the supplement before the main PDF,
+- [x] Previous build: `python tools/build_eswa.py` builds the supplement before the main PDF,
       with bibliography and reference passes and no shell escape.
-- [x] The rebuilt PDFs have embedded outline fonts and resolved citations and
+- [x] Previous build: the rebuilt PDFs have embedded outline fonts and resolved citations and
       cross-references. Bibliography: 42 cited entries, including four added
       primary references for related work and statistical methodology.
-- [x] Title pages, algorithms, tables, figures, and pagination were visually
+- [x] Previous build: title pages, algorithms, tables, figures, and pagination were visually
       inspected. Main PDF: 32 physical pages (including the highlights page);
       supplementary PDF: 7 pages. The CEC result panels use about 8-point type.
 - [ ] Review the actual editorial-system preview before final submission.
@@ -96,7 +96,7 @@ Public code-path verification, unchanged historical outcomes, and author
 submission approval are separate checks. The outstanding generating definitions
 must remain visible until supported by their original records.
 
-## New-evidence route selected on 2026-10-08
+## Earlier new-evidence route — paused on 2026-10-08
 
 - [x] Record the author's choice to support main empirical claims with explicitly
       new experiments; preserve the frozen historical aggregates.
@@ -116,3 +116,30 @@ must remain visible until supported by their original records.
       historical material explicitly disclosed and distinct.
 
 See [the new evidence protocol](new_experiments/NEW_EVIDENCE_PROTOCOL.md).
+
+## Active recovery-only scope (2026-10-08)
+
+- [x] Record original-material loss as an author report, not independently
+      verified restoration of unavailable host data. Do not ask for lost records.
+- [x] Classify 25 manuscript claims by surviving evidence and scope.
+- [x] Preserve the frozen JSON and every inline numerical table body.
+- [x] Preserve historical convergence/application figure bytes and verify them
+      against the original published snapshot.
+- [x] Revise abstract, contributions, highlights, evidence scope, captions,
+      sensitivity/CMA reporting, reproducibility and conclusion disclosures.
+- [x] Remove fastest-convergence, near-optimality, verified historical-host and
+      externally-preregistered-study assertions unsupported by surviving records.
+- [x] State that the no-LLM switch is not a certified neutral-guidance RL control.
+- [x] Pause the earlier candidate experiment protocol; no new optimization run
+      or provider call is included in this recovery-only revision.
+- [ ] Approve the narrowed manuscript scope and final declarations with all authors.
+- [ ] Check private editorial metadata and required submission documents.
+- [ ] Confirm that the target journal accepts the final empirical scope; recovery
+      integrity alone cannot establish editorial suitability.
+
+See [the claim-by-claim review](RECOVERY_ONLY_EVIDENCE_REVIEW.md). Historical
+record/mapping/export gaps remain unresolved; those boxes must not be checked
+as recovered. The paused experiment matrix is not a requirement for completing
+this recovery-only package.
+
+- [ ] Recovery-only revision: complete a source-matched PDF build, reference checks and visual review before treating the revised PDFs as validated. Earlier page counts refer to the previous build.

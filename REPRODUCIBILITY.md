@@ -83,3 +83,12 @@ proxy. It is not the official LLaMEA implementation. Results using it must be
 labelled `LLaMEA-proxy`; an official comparison requires the official code,
 license-compatible redistribution or a documented external dependency, and a
 fresh rerun.
+
+## Active recovery-only scope
+
+After the author reported loss of original materials through hard-disk failure,
+the active work is preservation and evidence review without new experiments.
+The 25-claim review in `paper/eswa/RECOVERY_ONLY_EVIDENCE_REVIEW.md` limits
+interpretation of the current manuscript. The earlier new-experiment candidate
+plan is paused. Neither document repair nor recompiled PDFs certify complete
+historical replay, raw-run statistics, score mapping or journal readiness.

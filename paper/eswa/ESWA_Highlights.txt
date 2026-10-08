@@ -1,5 +1,5 @@
-Semantic diagnoses steer evolutionary search at key optimization events
-Hierarchical control adapts strategies and search parameters online
-The evaluation protocol spans 22 standardized benchmark functions
-UAV assignment and sensor deployment validate application value
-Per-run language-model calls and cost are reported from release manifests
+Event-triggered diagnosis is coupled to bounded evolutionary control
+Hierarchical controllers use explicit state and action interfaces
+Within-run memory supports retrieval; case analysis follows termination
+Historical aggregate tables and published versions are preserved
+Release verification is distinct from lost original trial records

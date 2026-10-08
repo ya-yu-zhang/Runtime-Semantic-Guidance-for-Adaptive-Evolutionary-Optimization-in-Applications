@@ -1,6 +1,8 @@
-# New evidence protocol — planned, not executed
+# New evidence protocol — paused, not executed
 
-Decision recorded on 2026-10-08: use explicitly new, traceable experiments to
+**Scope update on 2026-10-08:** the author subsequently requested recovery and evidence review without new experiments. This candidate plan is preserved as a prior decision record and is paused. It is not a current launch requirement, a completed study or an externally preregistered protocol. See `../RECOVERY_ONLY_EVIDENCE_REVIEW.md`.
+
+Earlier decision recorded on 2026-10-08: use explicitly new, traceable experiments to
 support the manuscript's main empirical conclusions. Retain historical
 aggregates as disclosed historical material. This protocol is a reviewable
 execution plan, not a completed study or an external preregistration.

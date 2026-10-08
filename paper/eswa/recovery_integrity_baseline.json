@@ -1,0 +1,20 @@
+{
+  "baseline_remote_commit": "bdd55f5a4d1b27a87de7843c9edfe5dba1742c13",
+  "historical_figure_snapshot": "cd49b4c3411721ef93770f6200266d412703d4de",
+  "immutable_file_sha256": {
+    "results/planB/planB_results.json": "ef13c5f1b8fa43b6bc750c1572439258cf0911c4c89ee9a5a53ca2d846c3b894",
+    "paper/eswa/cec2020_convergence.pdf": "6a7bac37fb296c1a8d5177444541c357931572efb7b4ca83a68be9126caea4cb",
+    "paper/eswa/cec2022_convergence.pdf": "765e8b413092d4b08bfeb885919c66e45e031cf37ef8ea0ae2f6f49d71922b44",
+    "paper/eswa/uav_optimization_combined.pdf": "c3bf44bed5d738bc4c57714e170876bf74a19135161c9a0adb3f31bad8a985ff",
+    "paper/eswa/wsn_optimization_combined.pdf": "b35d78bced321999b2d673e71290ccb7aa79c406eb18b35d272c9fab5dc34c37"
+  },
+  "table_body_sha256": {
+    "paper/eswa/SLIM_SACCCA_ESWA.tex": "8a889495da0d5865daec88360d99d5bb61d260af2754bba608ffcbfe243f7ef7",
+    "paper/eswa/generated/cec2020_results.tex": "5f2fbbed09bd94215e62b328932e669ed77f6c13b68c67d52a245956230330eb",
+    "paper/eswa/generated/cec2022_results.tex": "c8c6b403987ae8f983004dd7ce85d8413b4de113526f7d4d2f85d73356e5ef9c",
+    "paper/eswa/generated/cec2020_ranks.tex": "09e25aa20158f49bd39ca0a3c419ee43929732c419a72235bf4955196f6f7f81",
+    "paper/eswa/generated/cec2022_ranks.tex": "551bca9142611860d1d967e4bde80db8342c63f5ed995592479df3bfb2ecbed5",
+    "paper/eswa/generated/uav_results.tex": "3df12b6b4ef4f68b818bcfb57fe0f572a7c88cabea441f01d930b1d366af11e1",
+    "paper/eswa/generated/wsn_results.tex": "373c58e736f0392f9bb250fd55b16e783018c5ddee4b189790921ecd3b09f2e1"
+  }
+}
