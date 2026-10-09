@@ -20,7 +20,7 @@
   "historical_raw_runs_recovered": false,
   "input_sha256": {
     "paper/eswa/ESWA_Highlights.txt": "cc0070189ff14393de447bbb34b59ed3965fa69b12b4668cb9ef07a5f00e6dde",
-    "paper/eswa/SLIM_SACCCA_ESWA.tex": "22d81c8d0a060664781ca01468d9aeaa9fe6b897d84a88bd5985627517cecdd1",
+    "paper/eswa/SLIM_SACCCA_ESWA.tex": "1f29d3d0b54bc07d91b58f3a7cf298d47638b76474d4d9bfe897ef5e143fbeb8",
     "paper/eswa/SLIM_SACCCA_ESWA_sm.tex": "25b7dd1f103ab9d0d13e742904dc97a965584fa500e8e4f2045104bbb4350baf",
     "paper/eswa/cec2020_convergence.pdf": "6a7bac37fb296c1a8d5177444541c357931572efb7b4ca83a68be9126caea4cb",
     "paper/eswa/cec2022_convergence.pdf": "765e8b413092d4b08bfeb885919c66e45e031cf37ef8ea0ae2f6f49d71922b44",
