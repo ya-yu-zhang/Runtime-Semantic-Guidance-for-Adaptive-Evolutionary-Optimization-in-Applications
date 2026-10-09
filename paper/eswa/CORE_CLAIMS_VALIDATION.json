@@ -1,0 +1,35 @@
+{
+  "review_date": "2026-10-09",
+  "source_base_commit": "4b2ea9193a13c1ced18ed16b0b4646610e2ac51d",
+  "scope": "abstract_contributions_conclusion_no_new_experiments",
+  "abstract_word_count": 206,
+  "checks": {
+    "materialized_source_git_blob_hashes": {
+      "checked": 244,
+      "mismatches": 0
+    },
+    "recovery_scope": {
+      "claims_reviewed": 25,
+      "pass": true
+    },
+    "recovery_scope_regression": {
+      "passed": 3
+    },
+    "frozen_reference": {
+      "pass": true,
+      "sha256": "ef13c5f1b8fa43b6bc750c1572439258cf0911c4c89ee9a5a53ca2d846c3b894"
+    },
+    "generated_tables_fresh": true,
+    "historical_provenance_audit_fresh": true,
+    "historical_replay_complete": false
+  },
+  "optimization_trials_executed": 0,
+  "provider_requests_made": 0,
+  "local_pdf_build": {
+    "status": "blocked",
+    "reason": "TeX format pdflatex.fmt unavailable"
+  },
+  "latest_pdf_status": "pending_document_only_ci",
+  "author_scientific_approval": false,
+  "journal_readiness_certified": false
+}
