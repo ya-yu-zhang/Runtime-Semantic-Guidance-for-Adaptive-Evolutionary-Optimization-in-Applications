@@ -21,7 +21,8 @@
     },
     "generated_tables_fresh": true,
     "historical_provenance_audit_fresh": true,
-    "historical_replay_complete": false
+    "historical_replay_complete": false,
+    "only_abstract_contributions_conclusion_changed": true
   },
   "optimization_trials_executed": 0,
   "provider_requests_made": 0,
@@ -29,7 +30,31 @@
     "status": "blocked",
     "reason": "TeX format pdflatex.fmt unavailable"
   },
-  "latest_pdf_status": "pending_document_only_ci",
+  "latest_pdf_status": "source_matched_build_and_visual_review_passed",
   "author_scientific_approval": false,
-  "journal_readiness_certified": false
+  "journal_readiness_certified": false,
+  "document_build_source_commit": "f3ce92fad9713ca16df84ddd09db4b35324a2d45",
+  "document_ci": {
+    "run_id": 37872687670,
+    "conclusion": "success",
+    "artifact_id": 11591140697
+  },
+  "document_checks": {
+    "main_physical_pages": 33,
+    "supplement_physical_pages": 7,
+    "bibliography_entries": 38,
+    "rendered_pages": 40,
+    "full_size_main_physical_pages": [
+      2,
+      3,
+      4,
+      18,
+      19
+    ],
+    "references_resolved": true,
+    "fonts_embedded": true,
+    "no_type_3": true,
+    "source_and_output_hashes_verified": true,
+    "visual_review_completed": true
+  }
 }

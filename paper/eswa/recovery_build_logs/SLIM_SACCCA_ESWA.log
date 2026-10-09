@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2025.7.2)  8 OCT 2026 07:47
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2025.7.2)  9 OCT 2026 02:04
 entering extended mode
  file:line:error style messages enabled.
  %&-line parsing enabled.
@@ -947,7 +947,7 @@ Package hyperref Warning: Ignoring empty anchor on input line 98.
 
 
 LaTeX Font Info:    Trying to load font information for T1+lmss on input line 1
-13.
+11.
 (/opt/texlive/texdir/texmf-dist/tex/latex/lm/t1lmss.fd
 File: t1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) [1]
@@ -957,7 +957,7 @@ File: t1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 LaTeX Warning: No positions in optional float specifier.
                Default added (so using `') on input line 196.
 
-<SLIM_SACCCA_Framework.pdf, id=239, 521.42802pt x 323.40826pt>
+<SLIM_SACCCA_Framework.pdf, id=235, 521.42802pt x 323.40826pt>
 File: SLIM_SACCCA_Framework.pdf Graphic file (type pdf)
 <use SLIM_SACCCA_Framework.pdf>
 Package pdftex.def Info: SLIM_SACCCA_Framework.pdf  used on input line 198.
@@ -970,17 +970,6 @@ LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 2
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 
-LaTeX Warning: No positions in optional float specifier.
-               Default added (so using `') on input line 297.
-
-<LLM_Interaction_Architecture.pdf, id=248, 521.42802pt x 323.40826pt>
-File: LLM_Interaction_Architecture.pdf Graphic file (type pdf)
-<use LLM_Interaction_Architecture.pdf>
-Package pdftex.def Info: LLM_Interaction_Architecture.pdf  used on input line 2
-99.
-(pdftex.def)             Requested size: 468.3324pt x 290.48735pt.
-
-
 [3]
 
 LaTeX Warning: Text page 4 contains only floats.
@@ -992,9 +981,19 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.1}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.310 T
-       he LLM Engine returns four \emph{strategy-level} parameters: \texttt{...
-]
+l.296 
+      ]
+
+LaTeX Warning: No positions in optional float specifier.
+               Default added (so using `') on input line 297.
+
+<LLM_Interaction_Architecture.pdf, id=272, 521.42802pt x 323.40826pt>
+File: LLM_Interaction_Architecture.pdf Graphic file (type pdf)
+<use LLM_Interaction_Architecture.pdf>
+Package pdftex.def Info: LLM_Interaction_Architecture.pdf  used on input line 2
+99.
+(pdftex.def)             Requested size: 468.3324pt x 290.48735pt.
+
 
 [5]
 
@@ -1003,23 +1002,21 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.2}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.349 \textit{Actor-Critic Parameter Network:}
-                                               A two-layer fully connected n...
+l.347 \textit{PPO Macro-Strategy Network:}
+                                           The PPO network employs a two-lay...
 ]
+
+[7]
 
 LaTeX Warning: No positions in optional float specifier.
                Default added (so using `') on input line 388.
 
-<Knowledge_Graph_CLSD.pdf, id=305, 521.42802pt x 323.40826pt>
+<Knowledge_Graph_CLSD.pdf, id=317, 521.42802pt x 323.40826pt>
 File: Knowledge_Graph_CLSD.pdf Graphic file (type pdf)
 <use Knowledge_Graph_CLSD.pdf>
 Package pdftex.def Info: Knowledge_Graph_CLSD.pdf  used on input line 390.
 (pdftex.def)             Requested size: 468.3324pt x 290.48735pt.
-
-
-[7]
 LaTeX Font Info:    Calculating math sizes for size <11> on input line 427.
-
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 427.
@@ -1050,48 +1047,43 @@ i-ver-sity nor-mal-iza-tion, mem-ory re-trieval, pa-ram-e-ter
 
 (./generated/cec2020_results.tex) (./generated/cec2020_ranks.tex)
 (./generated/cec2022_results.tex) (./generated/cec2022_ranks.tex)
-(./generated/uav_results.tex)
 
-[10]
-
-LaTeX Warning: No positions in optional float specifier.
-               Default added (so using `') on input line 504.
-
-<uav_optimization_combined.pdf, id=368, 1077.56496pt x 422.31375pt>
-File: uav_optimization_combined.pdf Graphic file (type pdf)
-<use uav_optimization_combined.pdf>
-Package pdftex.def Info: uav_optimization_combined.pdf  used on input line 506.
-
-(pdftex.def)             Requested size: 468.3324pt x 183.55034pt.
-
+[10] (./generated/uav_results.tex)
 
 [11
 pdfTeX warning (ext4): destination with the same identifier (name{table.3}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.517 \end{equation}
-                    
+l.503 
+      
 pdfTeX warning (ext4): destination with the same identifier (name{table.4}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.517 \end{equation}
-                    ] (./generated/wsn_results.tex)
+l.503 
+      ]
+
+LaTeX Warning: No positions in optional float specifier.
+               Default added (so using `') on input line 504.
+
+<uav_optimization_combined.pdf, id=372, 1077.56496pt x 422.31375pt>
+File: uav_optimization_combined.pdf Graphic file (type pdf)
+<use uav_optimization_combined.pdf>
+Package pdftex.def Info: uav_optimization_combined.pdf  used on input line 506.
+
+(pdftex.def)             Requested size: 468.3324pt x 183.55034pt.
+(./generated/wsn_results.tex)
 
 LaTeX Warning: No positions in optional float specifier.
                Default added (so using `') on input line 524.
 
-<wsn_optimization_combined.pdf, id=377, 1145.27519pt x 460.90192pt>
+<wsn_optimization_combined.pdf, id=376, 1145.27519pt x 460.90192pt>
 File: wsn_optimization_combined.pdf Graphic file (type pdf)
 <use wsn_optimization_combined.pdf>
 Package pdftex.def Info: wsn_optimization_combined.pdf  used on input line 526.
 
 (pdftex.def)             Requested size: 468.3324pt x 188.47168pt.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <9> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 535.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <7> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 550.
 
 
 [12
@@ -1099,86 +1091,90 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.5}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.559 
-      ]
+l.529 \end{figure*}
+                   ]
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <9> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 535.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <7> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 550.
+
 
 [13
 pdfTeX warning (ext4): destination with the same identifier (name{table.6}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.563 
-      
+l.560 \subsection
+                 {Cost-Effectiveness Analysis}
 pdfTeX warning (ext4): destination with the same identifier (name{table.7}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.563 
-      
+l.560 \subsection
+                 {Cost-Effectiveness Analysis}
 pdfTeX warning (ext4): destination with the same identifier (name{table.8}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.563 
-      ]
+l.560 \subsection
+                 {Cost-Effectiveness Analysis}]
 
 [14
 pdfTeX warning (ext4): destination with the same identifier (name{table.9}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.596 \item \textbf
-                   {Network initialisation.}~Linear layers use the default P...
+l.598 \item \textbf
+                   {Loss and update.}~PPO uses clipped surrogate loss and ch...
+]
 
+[15
 pdfTeX warning (ext4): destination with the same identifier (name{table.10}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.596 \item \textbf
-                   {Network initialisation.}~Linear layers use the default P...
-]
+l.701 \textit{Extended Budget Robustness:}
+                                          ]
 
-[15
+[16
 pdfTeX warning (ext4): destination with the same identifier (name{table.11}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.700 
-      ]
-
-[16
+l.710 
+      
 pdfTeX warning (ext4): destination with the same identifier (name{table.12}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.708 \textit{Performance by Function Type:}
-                                            
+l.710 
+      
 pdfTeX warning (ext4): destination with the same identifier (name{table.13}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.708 \textit{Performance by Function Type:}
-                                            
+l.710 
+      
 pdfTeX warning (ext4): destination with the same identifier (name{table.14}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.708 \textit{Performance by Function Type:}
-                                            
+l.710 
+      ]
+
+[17
 pdfTeX warning (ext4): destination with the same identifier (name{table.15}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.708 \textit{Performance by Function Type:}
-                                            ]
-
-[17]
+l.732 \section
+              *{Supplementary information}]
 
 [18] (/opt/texlive/texdir/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2024/09/23 1.10c listings language file
 )
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 762.
+nput line 764.
 
 (./generated/llm_request_wrapper.py
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <7> not available
@@ -1189,7 +1185,7 @@ LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <7> not available
 
 [20])
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <11> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 766.
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 768.
 
 
 [21]
@@ -1213,7 +1209,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.1}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1117 \clearpage
+l.1119 \clearpage
                   <./SLIM_SACCCA_Framework.pdf>]
 
 [30
@@ -1221,7 +1217,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.2}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1117 \clearpage
+l.1119 \clearpage
                   <./LLM_Interaction_Architecture.pdf>]
 
 [31
@@ -1229,13 +1225,13 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.3}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1117 \clearpage
+l.1119 \clearpage
                  
 pdfTeX warning (ext4): destination with the same identifier (name{figure.4}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1117 \clearpage
+l.1119 \clearpage
                   <./Knowledge_Graph_CLSD.pdf> <./uav_optimization_combined.pdf
 >]
 
@@ -1244,7 +1240,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.5}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1117 \clearpage
+l.1119 \clearpage
                   <./wsn_optimization_combined.pdf>] (./SLIM_SACCCA_ESWA.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
@@ -1256,11 +1252,11 @@ Package rerunfilecheck Info: File `SLIM_SACCCA_ESWA.out' has not changed.
 Here is how much of TeX's memory you used:
  20095 strings out of 473201
  300838 string characters out of 5718211
- 1225375 words of memory out of 5000000
+ 1215831 words of memory out of 5000000
  42677 multiletter control sequences out of 15000+600000
  734654 words of font info for 231 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 90i,16n,93p,1541b,2262s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,16n,93p,1810b,2262s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </opt/texlive/texdir/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></opt/texliv
 e/texdir/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></opt/texlive/texdir/texmf
 -dist/fonts/type1/public/lm/lmbx8.pfb></opt/texlive/texdir/texmf-dist/fonts/typ
@@ -1289,10 +1285,10 @@ tix-mathrm-bold.pfb></opt/texlive/texdir/texmf-dist/fonts/type1/public/stix/sti
 x-mathrm.pfb></opt/texlive/texdir/texmf-dist/fonts/type1/public/stix/stix-maths
 cr.pfb></opt/texlive/texdir/texmf-dist/fonts/type1/public/stix/stix-mathsf.pfb>
 
-Output written on SLIM_SACCCA_ESWA.pdf (33 pages, 1210899 bytes).
+Output written on SLIM_SACCCA_ESWA.pdf (33 pages, 1211958 bytes).
 PDF statistics:
- 1143 PDF objects out of 1200 (max. 8388607)
- 947 compressed objects within 10 object streams
+ 1142 PDF objects out of 1200 (max. 8388607)
+ 946 compressed objects within 10 object streams
  308 named destinations out of 1000 (max. 500000)
  322 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -1,0 +1,41 @@
+{
+  "source_commit": "f3ce92fad9713ca16df84ddd09db4b35324a2d45",
+  "artifact_zip_sha256": "7fddbe697e321314f19f4ffc2d1de80aeb5620699e2892242c27032c3d982118",
+  "source_and_output_hashes_verified": true,
+  "optimization_trials_executed": 0,
+  "provider_requests_made": 0,
+  "documents": {
+    "SLIM_SACCCA_ESWA": {
+      "physical_pages": 33,
+      "bibliography_entries": 38,
+      "references_resolved": true,
+      "fonts_embedded": true,
+      "no_type_3": true,
+      "text_blocks_outside_page": []
+    },
+    "SLIM_SACCCA_ESWA_sm": {
+      "physical_pages": 7,
+      "bibliography_entries": 0,
+      "references_resolved": true,
+      "fonts_embedded": true,
+      "no_type_3": true,
+      "text_blocks_outside_page": []
+    }
+  },
+  "rendered_pages": 40,
+  "visual_review_completed": true,
+  "visual_review_scope": {
+    "overview_pages": 40,
+    "full_size_main_physical_pages": [
+      2,
+      3,
+      4,
+      18,
+      19
+    ],
+    "findings": "No clipping, overlap, or missing text observed in the revised sections; dense historical panels and appendices retain their existing layout."
+  },
+  "build_run_id": 37872687670,
+  "artifact_id": 11591140697,
+  "artifact_zip_digest_matches_github": true
+}

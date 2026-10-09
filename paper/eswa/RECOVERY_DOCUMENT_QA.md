@@ -1,3 +1,28 @@
+# Core-claim revision document validation (2026-10-09)
+
+Latest manuscript source: `f3ce92fad9713ca16df84ddd09db4b35324a2d45`.
+Successful [document-only CI run 37872687670](https://github.com/ya-yu-zhang/Runtime-Semantic-Guidance-for-Adaptive-Evolutionary-Optimization-in-Applications/actions/runs/37872687670) produced artifact `11591140697`.
+ZIP SHA-256 `7fddbe697e321314f19f4ffc2d1de80aeb5620699e2892242c27032c3d982118` matches GitHub's artifact digest.
+Source TeX and every PDF/log/bibliography output match `recovery_document_build.json`.
+The checked-in PDFs and compilation records now correspond to this source.
+
+Main: **33 physical pages**, including one highlights page and 32 numbered pages; **38 bibliography entries**.
+Supplement: **7 pages**, with references supplied in the main document.
+References resolve and all listed fonts are embedded outline fonts, with no Type 3.
+No optimizer or provider was invoked.
+
+All 40 pages were rendered and inspected in overview sheets. Main physical pages 2, 3, 4, 18 and 19, covering the revised abstract, contributions, conclusion and their continuations, were inspected at full size.
+No clipping, overlap or missing text was observed in those sections; the dense historical result panels and long appendices retain their existing layout.
+Compilation warnings remain in the exact logs; successful compilation is not described as warning-free.
+Detailed results are in `CORE_CLAIMS_DOCUMENT_QA.json` and `CORE_CLAIMS_VALIDATION.json`.
+The scientific review is `CORE_CLAIMS_FINAL_REVIEW_ZH.md`; author approval and submission readiness remain unconfirmed.
+
+## Previous validation record
+
+The 2026-10-08 review below describes the earlier inputs and outputs preserved at
+[commit 4b2ea919](https://github.com/ya-yu-zhang/Runtime-Semantic-Guidance-for-Adaptive-Evolutionary-Optimization-in-Applications/commit/4b2ea9193a13c1ced18ed16b0b4646610e2ac51d).
+Its build identifiers and file descriptions are historical; current checked-in PDFs/logs use the source and CI run above.
+
 # Recovery-only document validation (2026-10-08)
 
 Document source commit: `07ab72a94e571349d041dc1d2fb6d9a8b98ba10b`.
