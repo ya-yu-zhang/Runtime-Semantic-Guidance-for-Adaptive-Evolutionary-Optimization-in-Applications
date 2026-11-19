@@ -1,0 +1,18 @@
+# Offline end-to-end check (mock LLM, small budget). Not paper evidence.
+name: smoke
+problems: [cec2022:f6:d10, cec2022:f11:d10, uav:small, wsn:small]
+seeds: {start: 0, count: 2}
+max_fes: 20000
+policy_path: null
+llm: {model: mock, mode: mock, cache_dir: null}
+arms:
+  rl_only:      {method: tca, advisor: none}
+  tca:          {method: tca, advisor: llm}
+  tca_anon:     {method: tca, advisor: llm, semantic: anon, only: [uav, wsn]}
+  rule:         {method: tca, advisor: rule}
+  full_trust:   {method: tca, advisor: llm, fusion: full_trust}
+  corrupt_p1:   {method: tca, advisor: llm, corruption_p: 1.0}
+  jso:          {method: baseline, name: jSO}
+  cmaes:        {method: baseline, name: CMA-ES}
+  madde:        {method: baseline, name: MadDE}
+  lshade_rsp:   {method: baseline, name: LSHADE-RSP}

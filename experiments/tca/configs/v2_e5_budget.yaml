@@ -1,0 +1,14 @@
+# v2 sensitivity: number of candidate points B, ask threshold c, and a 4x larger FE budget
+name: v2_e5_budget
+problems: [core_v2]
+seeds: {start: 100, count: 10}
+max_fes: 50000
+policy_path: results/tca/policy/policy.pt
+llm: {model: z-ai/glm-5.3-flash, reasoning_effort: low, mode: live, temperature: 0.0, max_tokens: 800, cache_dir: results/tca/llm_cache}
+arms:
+  gated_b5:       {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, budget: 5}
+  gated_b20:      {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, budget: 20}
+  gated_c_hi:     {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_threshold: 0.02}
+  gated_c_lo:     {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_threshold: -0.02}
+  gated_200k:     {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, max_fes: 200000}
+  rl_only_200k:   {method: tca, advisor: none, max_fes: 200000}

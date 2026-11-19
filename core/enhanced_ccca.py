@@ -90,6 +90,7 @@ class EnhancedCCCA(CCCABase):
         self.enable_lpsr = config.get('enable_lpsr', True)
         self.enable_archive = config.get('enable_archive', True)
         self.enable_restart = config.get('enable_smart_restart', True)
+        self.greedy_competition = config.get('greedy_competition', False)
         self.enable_self_adaptation = config.get('enable_self_adaptation', True)
         
         # SHADE parameters

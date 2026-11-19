@@ -1,0 +1,101 @@
+# TCA experiments (v2 manuscript)
+
+Code for the experiments of *When to Ask and How Much to Trust* (paper/eswa_v2).
+The method lives in `core/tca/`; this folder holds problems, runner, training and analysis.
+
+| File | Purpose |
+|---|---|
+| `problems.py` | problem specs (`cec2022:f6:d20`, `train:rastrigin:d10:i3`, `uav:medium`, `wsn:large`) and named groups (`core`, `apps`, `train_e0`, ...) |
+| `run.py` | runs a YAML config in parallel, resumable; writes `runs.jsonl`, `llm_calls.jsonl`, `manifest.json` |
+| `train_policy.py` | PPO training of the macro-strategy policy on the training set only |
+| `analyze.py` | summary tables, Wilcoxon + Holm, A12, Friedman/Nemenyi CD, advisor cost and diagnosis statistics |
+| `configs/` | `smoke`, `e0_model_selection`, `e1_main` ... `e6_robustness` |
+
+## Order of work
+
+```bash
+# 0. offline end-to-end check (mock LLM, no API key needed)
+python -m experiments.tca.run --config experiments/tca/configs/smoke.yaml --out results/tca/_smoke
+python -m pytest tests/test_tca_core.py -q
+
+# 1. train the learner on the training set (writes results/tca/policy/policy.pt)
+python -m experiments.tca.train_policy --iters 100 --episodes 16 --workers 8
+
+# 2. E0: choose the advisor model on training instances (needs OPENROUTER_API_KEY)
+python -m experiments.tca.run --config experiments/tca/configs/e0_model_selection.yaml --dry-run
+python -m experiments.tca.run --config experiments/tca/configs/e0_model_selection.yaml
+python -m experiments.tca.analyze results/tca/e0_model_selection --ref rl_only --paired
+#    then replace SET_AFTER_E0 / SET_SECOND_MODEL_AFTER_E0 in the E1-E6 configs
+#    and, if desired, pin the provider: llm: {provider_order: [<provider>]}
+
+# 3. checkpoint: small pilot of E2 and E3 before the large runs
+python -m experiments.tca.run --config experiments/tca/configs/e2_controls.yaml --limit-seeds 5 --out results/tca/pilot_e2
+python -m experiments.tca.run --config experiments/tca/configs/e3_semantic.yaml --limit-seeds 5 --out results/tca/pilot_e3
+
+# 4. full experiments, then analysis
+python -m experiments.tca.run --config experiments/tca/configs/e1_main.yaml
+python -m experiments.tca.analyze results/tca/e1_main --ref tca
+python -m experiments.tca.analyze results/tca/e2_controls --ref tca --paired
+```
+
+The runner skips runs already present in `runs.jsonl`, so an interrupted experiment
+is continued by running the same command again.
+
+## LLM calls, cost and reproducibility
+
+* The API key is read from `OPENROUTER_API_KEY` (see `.env.example`); it is never written to any output.
+* Requests use temperature 0 and are memoized in `results/tca/llm_cache/` by the hash of the
+  exact request (model, provider, prompt, decoding settings). Identical requests in later runs
+  or experiments are answered from the cache, which is recorded as `cached: true` with zero cost.
+* `--llm-mode replay` answers only from the cache and fails on a miss: this reproduces a finished
+  experiment without network access. `--llm-mode mock` uses a deterministic offline advisor.
+* Do not use `:batch` or `:free` model variants for in-loop advice.
+
+## Defective benchmark functions (blocker for CEC results)
+
+`python -m experiments.tca.check_benchmarks` probes every CEC function with jSO. With
+opfunu 1.0.1 six cases return values **below the documented global optimum**:
+CEC2020 F2, F5, F8 (D=20) and CEC2022 F10 (D=10, 20) and F7 (D=20).
+`problems.DEFECTIVE` removes them from every named group, and the core subset uses F8
+instead of F7. Before the paper experiments, either verify a newer opfunu release with the
+checker or switch to the official CEC C implementation, then restore the full suites.
+
+## Not yet implemented (external baselines)
+
+`NL-SHADE-LBC`, `EA4eig`, `LDE`, `RL-DAS`, `GLEET`, the official `LLaMEA` and `EoH` are listed in
+`e1_main.yaml` but need their reference implementations (MetaBox for LDE/RL-DAS/GLEET; the
+authors' packages for LLaMEA/EoH; the CEC 2022 competition code for NL-SHADE-LBC and EA4eig).
+`run.py --dry-run` lists them; running E1 reports them as errors until an adapter is added in
+`make_baseline()`.
+
+## Implementation notes that the manuscript must match
+
+* Online decision reward (EXP4 weights, policy bias, advice memory): `r_t = d / (d + m)`, where `d` is the
+  improvement of the best value in the interval and `m` the median of the last 5 positive improvements of the run;
+  0 without improvement, shift/scale-free, no optimum needed (`core/tca/optimizer.py: online_reward`).
+* PPO training reward (training set, optimum 0): `log10(gap_before) - log10(gap_after)`, so the return equals
+  the decades of final-error improvement (`log_gap_reward`).
+* Executor settings for TCA: elitist competition (`greedy_competition=True`) and no internal stagnation restart
+  (`enable_smart_restart=False`). The original competition overwrote elite solutions; with it, shifted Sphere
+  (D=10) stalled at about 1 after 200k FEs. The defaults of `EnhancedCCCA` are unchanged for the old code.
+* The learned network is frozen at test time; a per-action bias is adapted online with a bandit
+  policy-gradient step, which also lets the learner use the domain operators.
+* Domain operators act on the best `domain_k = 3` solutions every executor iteration while the
+  operator is the active action; every evaluation counts toward the FE budget.
+* WSN evaluations use `wsn/fast_objective.py`, which is numerically identical to the released
+  `ForestFireWSNOptimizer.enhanced_objective_function` (tested) and 14-50 times faster.
+
+## Changes after the first pilot (2026-11-17, see paper/eswa_v2/DIAGNOSIS_v3_pilot.md)
+
+* Advice stays in force until the next query (`kappa = 1.0`); it expires at every new query.
+* Sleeping advisor in EXP4: without valid advice in force the advisor abstains and its weight is not updated.
+* Query pacing uses FE progress (at most `ceil(B * progress) + 1` calls by progress `p`); periodic and
+  random rules are defined on FE progress as well.
+* The advisor prompt contains a domain summary of the current best solution (`solution_summary`;
+  decomposes an already-evaluated solution, no FE). It is removed in the anonymized condition.
+* UAV: `uav/tca_problem.py` (feasible, priority-aware; base at the centre, range = 1.2 x sweep-heuristic
+  makespan; vectorized). The released `uav/uav_optimizer.py` is unchanged.
+* WSN: new operator `wsn_fill_gap` for area coverage (the only objective term not saturated mid-run).
+* Development instances `uav:<scale>:devK`, `wsn:<scale>:devK` and group `apps_dev` for all tuning.
+* Core subset: CEC2022 F2, F4, F6, F8, F11, F12 (D=20) from the screen in `results/tca/cec_screen`.
+* E0 and E2-E6 run at 50k FEs; E5 repeats B in {0, 10} at 200k FEs; E1 stays at 200k FEs.

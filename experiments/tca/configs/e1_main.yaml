@@ -1,0 +1,22 @@
+# E1 (RQ1): main comparison, 30 runs, 200,000 FEs.
+name: e1_main
+problems: [cec2022_d10, cec2022_d20, cec2020_d20, apps]
+seeds: {start: 0, count: 30}
+max_fes: 200000
+policy_path: results/tca/policy/policy.pt
+llm: {model: z-ai/glm-5.3-flash, reasoning_effort: low, mode: live, temperature: 0.0, max_tokens: 800, cache_dir: results/tca/llm_cache}
+arms:
+  tca:            {method: tca, advisor: llm}
+  rl_only:        {method: tca, advisor: none}
+  random_domain:  {method: tca, advisor: none, policy_path: null, policy_bias_lr: 0.0, only: [uav, wsn]}
+  jso:            {method: baseline, name: jSO}
+  lshade_rsp:     {method: baseline, name: LSHADE-RSP}
+  madde:          {method: baseline, name: MadDE}
+  cmaes:          {method: baseline, name: CMA-ES}
+  nl_shade_lbc:   {method: baseline, name: NL-SHADE-LBC}
+  ea4eig:         {method: baseline, name: EA4eig}
+  lde:            {method: baseline, name: LDE}
+  rl_das:         {method: baseline, name: RL-DAS}
+  gleet:          {method: baseline, name: GLEET}
+  llamea:         {method: baseline, name: LLaMEA-official}
+  eoh:            {method: baseline, name: EoH}

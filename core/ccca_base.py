@@ -360,11 +360,14 @@ class CCCABase:
         from utils.metrics import compute_similarity
         G = compute_similarity(self.population, self.fitness, self.sigma)
         
+        if G >= self.eta and getattr(self, "greedy_competition", False):
+            self._greedy_competition()
+            return
         if G >= self.eta:
             # Elite candidates competition
             elite_size = self.N // 2
             sorted_indices = np.argsort(self.fitness)
-            
+
             for i in range(elite_size - 1):
                 idx1 = sorted_indices[i]
                 idx2 = sorted_indices[i + 1]
@@ -399,6 +402,30 @@ class CCCABase:
                 self.fitness[idx1] = self._evaluate_fitness(self.population[idx1])
                 self.fitness[idx2] = self._evaluate_fitness(self.population[idx2])
                 
+    def _greedy_competition(self):
+        """Competition with the same penalty move, but elitist.
+
+        The moved candidate is evaluated once and kept only if it is not worse,
+        so the competition can no longer destroy the elite solutions.
+        """
+        order = np.argsort(self.fitness)
+        lb, ub = self.bounds
+        for i in range(self.N // 2 - 1):
+            idx1, idx2 = order[i], order[i + 1]
+            w = idx1 if self.fitness[idx1] < self.fitness[idx2] else idx2
+            max_dims = max(1, self.dim // 2)
+            J = self.random_state.randint(1, max_dims + 1) if max_dims > 1 else 1
+            dims = self.random_state.choice(self.dim, min(J, self.dim), replace=False)
+            y = self.population[w].copy()
+            for d in dims:
+                max_val = max(self.population[idx1, d], self.population[idx2, d])
+                penalty = (ub - lb) * self.sigma * np.exp(-self.omega[w] * self.random_state.rand())
+                y[d] = max_val - penalty
+            y = np.clip(y, lb, ub)
+            fy = self._evaluate_fitness(y)
+            if fy <= self.fitness[w]:
+                self.population[w], self.fitness[w] = y, fy
+
     def elimination_phase(self):
         """
         Elimination mechanism

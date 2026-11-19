@@ -1,0 +1,13 @@
+# E4 (RQ4): adversarial advice corruption with and without trust calibration.
+# References p=0 (tca, full_trust) and rl_only come from E2 (same seeds).
+name: e4_corruption
+problems: [core]
+seeds: {start: 0, count: 20}
+max_fes: 50000
+policy_path: results/tca/policy/policy.pt
+llm: {model: z-ai/glm-5.3-flash, reasoning_effort: low, mode: live, temperature: 0.0, max_tokens: 800, cache_dir: results/tca/llm_cache}
+arms:
+  tca_p05:    {method: tca, advisor: llm, corruption_p: 0.5}
+  tca_p1:     {method: tca, advisor: llm, corruption_p: 1.0}
+  full_p05:   {method: tca, advisor: llm, fusion: full_trust, corruption_p: 0.5}
+  full_p1:    {method: tca, advisor: llm, fusion: full_trust, corruption_p: 1.0}

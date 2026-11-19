@@ -1,0 +1,14 @@
+# v2 ablation of the two gate decisions (seeds 100-109 pair with v2_e1_main gated / rl_only)
+name: v2_e2_gate_ablation
+problems: [core_v2]
+seeds: {start: 100, count: 10}
+max_fes: 50000
+policy_path: results/tca/policy/policy.pt
+llm: {model: z-ai/glm-5.3-flash, reasoning_effort: low, mode: live, temperature: 0.0, max_tokens: 800, cache_dir: results/tca/llm_cache}
+arms:
+  ask_always:     {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_ask: always}
+  ask_random:     {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_ask: random, gate_ask_rate: 0.72}
+  trust_follow:   {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_trust: 1.0}
+  trust_mix:      {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_trust: 0.5}
+  per_segment:    {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false}
+  gated_rule:     {method: tca, advisor: rule, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true}

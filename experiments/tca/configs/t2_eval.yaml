@@ -1,0 +1,13 @@
+# T2: do LLM-generated domain operators (screened on development instance 1) improve the
+# policy-only optimizer on development instance 2?  No runtime LLM calls.
+name: t2_eval
+problems: [uav:medium:dev2, uav:large:dev2, wsn:medium:dev2, wsn:large:dev2]
+seeds: {start: 300, count: 10}
+max_fes: 50000
+policy_path: results/tca/policy/policy.pt
+llm: {model: none, mode: mock, cache_dir: null}
+arms:
+  no_ops:   {method: tca, advisor: none, use_domain_ops: false}
+  hand:     {method: tca, advisor: none}
+  hand_gen: {method: tca, advisor: none, extra_ops: [results/tca/t2_ops/uav_gen1.json, results/tca/t2_ops/uav_gen4.json, results/tca/t2_ops/wsn_gen0.json, results/tca/t2_ops/wsn_gen3.json, results/tca/t2_ops/wsn_gen5.json]}
+  gen_only: {method: tca, advisor: none, keep_base_ops: false, extra_ops: [results/tca/t2_ops/uav_gen1.json, results/tca/t2_ops/uav_gen4.json, results/tca/t2_ops/wsn_gen0.json, results/tca/t2_ops/wsn_gen3.json, results/tca/t2_ops/wsn_gen5.json]}
