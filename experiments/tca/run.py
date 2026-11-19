@@ -88,7 +88,8 @@ def resolve_jobs(cfg: dict, args) -> list:
         problems = [p for p in problems if p in keep or any(p.startswith(k) for k in keep)]
     seeds_cfg = cfg.get("seeds", {"start": 0, "count": 30})
     n = args.limit_seeds or seeds_cfg["count"]
-    seeds = [seeds_cfg.get("start", 0) + i for i in range(n)]
+    start = seeds_cfg.get("start", 0) if args.seed_start is None else args.seed_start
+    seeds = [start + i for i in range(n)]
     arms = cfg["arms"]
     if args.arms:
         arms = {k: v for k, v in arms.items() if k in args.arms.split(",")}
@@ -191,6 +192,10 @@ def main(argv=None):
     ap.add_argument("--arms", default=None)
     ap.add_argument("--problems", default=None)
     ap.add_argument("--limit-seeds", type=int, default=None)
+    ap.add_argument("--seed-start", type=int, default=None, help="override the config's first seed")
+    ap.add_argument("--max-spend", type=float, default=None,
+                    help="stop starting new jobs once the API cost recorded in --spend-file reaches this (USD)")
+    ap.add_argument("--spend-file", default=None, help="JSON ledger of API cost shared across invocations")
     ap.add_argument("--max-fes", type=int, default=None)
     ap.add_argument("--llm-mode", choices=["live", "replay", "mock"], default=None)
     ap.add_argument("--dry-run", action="store_true")
@@ -234,16 +239,34 @@ def main(argv=None):
         json.dump(manifest, f, indent=2, ensure_ascii=False)
     print(f"  {len(done)} already done, {len(todo)} to run -> {out}")
 
+    # spend cap: the ledger accumulates the cost of live (uncached) calls over invocations; once the cap is
+    # reached, jobs that have not started are cancelled (running jobs finish, so the overshoot is small)
+    spend_path = Path(args.spend_file) if args.spend_file else None
+    spent = json.loads(spend_path.read_text())["spent"] if spend_path and spend_path.exists() else 0.0
+    if args.max_spend is not None and spent >= args.max_spend:
+        print(f"  spend cap reached before start (${spent:.4f} >= ${args.max_spend:.2f}); nothing run")
+        return
     t0 = time.time()
     n_err = 0
+    capped = False
     with open(runs_path, "a", encoding="utf-8") as fr, open(calls_path, "a", encoding="utf-8") as fc, \
             ProcessPoolExecutor(max_workers=args.workers) as pool:
         futs = {pool.submit(run_job, j, cfg): j for j in todo}
         for i, fut in enumerate(as_completed(futs), 1):
+            if fut.cancelled():
+                continue
             rec = fut.result()
             for c in rec.pop("_calls", []) or []:
                 c.update(arm=rec["arm"], problem=rec["problem"], seed=rec["seed"])
                 fc.write(json.dumps(c, ensure_ascii=False) + "\n")
+                if not c.get("cached"):
+                    spent += c.get("cost") or 0.0
+            if spend_path:
+                spend_path.write_text(json.dumps(dict(spent=spent)))
+            if args.max_spend is not None and spent >= args.max_spend and not capped:
+                capped = True
+                n_cancel = sum(f.cancel() for f in futs if not f.done())
+                print(f"  SPEND CAP reached (${spent:.4f}); cancelled {n_cancel} jobs that had not started")
             fr.write(json.dumps(rec, ensure_ascii=False) + "\n")
             fr.flush(); fc.flush()
             if rec["status"] != "ok":
@@ -252,7 +275,9 @@ def main(argv=None):
             if i % max(1, len(todo) // 20) == 0 or i == len(todo):
                 el = time.time() - t0
                 print(f"  {i}/{len(todo)} done, {el / 60:.1f} min elapsed, ~{el / i * (len(todo) - i) / 60:.1f} min left")
-    print(f"finished: {len(todo) - n_err} ok, {n_err} errors")
+    n_cancelled = sum(f.cancelled() for f in futs)
+    print(f"finished: {len(todo) - n_err - n_cancelled} ok, {n_err} errors, {n_cancelled} cancelled by the spend cap"
+          + (f"; live API spend in ledger ${spent:.4f}" if spend_path else ""))
 
 
 if __name__ == "__main__":
