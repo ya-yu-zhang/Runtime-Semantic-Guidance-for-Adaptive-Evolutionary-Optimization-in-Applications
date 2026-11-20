@@ -161,38 +161,59 @@ def fig_cost(out):
     dirs = ["v2_e1_main", "v2_e2_gate_ablation", "v2_e5_budget"]
     q = load_runs(dirs)
     cpr = calls_per_run(dirs)
-    seeds = set(range(100, 110))       # seeds shared by all arms
-    pts = [("gated", "gate, $B=10$, $c=0$", "gated"), ("gated_b5", "$B=5$", "gated"),
+    # every arm uses all seeds it has (20, or 10 for B=20), paired with the policy on the same seeds
+    pts = [("gated", "default", "gated"), ("gated_b5", "$B=5$", "gated"),
            ("gated_b20", "$B=20$", "gated"), ("gated_c_hi", "$c=0.02$", "gated"),
            ("gated_c_lo", "$c=-0.02$", "gated"), ("ask_always", "ask always", "gated"),
            ("always_follow", "always follow", "always_follow"), ("fixed_mix", "fixed mix", "fixed_mix"),
            ("tca_exp4", "EXP4", "tca_exp4")]
+    # baselines all make 10 calls; they are drawn slightly apart (dodged) so that their CIs do not overlap
+    dodge = {"always_follow": 0.45, "fixed_mix": 0.9, "tca_exp4": 1.35}
     # label offsets (points) chosen per panel to avoid collisions; black-box gate variants share one label
-    off_app = {"gated": (-6, 8, "right"), "gated_b5": (6, -2, "left"), "gated_b20": (-6, 0, "right"),
-               "gated_c_hi": (0, -11, "center"), "gated_c_lo": (-4, 9, "right"), "ask_always": (6, 6, "left"),
-               "always_follow": (6, -6, "left"), "fixed_mix": (6, -2, "left"), "tca_exp4": (6, -2, "left")}
-    off_bb = {"always_follow": (6, -2, "left"), "fixed_mix": (6, -2, "left"), "tca_exp4": (6, -2, "left")}
+    # gate variants: offset in points from the marker; baselines: a label column right of all error bars
+    # (x = 12.2 in data units) at the given height (None: at the marker's height), with a leader line
+    off_app = {"gated": (-6, -8, "right"), "gated_b5": (6, -2, "left"), "gated_b20": (6, 0, "left"),
+               "gated_c_hi": (-6, 0, "right"),
+               "always_follow": (None,), "fixed_mix": (None,), "tca_exp4": (None,)}
+    off_bb = {"always_follow": (-0.47,), "fixed_mix": (-0.38,), "tca_exp4": (-0.29,)}
     fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.4), gridspec_kw=dict(wspace=0.3))
     for ax, (fams, title, offs) in zip(axes, [(("uav", "wsn"), "Applications (UAV, WSN)", off_app),
                                               (("blackbox",), "Black-box (CEC 2022)", off_bb)]):
+        top = -np.inf
         for arm, lab, col in pts:
-            keys = [k[1:] for k in q if k[0] == "rl_only" and q[k]["fam"] in fams and k[2] in seeds
-                    and (arm,) + k[1:] in q]
+            keys = [k[1:] for k in q if k[0] == "rl_only" and q[k]["fam"] in fams and (arm,) + k[1:] in q]
             if not keys:
                 continue
-            d = np.mean([q[("rl_only",) + k]["q"] - q[(arm,) + k]["q"] for k in keys])
+            diff = np.array([q[("rl_only",) + k]["q"] - q[(arm,) + k]["q"] for k in keys])
+            d = diff.mean()
+            ci = 1.96 * diff.std(ddof=1) / np.sqrt(len(diff))
+            nseed = len({k[1] for k in keys})
+            if nseed < 20:
+                lab = lab + "\n(10 seeds)"
             mk = "o" if col == "gated" else MARK[col]
             filled = arm == "gated" or col != "gated"
-            ax.plot(cpr.get(arm, 0), d, mk, ms=6, color=COL[col] if filled else "white",
+            x = cpr.get(arm, 0) + dodge.get(arm, 0)
+            ax.errorbar(x, d, yerr=ci, fmt="none", ecolor=COL[col], elinewidth=0.7,
+                        capsize=1.5, capthick=0.7, alpha=0.7, zorder=3)
+            ax.plot(x, d, mk, ms=6, color=COL[col] if filled else "white",
                     mec=COL[col] if not filled else INK, mew=0.9 if not filled else 0.5, zorder=4)
-            if arm in offs:
+            if arm in offs and len(offs[arm]) == 3:
                 dx, dy, ha = offs[arm]
-                ax.annotate(lab, (cpr.get(arm, 0), d), xytext=(dx, dy), textcoords="offset points",
+                ax.annotate(lab, (x, d), xytext=(dx, dy), textcoords="offset points",
                             fontsize=6.8, color=INK2, ha=ha, va="center")
+            elif arm in offs:
+                yt = d if offs[arm][0] is None else offs[arm][0]
+                ax.annotate(lab, (x, d), xytext=(12.2, yt), textcoords="data", fontsize=6.8, color=INK2,
+                            ha="left", va="center",
+                            arrowprops=dict(arrowstyle="-", color=INK2, lw=0.5, shrinkA=1, shrinkB=4))
+            top = max(top, d + ci) if arm in ("gated_c_lo", "ask_always") else top
+        if offs is off_app:     # c=-0.02 (9.6 calls) and ask always (10 calls) nearly coincide: one label
+            ax.annotate("$c=-0.02$ / ask always", (cpr["gated_c_lo"] / 2 + 5, top), xytext=(0, 5),
+                        textcoords="offset points", fontsize=6.8, color=INK2, ha="center", va="bottom")
         ax.axhline(0, color=INK, linewidth=0.8)
         ax.set_title(title, loc="left")
         ax.set_xlabel("LLM calls per run")
-        ax.set_xlim(0, 16.5)
+        ax.set_xlim(0, 18.5)
     axes[1].annotate("all gate variants ($B$, $c$, ask always)", (5.2, 0.0), xytext=(1.0, -0.2),
                      fontsize=6.8, color=INK2, ha="left", arrowprops=dict(arrowstyle="-", color=INK2, lw=0.6))
     axes[0].set_ylabel("Mean improvement over\nlearned policy (decades)")
