@@ -1,4 +1,4 @@
-"""Pack the records behind the v3 manuscript into one archive for a data repository (e.g. Zenodo).
+"""Pack the records behind the v3 manuscript into one archive attached to the GitHub release.
 
     python -m experiments.tca.make_release [--out release/tca_eswa_v3_data.zip]
 

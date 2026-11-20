@@ -13,7 +13,7 @@ Release tag: `eswa-v3`. What is where:
 |---|---|
 | code, configs (`configs/v2_*.yaml`), prompts, tests | this repository |
 | frozen policy, frozen gate (`gate.pkl`, SHA-256 in `FROZEN_SHA256.txt`), development pool, analysis outputs | `results/tca/{policy,gate_v2,dev_pool,v2_analysis}/` (in git) |
-| per-run and per-call records of every experiment, counterfactual data, recorded LLM responses (49k files, 84 MB zipped) | data archive `tca_eswa_v3_data.zip` (Zenodo, DOI in the paper); unzip into `results/tca/` |
+| per-run and per-call records of every experiment, counterfactual data, recorded LLM responses (51k files, 109 MB zipped) | data archive `tca_eswa_v3_data.zip`, attached to the GitHub release [`eswa-v3`](https://github.com/ya-yu-zhang/Runtime-Semantic-Guidance-for-Adaptive-Evolutionary-Optimization-in-Applications/releases/tag/eswa-v3) of this repository (SHA-256 in the release notes); unzip into `results/tca/` |
 
 With the archive unpacked, the tables, figures and both PDFs are regenerated without any API call:
 
