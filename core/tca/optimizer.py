@@ -74,6 +74,15 @@ class TCAConfig:
     gate_ask_rate: float = 0.5
     gate_pool: bool = False            # decide ask / trust from the run's mean predictions so far (less myopic)         # call probability per candidate point for gate_ask = random
     gate_trust: Union[str, float] = "model"   # model | fixed lambda   (ablation of "how much to trust")
+    # online check on top of the gate: EXP4-style weights over two experts, the policy pi and the
+    # gate's mixture g = (1-lambda) pi + lambda q, learned from the run's own rewards.  The gate's
+    # decision is the prior (initial weight of g); the online weight w_g scales lambda and the
+    # gate stops asking once w_g < gate_online_min.
+    gate_online: bool = False
+    gate_online_prior: float = 0.9     # initial weight of the gate's mixture
+    gate_online_eta: float = 0.3       # learning rate of the importance-weighted update
+    gate_online_gamma: float = 0.1     # uniform exploration while advice is in force
+    gate_online_min: float = 0.1       # stop asking below this weight
     seed: int = 0
     executor: Dict = field(default_factory=dict)
 
@@ -248,6 +257,14 @@ class TCAOptimizer:
         recent_gains: List[float] = []
         gate_k, gate_lam = 0, 0.0
         gate_hist = dict(V=[], A=[], M=[])   # per-run predictions (gate_pool)
+        p0 = min(max(cfg.gate_online_prior, 1e-6), 1 - 1e-6)
+        onl_logw = np.log(np.array([1.0 - p0, p0]))   # [policy, gate mixture]
+        onl_last = None
+        onl_trace: List[float] = []
+
+        def onl_wg() -> float:
+            w = np.exp(onl_logw - onl_logw.max())
+            return float(w[1] / w.sum())
 
         while self._budget_left() > 0:
             progress = c.n_evals / cfg.max_fes
@@ -285,6 +302,9 @@ class TCAOptimizer:
                         ask_now = float(np.mean(gate_hist["V"])) > self.gate.threshold
                     else:
                         ask_now = gate_value > self.gate.threshold
+                    online_veto = cfg.gate_online and ask_now and onl_wg() < cfg.gate_online_min
+                    if online_veto:                        # the run's own rewards contradict the gate
+                        ask_now = False
                     if ask_now:
                         asked = called = True
                         query.calls += 1
@@ -315,7 +335,7 @@ class TCAOptimizer:
                             if gate_lam > 0:
                                 q_raw, t_q = q_new, t
                     else:
-                        reason = 'gate_skip'
+                        reason = 'online_veto' if online_veto else 'gate_skip'
                 gate_lambda = gate_lam
             elif self.advisor is not None and query.decide(t, card, fusion.trust, self.rng, progress):
                 asked = True
@@ -357,9 +377,16 @@ class TCAOptimizer:
                 q = age * ((1 - cfg.eps) * q_raw + cfg.eps * u) + (1 - age) * u
             else:
                 q = u
+            onl_last = None
             if gate_lambda is not None:
                 p = (1 - gate_lambda) * pi + gate_lambda * q if q_raw is not None else np.asarray(pi, float)
                 p = p / p.sum()
+                if cfg.gate_online and q_raw is not None and gate_lambda > 0:
+                    g, pi_a = p, np.asarray(pi, float)
+                    wg = onl_wg()
+                    p = (1 - cfg.gate_online_gamma) * ((1 - wg) * pi_a + wg * g) + cfg.gate_online_gamma * u
+                    p = p / p.sum()
+                    onl_last = (pi_a, g, p)
             else:
                 p = fusion.distribution(pi, q, q_raw, awake=q_raw is not None)
             a = int(self.rng.choice(self.K, p=p))
@@ -374,6 +401,13 @@ class TCAOptimizer:
             best_after = float(c.best_fitness)
             reward = online_reward(best_before, best_after, recent_gains, cfg.reward_window)
             fusion.update(a, reward)
+            if onl_last is not None:   # importance-weighted EXP4 update of [policy, gate mixture]
+                pi_a, g, p_used = onl_last
+                r_hat = float(np.clip(reward, 0.0, 1.0)) / max(float(p_used[a]), 1e-12)
+                onl_logw = onl_logw + cfg.gate_online_eta * np.array([pi_a[a], g[a]]) * r_hat
+                onl_logw -= onl_logw.max()
+            if cfg.gate_online:
+                onl_trace.append(onl_wg())
             self.policy.adapt(a, reward)
             advice_active = q_raw is not None and t_q is not None and t - t_q <= memory.follow_window
             memory.record_reward(t, reward, advice_active)
@@ -388,7 +422,9 @@ class TCAOptimizer:
 
             decisions.append(dict(
                 t=t, fe=int(c.n_evals), fe_used=int(c.n_evals - fe_before), best=float(c.best_fitness),
-                action=name, p_action=float(p[a]), trust=float(gate_lambda if gate_lambda is not None else fusion.trust), reward=float(reward),
+                action=name, p_action=float(p[a]),
+                trust=float((gate_lambda * (onl_wg() if cfg.gate_online else 1.0)) if gate_lambda is not None
+                            else fusion.trust), reward=float(reward),
                 asked=asked, called=called, accepted=accepted, memory_hit=mem_hit, label=label,
                 reason=reason, mu=float(getattr(query, "mu", 0.0)), g=float(getattr(query, "last_g", 0.0)),
                 entropy=float(H), pop=int(c.N)))
@@ -414,5 +450,6 @@ class TCAOptimizer:
                 latency=sum(r.get("latency") or 0.0 for r in calls)),
             llm_calls=calls,
             trust_final=float(fusion.trust),
+            gate_online_trace=onl_trace,
             config=asdict(cfg),
         )

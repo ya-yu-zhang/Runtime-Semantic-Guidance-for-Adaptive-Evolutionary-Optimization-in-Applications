@@ -70,12 +70,19 @@ def load_runs(dirs, keep_conv=False):
 
 
 def calls_per_run(dirs):
+    """LLM calls per valid run (runs cut off by the API, status llm_error, are left out)."""
     calls, runs = defaultdict(int), defaultdict(int)
     for d in dirs:
-        for line in open(R / d / "llm_calls.jsonl", encoding="utf-8"):
-            calls[json.loads(line)["arm"]] += 1
+        valid = set()
         for line in open(R / d / "runs.jsonl", encoding="utf-8"):
-            runs[json.loads(line)["arm"]] += 1
+            r = json.loads(line)
+            if r.get("status") == "ok":
+                runs[r["arm"]] += 1
+                valid.add((r["arm"], r["problem"], r["seed"]))
+        for line in open(R / d / "llm_calls.jsonl", encoding="utf-8"):
+            c = json.loads(line)
+            if (c["arm"], c["problem"], c["seed"]) in valid:
+                calls[c["arm"]] += 1
     return {a: calls[a] / runs[a] for a in runs}
 
 

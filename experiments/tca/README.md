@@ -1,7 +1,41 @@
-# TCA experiments (v2 manuscript)
+# TCA experiments (v3 manuscript)
 
-Code for the experiments of *When to Ask and How Much to Trust* (paper/eswa_v2).
-The method lives in `core/tca/`; this folder holds problems, runner, training and analysis.
+Code for the experiments of *When Is Large Language Model Advice Worth Asking For? Counterfactually
+Learned Gating of Runtime Advice for Evolutionary Optimization in UAV and WSN Applications*
+(manuscript sources in `paper/eswa_v2/`). The method lives in `core/tca/`; this folder holds problems,
+runner, counterfactual labelling, gate fitting and analysis.
+
+## Reproducing the v3 manuscript
+
+Release tag: `eswa-v3`. What is where:
+
+| Item | Location |
+|---|---|
+| code, configs (`configs/v2_*.yaml`), prompts, tests | this repository |
+| frozen policy, frozen gate (`gate.pkl`, SHA-256 in `FROZEN_SHA256.txt`), development pool, analysis outputs | `results/tca/{policy,gate_v2,dev_pool,v2_analysis}/` (in git) |
+| per-run and per-call records of every experiment, counterfactual data, recorded LLM responses (49k files, 84 MB zipped) | data archive `tca_eswa_v3_data.zip` (Zenodo, DOI in the paper); unzip into `results/tca/` |
+
+With the archive unpacked, the tables, figures and both PDFs are regenerated without any API call:
+
+```bash
+# statistics behind Tables E1-E6 (results/tca/v2_analysis/*.json)
+python -m experiments.tca.analyze_gate_validation results/tca/v2_e1_main --arms gated,rl_only,always_follow,fixed_mix,tca_exp4,jso,cmaes,lshade_rsp,madde --out results/tca/v2_analysis/e1.json
+python -m experiments.tca.analyze_gate_validation results/tca/v2_e1_main,results/tca/v2_e2_gate_ablation --arms gated,rl_only,ask_always,ask_random,trust_follow,trust_mix,per_segment,gated_rule --out results/tca/v2_analysis/e2.json
+#   (e3-e6 analogously; the exact arms are listed in paper/eswa_v2/build_v3.py, function rq3_6)
+python -m experiments.tca.make_figures                 # paper/eswa_v2/figs/*.pdf
+python paper/eswa_v2/build_v3.py                       # anonymized manuscript .tex
+python paper/eswa_v2/build_sm_v3.py                    # supplementary material .tex
+python paper/eswa_v2/make_submission.py --out <dir>    # upload package (compiles with pdflatex)
+```
+
+Re-running an experiment from its config replays the recorded responses:
+`python -m experiments.tca.run --config experiments/tca/configs/v2_e1_main.yaml --llm-mode replay`.
+The full pipeline that produced the records, in order: `dev_pool` (hardness-stratified development
+instances) -> `counterfactual --problems gate_train_v2_apps|gate_holdout_v2_apps` (labels on training
+and development instances only) -> `fit_gate --train ... --holdout ... --out results/tca/gate_v2` ->
+validation on held-out development instances (`configs/v2_gate_validation_pool.yaml`) -> E1-E6 on the
+test set (`configs/v2_e*.yaml`). The test instances (`core_v2`) were never used for fitting or selection.
+`python -m experiments.tca.make_release` rebuilds the data archive with a SHA-256 manifest.
 
 | File | Purpose |
 |---|---|

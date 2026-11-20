@@ -404,3 +404,33 @@ def test_gate_ablation_switches(tmp_path):
     lams = {d["trust"] for d in out["decision_log"]}
     assert lams <= {0.0, 0.5} and 0.5 in lams
     assert mk(gate_ask="random", gate_ask_rate=0.0)["advisor"]["queries"] == 0
+
+
+def test_gate_online_check(tmp_path):
+    """gate_online: off reproduces the gate; on keeps a weight trace, scales lambda and can veto asking."""
+    from sklearn.dummy import DummyRegressor
+    from core.tca.gate import AdviceGate
+    from experiments.tca.problems import make_problem
+    P = make_problem("uav:small:dev1")
+    g = AdviceGate(threshold=-1.0)                      # always ask, always follow
+    X = np.zeros((2, 40))
+    g.mV = DummyRegressor(strategy="constant", constant=1.0).fit(X, [1, 1])
+    g.mA = DummyRegressor(strategy="constant", constant=1.0).fit(X, [1, 1])
+    g.mM = DummyRegressor(strategy="constant", constant=0.0).fit(X, [0, 0])
+    path = tmp_path / "gate.pkl"
+    g.save(path)
+    mk = lambda **kw: TCAOptimizer(P.objective, P.dim, P.bounds,
+                                   TCAConfig(max_fes=8000, pop_size=20, seed=0, advisor="llm", budget=5,
+                                             gate_path=str(path), **kw),
+                                   domain=P.domain, problem_text=P.problem_text,
+                                   llm_client=LLMClient("mock", mode="mock", cache_dir=None)).optimize()
+    off = mk()
+    assert off["gate_online_trace"] == []
+    on = mk(gate_online=True, gate_online_prior=0.9)
+    tr = on["gate_online_trace"]
+    assert tr and all(0.0 < w < 1.0 for w in tr)
+    assert max(d["trust"] for d in on["decision_log"]) <= 1.0
+    # a weight floor above the prior vetoes every call
+    veto = mk(gate_online=True, gate_online_prior=0.5, gate_online_min=0.6)
+    assert veto["advisor"]["queries"] == 0
+    assert any(d["reason"] == "online_veto" for d in veto["decision_log"])

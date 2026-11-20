@@ -1,0 +1,357 @@
+%% Manuscript for Expert Systems with Applications (anonymized version for double-anonymized review).
+%% Assembled from v3_body_template.tex by build_v3.py; all result numbers are generated from the
+%% per-run and counterfactual records.
+
+{{PRE}}
+
+\shorttitle{When is LLM advice worth asking for in evolutionary optimization?}
+\shortauthors{}
+\title[mode = title]{When Is Large Language Model Advice Worth Asking For? Counterfactually Learned Gating of Runtime Advice for Evolutionary Optimization in UAV and WSN Applications}
+
+
+\begin{abstract}
+Large language models (LLMs) are increasingly consulted inside evolutionary optimizers, but whether their runtime advice helps is usually inferred from final results. We measure it directly: optimizer states reached by a learned macro-strategy controller are cloned and continued with and without the advice under common random numbers. For a low-cost LLM, following the advice makes the next segment significantly worse than the learned policy in 44\% of the states on black-box functions and better in only 3\%. On UAV task-assignment instances, where the advisor reads a problem description, a solution summary and named domain operators, it is better in 38\% and worse in 2\%; on sensor-network deployment the effect is small. The value of advice is thus context dependent and predictable from decision-time features. A gate learned from these counterfactual labels decides whether a call is worth its price and how much weight the advice receives, pooling its predictions within a run. On a test set fixed in advance (CEC~2022 functions and new UAV and WSN instances), the gated optimizer avoids the black-box losses of every advice-following design, improves on the learned policy in both application domains, and uses about 30\% fewer LLM calls than periodic advice. Ablations show that the two gate decisions are redundant safeguards and that pooling within a run matters; an online check of realized rewards removes most of the damage of adversarial advice without losing the gain from honest advice, but the benefit does not transfer to a second LLM.
+\end{abstract}
+
+%% Highlights are submitted as a separate file (ESWA guide for authors).
+
+\begin{keywords}
+large language model \sep evolutionary optimization \sep dynamic algorithm configuration \sep counterfactual evaluation \sep UAV task assignment \sep sensor network deployment
+\end{keywords}
+
+\maketitle
+
+%% ============================================================================
+\section{Introduction}
+\label{sec:introduction}
+%% ============================================================================
+
+Adaptive parameter and strategy control is a long-standing lever for improving evolutionary algorithms (EAs). Success-history adaptation in JADE~\cite{zhang2009jade}, SHADE/L-SHADE~\cite{tanabe2014improving} and jSO~\cite{brest2017jso}, and multi-strategy designs such as MadDE~\cite{biswas2021improving}, adapt control parameters from numerical feedback. Learned dynamic algorithm configuration (DAC)~\cite{biedenkapp2020dac} trains reinforcement-learning (RL) policies that map search-state features to configuration decisions~\cite{sun2021lde,reijnen2022deep,guo2024rldas,ma2024gleet,guo2025reinforcement}. Such controllers are fast and cheap at run time, but their numerical state carries no information about what the problem means.
+
+Large language models can supply exactly that information. They have been used to generate heuristics offline~\cite{romera2024funsearch,liu2024eoh,ye2024reevo,van2024llamea}, to act as optimizers~\cite{yang2024opro,liu2024lmea}, and to select operators or parameters during a run~\cite{zhong2025llmoa}. In the last setting the LLM's recommendation is usually executed, and its benefit is argued from end-of-run comparisons. Such comparisons confound the advice with everything else that differs between the arms, and they cannot say \emph{in which search states} the advice helped. LLM advice is moreover priced, in latency and money, and unreliable~\cite{huang2025hallucination}. Whether an optimizer should ask, and how much it should trust the answer, are therefore empirical questions that deserve a direct measurement.
+
+This paper measures the value of runtime LLM advice counterfactually and turns the measurement into a controller. At states reached by a learned macro-strategy policy, the optimizer is cloned, and the same search segment is continued under the policy, under the advice and under a mixture, with common random numbers. The resulting per-state advice values are heterogeneous treatment effects in the sense of causal machine learning~\cite{kunzel2019metalearners}, and they turn out to be strongly structured: the advice of a low-cost LLM is harmful on anonymous black-box functions, clearly useful on UAV task-assignment instances whose description, solution summary and domain operators the LLM can read, and nearly neutral on sensor-network deployment. Rather than hand-coding when to ask and how much to trust, we learn both decisions from this counterfactual data.
+
+In the method, a self-adaptive candidates cooperation and competition algorithm (SACCCA) derived from CCCA~\cite{cong2025novel} executes the search, a learned macro-strategy policy is the default controller, and the LLM is an optional, priced advisor behind a learned gate. The contributions are as follows.
+
+\textbf{C1 (Counterfactual value of runtime advice).} A cloning protocol with common random numbers measures, state by state, how much following or mixing in LLM advice changes the next search segment relative to the learned policy alone. Applied to black-box functions and two application domains, it shows that the value of advice depends on the semantic context available to the advisor and is predictable from decision-time features.
+
+\textbf{C2 (Learned advice gate).} A pre-call value model decides whether a call is worth its price, and two post-advice models decide whether the advice is followed, mixed or discarded. Both are trained only on counterfactual data from training and development instances, with out-of-fold targets, and both pool the predictions of the current run, which proved necessary to turn segment-level gains into final-quality gains. The gate replaces hand-designed query rules and online trust learning.
+
+\textbf{C3 (Grounded advice interface for applications).} An evidence card of landscape and search-dynamics features, a problem card, a domain summary of the current best solution and a library of named domain operators give the LLM the semantic context that a numerical controller lacks; a verifier rejects diagnoses inconsistent with the evidence.
+
+\textbf{C4 (Evaluation protocol).} Development instances are drawn from the application generators and stratified by hardness; the test set is fixed before any test run, and an earlier test pilot that motivated the stratification is reported in full. The study includes matched controls for both gate decisions, a semantic-context ablation, adversarial advice, sensitivity to the call budget and threshold, and a second LLM that the gate was not trained on.
+
+The study answers six research questions: \textbf{RQ1} Where does runtime LLM advice have value? \textbf{RQ2} Does the gated optimizer turn this value into better final solutions, and how does it compare with strong baselines? \textbf{RQ3} Which gate decisions are responsible? \textbf{RQ4} Does the semantic context matter? \textbf{RQ5} What happens when the advice is wrong? \textbf{RQ6} How sensitive is the gate to its budget and threshold, and does it transfer to another LLM?
+
+Section~\ref{sec:related_work} reviews related work, Section~\ref{sec:formulation} formalizes the problem, Section~\ref{sec:method} describes the method, Section~\ref{sec:setup} the experimental design, Section~\ref{sec:results} the results, and Section~\ref{sec:conclusions} concludes.
+
+%% ============================================================================
+\section{Related Work}
+\label{sec:related_work}
+%% ============================================================================
+
+{{RW}}
+
+\subsection{Counterfactual evaluation and learned selection}
+
+Algorithm selection maps problem features to the algorithm expected to perform best~\cite{rice1976algorithm,kerschke2019automated}. Off-policy evaluation estimates the value of a decision rule from logged decisions~\cite{dudik2011doubly}, and meta-learners estimate heterogeneous treatment effects from features~\cite{kunzel2019metalearners}. An optimizer can do better than logged data: its state can be copied, so the outcome of an alternative decision can be observed rather than estimated. We use such clones with common random numbers to label each advice with its realized effect, and learn the gate from these labels with gradient boosting~\cite{friedman2001greedy}.
+
+\subsection{Positioning}
+
+Table~\ref{tab:positioning} contrasts the present work with representative approaches.
+
+\begin{table*}[!t]
+\centering
+\small
+\caption{Positioning against representative LLM-based and learned optimizers, checked against the cited papers. Offline: the LLM designs an algorithm or heuristic that is then deployed without LLM calls. Per candidate: the LLM proposes solutions. In-loop: the LLM steers a conventional optimizer during the run. \checkmark: present; --: absent.}
+\label{tab:positioning}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccl}
+\toprule
+\textbf{Method} & \textbf{LLM role} & \textbf{Learned controller} & \textbf{Advice value measured / learned ask--trust} & \textbf{Evidence-checked advice} & \textbf{Evaluated on} \\
+\midrule
+FunSearch~\cite{romera2024funsearch} & offline (program search) & -- & -- & -- & cap set, online bin packing \\
+EoH~\cite{liu2024eoh}, ReEvo~\cite{ye2024reevo} & offline (heuristic design) & -- & -- & -- & TSP, bin packing, scheduling, routing \\
+LLaMEA~\cite{van2024llamea} & offline (metaheuristic design) & -- & -- & -- & BBOB \\
+OPRO~\cite{yang2024opro}, LMEA~\cite{liu2024lmea} & per candidate & -- & -- & -- & linear regression, TSP, prompts \\
+LLMOA~\cite{zhong2025llmoa} & in-loop (operator sequences) & -- & -- & -- & CEC~2014/2020/2022, engineering design \\
+LDE~\cite{sun2021lde}, RL-DAS~\cite{guo2024rldas}, GLEET~\cite{ma2024gleet} & none & \checkmark & -- & -- & CEC benchmarks \\
+\textbf{Gated optimizer (ours)} & in-loop (macro-strategy advice) & \checkmark & \checkmark & \checkmark & CEC~2022, UAV, WSN \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+%% ============================================================================
+\section{Problem Formulation}
+\label{sec:formulation}
+%% ============================================================================
+
+We consider minimization of $f:\Omega\subset\mathbb{R}^D\to\mathbb{R}$ under a budget of $F_{\max}$ function evaluations (FEs). Every $\Delta$ executor iterations a controller selects a macro-strategy
+\[
+a_t\in\Acal=\Acal_{\mathrm{gen}}\cup\Acal_{\mathrm{dom}},\qquad \Acal_{\mathrm{gen}}=\{\textsc{explore},\ \textsc{exploit},\ \textsc{diversify},\ \textsc{intensify},\ \textsc{restart}\},
+\]
+which fixes the executor's operator mix for the next decision interval. $\Acal_{\mathrm{dom}}$ is empty for benchmark functions and contains named domain operators for applications (Section~\ref{sec:grounding}).
+
+\textbf{Default controller.} A learned policy $\pi_\theta(\cdot\mid s_t)$ maps the numerical state $s_t$ to a distribution over $\Acal$.
+
+\textbf{Advice.} At up to $B$ candidate points per run, placed at the FE-progress mid-points $(k+1/2)/B$, $k=0,\dots,B-1$, the controller may pay for one LLM call, which returns an advice distribution $q\in\Delta(\Acal)$. Until the next candidate point the controller samples from
+\begin{equation}
+p_t=(1-\lambda)\,\pi_\theta(\cdot\mid s_t)+\lambda\,q,\qquad \lambda\in\{0,1/2,1\}.
+\label{eq:mix}
+\end{equation}
+
+\begin{definition}[Value of advice]
+Let $x$ be the optimizer state at a candidate point and $\Delta_\lambda(x)$ the number of decades by which the gap to a known lower bound shrinks over the next $H$ decisions when sampling from~\eqref{eq:mix}. The value of advice is $v_\lambda(x)=\mathbb{E}[\Delta_\lambda(x)-\Delta_0(x)]$, where the expectation is over the optimizer's randomness, coupled across $\lambda$ by common random numbers.
+\end{definition}
+
+The gate has to answer two questions with information available at decision time: \emph{ask}, i.e.\ whether $\max_\lambda v_\lambda$ is expected to exceed the price of a call before the advice is seen, and \emph{trust}, i.e.\ which $\lambda$ to use once $q$ is known.
+
+%% ============================================================================
+\section{Method}
+\label{sec:method}
+%% ============================================================================
+
+\subsection{Overview}
+
+Fig.~\ref{fig:overview} shows the decision loop. At every decision the learned policy proposes $\pi_\theta(\cdot\mid s_t)$. At a candidate point the gate computes pre-call features and asks the LLM only if the pooled predicted value of asking exceeds a threshold $c$. A returned diagnosis is checked by the verifier; accepted advice is scored by the post-advice models, which choose $\lambda$. The mixture~\eqref{eq:mix} is used until the next candidate point, where the advice expires. Algorithm~\ref{alg:gate} gives the pseudocode.
+
+\begin{figure*}[pos=t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_overview.pdf}
+\caption{Overview. (a) Offline: on training functions and development instances, the optimizer state at each candidate point is cloned and continued under the learned policy (P), the advice (A) and their mixture (M) with common random numbers; the paired differences label the advice, and the gate models are fitted to these labels. (b) Online: at a candidate point the frozen gate decides from the run-pooled value prediction whether to call the LLM; accepted advice is weighted by $\lambda$ chosen from the pooled post-advice predictions, and the mixture is used until the next candidate point.}
+\label{fig:overview}
+\end{figure*}
+
+\subsection{Executor and learned policy}
+
+{{EXEC}}
+
+\subsection{Advice interface}
+\label{sec:grounding}
+
+{{GROUND}}
+
+\subsection{Counterfactual labeling}
+\label{sec:counterfactual}
+
+Counterfactual data are collected only on training functions and development instances of the applications (Section~\ref{sec:setup}). In a run controlled by the learned policy alone, the advisor is queried at each of the $B=10$ candidate points. If the advice passes the verifier, the complete optimizer state (population, archive, success-history memories, policy bias, random-number generators) is copied, and the next $H=6$ decisions are executed in three branches: P samples from $\pi_\theta$, A from the smoothed advice $q$, and M from $(\pi_\theta+q)/2$. Each branch is repeated $R=4$ times; repetition $r$ uses the same random seeds in all three branches. The outcome of a branch is the decrease of $\log_{10}$ of the gap to a lower bound of the objective (zero for training functions and UAV, the coverage-term bound for WSN). For each state $x$ this gives the labels $\hat v_1(x)=\bar\Delta_A-\bar\Delta_P$ and $\hat v_{1/2}(x)=\bar\Delta_M-\bar\Delta_P$. The original, policy-only run then continues, so that the labeled states follow the distribution that the policy induces.
+
+\subsection{Learned advice gate}
+\label{sec:gate}
+
+\textbf{Features.} Pre-call features $x^{\mathrm{pre}}$ comprise the numerical evidence card, the entropy and maximum of $\pi_\theta$, the probability mass that $\pi_\theta$ puts on domain operators, the problem type (black-box, UAV, WSN) and, for applications, a numerical summary of the current best solution (UAV: fraction of vehicles over the range limit, total and maximum overrun, makespan, load imbalance, late critical tasks and latency, each relative to the range; WSN: area coverage relative to its upper bound, high-risk coverage, disconnected and too-close nodes). Post-advice features $x^{\mathrm{post}}$ add the advice: its entropy and maximum, the total-variation distance to $\pi_\theta$, the policy's probability of the advised top action, whether the two agree on the top action, and a one-hot code of the advised top action (five generic strategies or ``domain operator'').
+
+\textbf{Trust models.} Two gradient-boosting regressors~\cite{friedman2001greedy} predict $\hat v_1$ and $\hat v_{1/2}$ from $x^{\mathrm{post}}$. Given predictions $(m_1,m_{1/2})$ the trust is $\lambda=\arg\max_{\lambda\in\{0,1/2,1\}}\{0,m_{1/2},m_1\}$.
+
+\textbf{Ask model.} The target of the value model $V(x^{\mathrm{pre}})$ is the value that asking would have realized: the label of the branch chosen by \emph{out-of-fold} trust predictions (grouped by instance), and zero when the advice is rejected by the verifier. Out-of-fold targets prevent the ask model from learning the in-sample optimism of the trust models.
+
+\textbf{Pooling.} Segment-level decisions proved myopic in validation: switching $\lambda$ from segment to segment forfeited the cumulative benefit of consistent advice (Section~\ref{sec:results}). The gate therefore pools within a run: at candidate point $k$ it asks if $\frac1k\sum_{i\le k}V(x^{\mathrm{pre}}_i)>c$, and it sets $\lambda$ from the run means of $m_1$ and $m_{1/2}$ over all accepted advice so far. The per-segment gate is retained as an ablation.
+
+\textbf{Online check (extension).} The gate is fitted offline on honest advice of one LLM and cannot notice, within a run, that the advice it follows is harmful. As an extension we place an online check on top of it. Two experts, the policy $\pi_\theta$ and the gate's mixture $g_t=(1-\lambda)\pi_\theta+\lambda q$, receive weights $(1-w_t,\,w_t)$ with prior $w_0=0.9$, so that the gate's decision is the starting point. While advice is in force, actions are sampled from $(1-\gamma)\big((1-w_t)\pi_\theta+w_t g_t\big)+\gamma u$ with $\gamma=0.1$ and $u$ uniform, and after each decision the log-weights are increased by $\eta\,\xi(a_t)\,r_t/p(a_t)$ for each expert $\xi\in\{\pi_\theta,g_t\}$, the importance-weighted reward update of EXP4~\cite{auer2002exp3}. The gate stops asking once $w_t<0.1$. The learning rate $\eta=1$ was chosen from $\{0.1,0.3,1,3\}$ on held-out development instances with an offline advisor and simulated corruption, without any test-set run; it is the value that kept most of the gain from honest advice while removing the significant loss under corrupted advice.
+
+\begin{algorithm}[!t]
+\caption{Gated LLM advice (one run)}
+\label{alg:gate}
+\begin{algorithmic}[1]
+\Require budget $F_{\max}$, candidate points $B$, threshold $c$, policy $\pi_\theta$, gate models $V$, $\hat v_1$, $\hat v_{1/2}$, LLM advisor
+\State initialize population; $k\gets0$; $\lambda\gets0$; histories $\mathcal{V},\mathcal{A},\mathcal{M}\gets\emptyset$
+\For{$t=1,2,\dots$ while FEs $<F_{\max}$}
+  \State compute $s_t$, evidence card $e_t$, solution summary \Comment{no extra FEs}
+  \If{$k<B$ and FE progress $\ge(k+1/2)/B$}
+    \State $k\gets k+1$; $\lambda\gets0$ \Comment{previous advice expires}
+    \State append $V(x^{\mathrm{pre}}_t)$ to $\mathcal{V}$
+    \If{$\operatorname{mean}(\mathcal{V})>c$}
+      \State call LLM; \textbf{if} verifier accepts advice $q$ \textbf{then}
+      \State \hspace{1em} append $\hat v_1(x^{\mathrm{post}}_t)$ to $\mathcal{A}$ and $\hat v_{1/2}(x^{\mathrm{post}}_t)$ to $\mathcal{M}$
+      \State \hspace{1em} $\lambda\gets\arg\max\{0,\ \operatorname{mean}(\mathcal{M}),\ \operatorname{mean}(\mathcal{A})\}$ over $\{0,1/2,1\}$
+    \EndIf
+  \EndIf
+  \State sample $a_t\sim(1-\lambda)\pi_\theta(\cdot\mid s_t)+\lambda q$; run executor for $\Delta$ iterations
+\EndFor
+\State \Return best solution found
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Computational cost}
+
+The gate adds three gradient-boosting predictions per candidate point, negligible against the executor. The evidence card costs $O(N^2D)$ per decision. Counterfactual labeling costs $3R$ segment continuations per labeled state and is performed once, offline, on training and development instances; LLM calls are not counted as FEs and are reported separately.
+
+%% ============================================================================
+\section{Experimental Design}
+\label{sec:setup}
+%% ============================================================================
+
+Table~\ref{tab:rq_map} maps research questions to experiments. All statistics, tables and figures are generated by scripts from released per-run records.
+
+\begin{table*}[!t]
+\centering
+\small
+\caption{Research questions and experiments. Test set: CEC~2022 $F_2$, $F_4$, $F_6$, $F_8$, $F_{11}$, $F_{12}$ at $D=20$ and three new instances each of UAV and WSN at medium and large scale (18 problems), fixed before any test run. LLM calls are upper bounds before response memoization.}
+\label{tab:rq_map}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllr}
+\toprule
+\textbf{RQ} & \textbf{Experiment} & \textbf{Problems} & \textbf{Runs per arm} & \textbf{Arms} \\
+\midrule
+RQ1 value of advice & counterfactual labeling & training functions, development instances & 2 per instance & P / A / M \\
+RQ2 final quality & E1: main comparison & test set & 20 & 9 \\
+RQ3 gate decisions & E2: ask / trust / pooling ablations, rule advisor & test set & 20 & 6 \\
+RQ4 semantic context & E3: anonymized advisor input & test applications & 10 & 1 (+E1) \\
+RQ5 wrong advice & E4: adversarial corruption; online check & test set & 10 & 5 + 3 \\
+RQ6 sensitivity, transfer & E5: $B$, $c$, $200{,}000$ FEs; E6: second LLM & test set & 10--20 & 6 + 2 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Problem sets and data splits}
+
+\textbf{Training functions.} The learned policy is trained with PPO~\cite{schulman2017proximal} on shifted and rotated instances of eight classical functions (Sphere, Ellipsoid, Rosenbrock, Rastrigin, Schwefel, Griewank, Ackley, Weierstrass) at $D\in\{10,20\}$. Counterfactual data for the black-box part of the gate come from other instances of the same functions; a further set of $D=20$ instances is held out for validation.
+
+\textbf{Applications.} Multi-UAV cooperative task assignment and forest-fire WSN deployment. The UAV problem uses an instance generator and solution encoding from earlier work with a corrected objective (in the uncorrected version every solution violated the range limit and the priority and coverage terms were constant): the base is at the center, the range is $1.2$ times the longest route of an angular-sweep heuristic, and the cost is $0.35$ total distance $+\,0.25$ makespan $+\,0.40$ priority-weighted arrival distance (weights 1, 2, 4, 8) $+\,10$ total overrun, each divided by the range. WSN instances differ in the location and size of two high-risk zones and in the sampling seed.
+
+\textbf{Development instances, stratified by hardness.} From each application generator and scale (medium, large), 30 development instances are drawn and ranked by the final quality of the learned policy alone (one run, no LLM). Twelve instances at evenly spaced hardness quantiles are selected; every fourth by rank is held out for validation, the rest provide counterfactual training data (36 training and 12 held-out instances in total).
+
+\textbf{Test set and test pilot.} A first gate, trained on four medium and two large development instances per application, was validated on held-out development instances and then piloted once on the original test instances (five seeds). It matched the learned policy on CEC~2022 and beat all advice-following arms there, but showed no gain on the test applications. A diagnosis without tuning showed that the test UAV instance lay in the sparsely covered tail of the training features (relative overrun median $0.37$ against $0.105$). This motivated the hardness-stratified development set. Because the decision was informed by the original test instances, the final test set consists of new application instances drawn from the same generators with seeds fixed before any further run, together with the same CEC~2022 functions, on which the gate was never tuned. The pilot is reported in Appendix~\ref{app:pilot}.
+
+\textbf{Model selection on development data only.} The gate's hyperparameters were fixed in advance (gradient boosting with 300 trees of depth 3, learning rate $0.03$, threshold $c=0$, $B=10$). The only choice made on development results was between per-segment and pooled decisions (Section~\ref{sec:results}); it was made on held-out development instances before the test runs, and the frozen gate file is identified by its SHA-256 hash in the released records.
+
+\subsection{Budgets, advisor and accounting}
+
+All experiments use $50{,}000$ FEs, $N=100$ and $\Delta=10$ (about 50 decisions per run); E5 repeats the gated method and the learned policy at $200{,}000$ FEs. The advisor is GLM-5.3-Flash, selected on the training functions by a rule fixed beforehand (the cheapest of four low-cost models with at least $95\%$ schema-valid responses and $80\%$ verifier acceptance)~\cite{openrouter2024}; it is used at temperature $0$ with low reasoning effort. gpt-oss-20b serves as the second advisor in E6; the gate is not retrained for it. Responses are memoized by the hash of the exact prompt, model and provider. LLM calls are not counted as FEs; calls, tokens, cost and latency are recorded per call.
+
+\subsection{Experiments}
+
+\textbf{E1 (RQ2).} The gated optimizer is compared with: the learned policy alone; always following periodic advice ($\lambda=1$ at every candidate point); a fixed mixture ($\lambda=1/2$); an EXP4 trust-learning design~\cite{auer2002exp3} with sleeping experts and a budget-paced query rule; and jSO~\cite{brest2017jso}, CMA-ES~\cite{nomura2025cma}, LSHADE-RSP~\cite{stanovov2018lshade} and MadDE~\cite{biswas2021improving} with default parameters.
+
+\textbf{E2 (RQ3).} With the gate otherwise unchanged: ask at every candidate point (trust still learned); ask at random with the gate's average call rate; always follow once asked ($\lambda=1$); always mix once asked ($\lambda=1/2$); per-segment instead of pooled decisions; and a rule-based advisor on the same evidence card behind the same gate.
+
+\textbf{E3 (RQ4).} On the test applications, the advisor receives an anonymized card: no problem card, no solution summary, and operators named \texttt{op1}, \texttt{op2}, \ldots; the gate's numerical features are unchanged.
+
+\textbf{E4 (RQ5).} A fraction $p\in\{0.5,1\}$ of accepted advice is replaced by advice that puts all mass on the action the LLM ranked last, for the gated optimizer, the always-follow arm and the EXP4 design.
+
+\textbf{E5, E6 (RQ6).} $B\in\{5,20\}$; $c\in\{-0.02,0.02\}$; $200{,}000$ FEs. Advice from gpt-oss-20b behind the unchanged gate, and with always-follow.
+
+\subsection{Statistical analysis}
+
+Runs are paired by problem and seed. Quality is $\log_{10}$ of the gap to the known optimum (CEC) or lower bound (applications), so that differences are in decades and comparable across problems. In the main tables, each comparison pools all (problem, seed) pairs of a problem family and reports wins/losses, the mean difference in decades and the paired Wilcoxon signed-rank test; Friedman mean ranks summarize all arms~\cite{demsar2006statistical}. Per-problem comparisons over the 20 seeds, with Holm correction across problems~\cite{holm1979simple} and the Vargha--Delaney $A_{12}$ effect size~\cite{vargha2000a12}, are given in the supplementary material (Tables S1--S2). Because the gains of advice are small relative to the run-to-run variation on a single instance, the per-problem tests are much less powerful than the pooled ones; in particular, no single problem shows a significant difference between the gated optimizer and the learned policy after Holm correction, whereas the pooled differences on UAV and WSN are significant. Runs in which the API refused the advisor's calls because the spending limit of the API key had been reached ran partly without advice; they are excluded together with their pairs (the seed counts in the table captions refer to valid runs). Isolated transient failures (timeouts, connection resets; 0.4\% of the calls of E1) are kept, because the optimizer treats them as unavailable advice. Segment-level gate evaluations use bootstrap 95\% confidence intervals over labeled states.
+
+%% ============================================================================
+\section{Results}
+\label{sec:results}
+%% ============================================================================
+
+\subsection{RQ1: Where does LLM advice have value?}
+
+Fig.~\ref{fig:cf} shows the full distributions: on black-box functions most of the mass of $\hat v_1$ lies below zero, on UAV instances most of it lies above zero, and on WSN instances it is concentrated near zero.
+
+\begin{figure*}[pos=t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_counterfactual.pdf}
+\caption{Counterfactual value of LLM advice per search segment, pooled over training/development and held-out states. Boxes: interquartile range and median; whiskers: 5th--95th percentiles; diamonds: mean with 95\% bootstrap CI. Note the different horizontal scales.}
+\label{fig:cf}
+\end{figure*}
+
+{{RQ1_TABLE}}
+
+\subsection{From segment gains to final quality: development validation}
+{{VALIDATION}}
+
+\subsection{RQ2: Final quality on the test set}
+Tables~\ref{tab:e1} and~\ref{tab:e1rank} report E1. Three findings stand out.
+
+\textbf{The gate keeps the learned policy's black-box behavior and adds the application benefit.} On CEC~2022 the gated optimizer is identical to the learned policy in almost all runs, because the pooled value of asking is not positive and accepted advice receives $\lambda=0$, whereas every arm that follows or mixes in advice is significantly worse. On the applications it improves on the learned policy (UAV and WSN), and it is the only advice-using arm that is not significantly worse than the learned policy on any family. It is significantly better than the EXP4 trust-learning design overall, and it uses about $30\%$ fewer LLM calls than periodic advice.
+
+\textbf{On the applications, following the advice is about as good as gating it.} On UAV and WSN, always-follow and the fixed mixture are statistically indistinguishable from the gate. The gate's advantage over them is that it obtains the same application performance without their black-box losses, i.e.\ without knowing in advance which kind of problem it faces.
+
+\textbf{The executor, not the gate, limits black-box competitiveness.} On CEC~2022, jSO, LSHADE-RSP and MadDE outperform all SACCCA-based arms; the gate cannot recover what the learned policy and executor lack, and the LLM advice does not either. On the applications, the SACCCA-based arms with domain operators beat jSO, MadDE and CMA-ES on every instance; LSHADE-RSP is the strongest baseline, better than the gate on medium UAV instances and worse on large UAV and on all WSN instances.
+
+{{E1}}
+
+Fig.~\ref{fig:vspolicy} summarizes the comparison with the learned policy for the four advice-using arms, and Fig.~\ref{fig:conv} shows representative convergence curves.
+
+\begin{figure*}[pos=t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_vs_policy.pdf}
+\caption{E1: mean paired improvement of the final $\log_{10}$ gap over the learned policy alone (positive: better than the policy), with 95\% bootstrap confidence intervals over (problem, seed) pairs. Only the gated optimizer is not significantly below the policy in any family.}
+\label{fig:vspolicy}
+\end{figure*}
+
+\begin{figure*}[pos=t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_convergence.pdf}
+\caption{Convergence on one representative problem per family (E1, 20 runs): median $\log_{10}$ gap with interquartile band. On the black-box function the gated optimizer coincides with the learned policy, and LSHADE-RSP converges further; on the UAV instance the gate ends lowest.}
+\label{fig:conv}
+\end{figure*}
+
+\subsection{RQ3: Which gate decisions matter?}
+Table~\ref{tab:e2} replaces one gate decision at a time. No replacement of the ask decision or of the trust decision alone is significantly worse than the full gate, and the reason is instructive: the two decisions are redundant safeguards. On black-box functions the pooled value of asking is rarely positive, so fixing the trust (follow or mix once asked) changes little; conversely, asking at every candidate point changes little because the trust models then set $\lambda=0$. On the applications the gate asks at almost every point and mostly follows, so all variants that end up following the advice behave alike. The ask model therefore matters mainly for cost: asking always costs $10$ calls per run against $6.9$ for the gate, with the same quality. Two replacements are significantly worse. Per-segment decisions without pooling lose to the full gate overall (106/79 pairs) and on UAV, confirming on the test set what the development instances showed. A rule-based advisor behind the same gate is worse than the gated LLM overall and on WSN and is indistinguishable from the learned policy (118/109, $p=0.54$), i.e.\ the application gains require the LLM's advice and are not produced by the gate's control logic.
+
+{{E2}}
+
+\subsection{RQ4: Does semantic context matter?}
+With anonymized advisor input (Table~\ref{tab:e3}), full input is significantly better on WSN ($p=0.013$); on UAV the mean difference has the same sign but is not significant. Together with the counterfactual results (RQ1), in which the same LLM is harmful on black-box functions and useful on applications, this supports the view that the value of the advice comes from the semantic context the advisor can read, although the test-set effect of removing it is modest.
+
+{{E3}}
+
+\subsection{RQ5: Behavior under wrong advice}
+Table~\ref{tab:e4} reveals the main weakness of an offline-learned gate. On black-box functions the gate is unaffected by corrupted advice, because it rarely asks. On the applications it asks and follows by design, and its trust models, trained on honest advice, do not recognize adversarial advice: with all advice corrupted ($p=1$) the gated optimizer is significantly worse than the learned policy on UAV and WSN. It is less harmed than always-follow, but the EXP4 design, which learns trust online from realized rewards, is the most robust arm under complete corruption. An online check of realized benefit, for example an EXP4-style trust update applied on top of the gate's prior $\lambda$, is a natural remedy that we leave to future work.
+
+{{E4}}
+
+The online check addresses this weakness (Table~\ref{tab:online}). Under fully corrupted advice it is significantly better than the gate without the check on both applications and reduces the loss relative to the learned policy from $0.25$ to $0.07$ decades on UAV and from $0.06$ to $0.02$ decades on WSN, while asking less often. It does not close the gap completely: it remains slightly but significantly below the learned policy, and EXP4 remains more robust on the applications, although EXP4 loses heavily on black-box functions. With honest advice the check costs nothing measurable: it is indistinguishable from the gate and still better than the learned policy. The check is an extension designed after E4 had been run; its learning rate was chosen on development instances only, and it was evaluated once on the test set.
+
+{{ONLINE}}
+
+\subsection{RQ6: Sensitivity and transfer to another LLM}
+More calls do not help: a larger budget ($B=20$) or a lower threshold ($c=-0.02$) does not change quality significantly (Table~\ref{tab:e5}, Fig.~\ref{fig:cost}). Halving the budget ($B=5$) does not change quality significantly either, but a higher threshold ($c=0.02$), which halves the calls by almost never asking on WSN, is significantly worse there. Within the tested range the call budget can thus be reduced, whereas the threshold should not be raised. At $200{,}000$ FEs the gate keeps its advantage over the learned policy. With advice from gpt-oss-20b, a model the gate was not trained on (Table~\ref{tab:e6}), the gate remains safe on black-box functions and is better overall than always following that model, but the application gains vanish: it is significantly worse than the gate with GLM-5.3-Flash on WSN and overall and indistinguishable from the learned policy; the second model's advice is less useful, and the gate, whose models describe GLM-5.3-Flash's advice, does not adapt to that. The online check does not change this (Table~\ref{tab:online}): it detects harmful advice, but it cannot create a benefit that the second model's advice does not provide. The gate therefore transfers as a safeguard but not as a source of benefit.
+
+{{E5}}
+
+\begin{figure*}[pos=t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_cost.pdf}
+\caption{Cost and benefit of advice: mean improvement of the final $\log_{10}$ gap over the learned policy against LLM calls per run, with 95\% confidence intervals of the paired differences. Each arm uses all its valid seeds (20; 10 for $B=20$ and, on the applications, for $B=5$), paired with the learned policy on the same problems and seeds. Open circles: gate variants (call budget $B$, threshold $c$, asking at every candidate point); filled circle: default gate. The baselines, which all make 10 calls, are drawn slightly to the right of $x=10$ for legibility.}
+\label{fig:cost}
+\end{figure*}
+
+{{E6}}
+
+\subsection{Limitations}
+The gate is learned offline for one advisor model and one executor. On its own it does not adapt online and does not recognize adversarial advice on the applications (RQ5); the online check removes most, but not all, of this damage, and EXP4 remains more robust under complete corruption. Neither the gate nor the check reproduces the benefit with a second LLM (RQ6). A change of executor or advisor requires new counterfactual data. Counterfactual labels describe short segments and are noisy; pooling within a run mitigates, but does not remove, their myopia. On CEC~2022 the SACCCA executor with its learned policy is not competitive with jSO, LSHADE-RSP and MadDE, and neither the gate nor the advice changes that. The application instances are synthetic, and the effect of advice on WSN deployment is small throughout. The test pilot on the original instances informed the design of the development set; we therefore replaced the application test instances, but the CEC~2022 functions were part of both test sets.
+
+%% ============================================================================
+\section{Conclusions}
+\label{sec:conclusions}
+%% ============================================================================
+
+This paper measured the value of runtime LLM advice in an evolutionary optimizer counterfactually, by cloning optimizer states and continuing them with and without the advice under common random numbers. The value turned out to be strongly context dependent: the advice of a low-cost LLM is harmful on anonymous black-box functions and useful on UAV task-assignment instances whose description, solution summary and domain operators it can read (RQ1). A gate learned from these labels, pooled within a run, avoided the black-box losses of every advice-following design while improving on the learned policy on both application domains of a test set fixed in advance, with about $30\%$ fewer calls than periodic advice (RQ2). Its ask and trust decisions act as redundant safeguards, so that the ask model mainly saves calls, whereas pooling the decisions within a run is necessary (RQ3); removing the semantic context from the advisor's input significantly reduced the result on WSN (RQ4). On its own the gate is not robust to adversarial advice on the applications; an online check that treats the gate's decision as a prior and corrects it from realized rewards removes most of this damage at no cost under honest advice (RQ5). No variant transfers the benefit to a second LLM, so that adapting the gate to a new advisor with few counterfactual labels is the main direction for future work (RQ6). The broader lesson is that the value of runtime LLM advice is a measurable, context-dependent quantity, and that measuring it counterfactually is both a diagnostic for LLM-in-the-loop optimizers and a training signal for deciding when the advice is worth its price.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data availability}
+The CEC~2022 suite is publicly available~\cite{cec2022spec}. The UAV and WSN instances are synthetic and are generated by the released code from fixed seeds. The source code, configurations and prompts, the frozen policy and gate models (the SHA-256 digest of the gate is given in the supplementary material), the counterfactual data, all per-run and per-call records including the recorded LLM responses, and the scripts that generate every table and figure are deposited in a public code repository and a data archive. The links are provided to the editor in the submission system and are withheld from this version for double-anonymized review. The recorded responses allow every reported run to be replayed without new LLM calls; new LLM-dependent runs require a user-supplied OpenRouter key.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work the authors used Claude (Anthropic) and Codex (OpenAI) to help write experiment and analysis code, to check the consistency between code and manuscript, and to edit the language of drafts. After using these tools, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article. Independently of manuscript preparation, the LLMs GLM-5.3-Flash and gpt-oss-20b are the object of study: they act as runtime advisors inside the optimizer (Section~\ref{sec:method}), and all their requests and responses are part of the released records.
+
+\begin{appendices}
+% ESWA: appendix floats and equations are numbered A.1, A.2, ..., B.1, ...
+\counterwithin{table}{section}\counterwithin{figure}{section}\counterwithin{equation}{section}
+\section{Test pilot on the original test instances}
+\label{app:pilot}
+{{PILOT}}
+
+\section{Advisor prompt and output schema}
+\label{app:prompt}
+{{PROMPT_APPX}}
+\end{appendices}
+
+\bibliographystyle{cas-model2-names}
+\bibliography{../eswa/references,references_v2_additions,references_v3_additions}
+
+\end{document}

@@ -1,0 +1,64 @@
+% Overview figure (TikZ), input by SLIM_SACCCA_ESWA_v3.tex
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=7mm, inner sep=2.5pt, fill=white},
+  data/.style={box, fill=black!6},
+  llm/.style={box, fill=blue!8},
+  gate/.style={box, fill=orange!14},
+  arr/.style={-{Stealth[length=1.6mm]}, semithick},
+  panel/.style={draw, dashed, rounded corners=4pt, inner sep=4pt}
+]
+% ---------------- (a) offline counterfactual labelling
+\node[data] (inst) {training functions\\development instances\\(hardness-stratified)};
+\node[box, below=4mm of inst] (run) {policy-only run\\$\pi_\theta$ + SACCCA};
+\node[llm, below=4mm of run] (ask) {query LLM at $B$\\candidate points};
+\node[box, below=4mm of ask] (clone) {clone state;\\$H$ decisions, $R$ CRN repeats};
+\node[box, below left=4mm and -9mm of clone, minimum width=7mm] (P) {P\\$\pi_\theta$};
+\node[box, below=4mm of clone, minimum width=7mm] (A) {A\\$q$};
+\node[box, below right=4mm and -9mm of clone, minimum width=7mm] (M) {M\\$\tfrac12(\pi_\theta{+}q)$};
+\node[data, below=4mm of A] (lab) {labels $\hat v_1=\bar\Delta_A-\bar\Delta_P$,\\ $\hat v_{1/2}=\bar\Delta_M-\bar\Delta_P$};
+\node[gate, below=4mm of lab] (fit) {fit gate: $\hat v_1,\hat v_{1/2}$ (post)\\$V$ (pre, out-of-fold target)};
+\draw[arr] (inst) -- (run);
+\draw[arr] (run) -- (ask);
+\draw[arr] (ask) -- (clone);
+\draw[arr] (clone) -- (P); \draw[arr] (clone) -- (A); \draw[arr] (clone) -- (M);
+\draw[arr] (P) -- (lab); \draw[arr] (A) -- (lab); \draw[arr] (M) -- (lab);
+\draw[arr] (lab) -- (fit);
+\begin{scope}[on background layer]
+\node[panel, fit=(inst)(P)(M)(fit), label={[font=\small\bfseries]above:(a) Offline: counterfactual labelling}] (pa) {};
+\end{scope}
+
+% ---------------- (b) online gated advice
+\node[box, right=42mm of inst, minimum width=36mm] (ex) {SACCCA executor\\(population, archive, SHA memories)};
+\node[data, below=4mm of ex, minimum width=36mm] (card) {evidence card $e_t$, policy state $s_t$,\\problem card, solution summary};
+\node[gate, below=4mm of card, minimum width=36mm] (g1) {gate: ask if $\overline{V}(x^{\mathrm{pre}})>c$\\(pooled over the run)};
+\node[llm, below=4mm of g1, minimum width=36mm] (L) {LLM advisor $\to$ diagnosis,\\advice $q$, prediction};
+\node[box, below=4mm of L, minimum width=36mm] (ver) {verifier: label conditions,\\evidence fields, valid $q$};
+\node[gate, below=4mm of ver, minimum width=36mm] (g2) {gate: $\lambda=\arg\max\{0,\overline{\hat v}_{1/2},\overline{\hat v}_1\}$};
+\node[box, below=4mm of g2, minimum width=36mm] (mix) {$p_t=(1-\lambda)\pi_\theta+\lambda q$\\$\to$ macro-strategy $a_t$};
+\node[box, left=6mm of g1] (pol) {learned\\policy $\pi_\theta$};
+\draw[arr] (ex) -- (card);
+\draw[arr] (card) -- node[right, font=\scriptsize]{candidate point} (g1);
+\draw[arr] (g1) -- node[right, font=\scriptsize]{yes} (L);
+\draw[arr] (L) -- (ver);
+\draw[arr] (ver) -- node[right, font=\scriptsize]{accepted} (g2);
+\draw[arr] (g2) -- (mix);
+\draw[arr] (card.west) -| (pol.north);
+\draw[arr] (pol.south) |- (mix.west);
+\draw[arr] (g1.east) -- ++(4mm,0) node[above, font=\scriptsize]{no: $\lambda=0$} |- (mix.east);
+\draw[arr] (mix.east) ++(0,-1mm) -- ++(9mm,0) |- (ex.east);
+\begin{scope}[on background layer]
+\node[panel, fit=(ex)(pol)(mix)(g1), inner xsep=14mm, label={[font=\small\bfseries]above:(b) Online: gated advice}] (pb) {};
+\end{scope}
+% frozen gate models from (a) are used by both gate decisions in (b): routed below the panels
+\draw[arr, densely dashed, orange!70!black] (fit.south) -- ++(0,-5mm) -| node[pos=0.25, below, font=\scriptsize]{frozen gate models, used by both gate decisions} ($(pb.south)+(0,0)$);
+% legend
+\node[data, minimum height=4mm, minimum width=6mm, below=13mm of fit.south west, anchor=north west] (l1) {};
+\node[right=1mm of l1, font=\scriptsize] (t1) {data / features};
+\node[llm, minimum height=4mm, minimum width=6mm, right=4mm of t1] (l2) {};
+\node[right=1mm of l2, font=\scriptsize] (t2) {LLM call};
+\node[gate, minimum height=4mm, minimum width=6mm, right=4mm of t2] (l3) {};
+\node[right=1mm of l3, font=\scriptsize] (t3) {learned gate};
+\node[box, minimum height=4mm, minimum width=6mm, right=4mm of t3] (l4) {};
+\node[right=1mm of l4, font=\scriptsize] {optimizer component};
+\end{tikzpicture}

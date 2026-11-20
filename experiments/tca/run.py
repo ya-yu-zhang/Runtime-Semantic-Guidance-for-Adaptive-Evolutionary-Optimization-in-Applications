@@ -247,7 +247,7 @@ def main(argv=None):
         print(f"  spend cap reached before start (${spent:.4f} >= ${args.max_spend:.2f}); nothing run")
         return
     t0 = time.time()
-    n_err = 0
+    n_err = n_llm_err = 0
     capped = False
     with open(runs_path, "a", encoding="utf-8") as fr, open(calls_path, "a", encoding="utf-8") as fc, \
             ProcessPoolExecutor(max_workers=args.workers) as pool:
@@ -256,11 +256,26 @@ def main(argv=None):
             if fut.cancelled():
                 continue
             rec = fut.result()
+            call_errors = []
             for c in rec.pop("_calls", []) or []:
                 c.update(arm=rec["arm"], problem=rec["problem"], seed=rec["seed"])
                 fc.write(json.dumps(c, ensure_ascii=False) + "\n")
                 if not c.get("cached"):
                     spent += c.get("cost") or 0.0
+                if c.get("error"):
+                    call_errors.append(str(c["error"])[:200])
+            # a run whose advisor calls failed (key limit, provider outage, ...) is not a valid run of
+            # its arm: it is recorded with status llm_error (re-run on resume), and after a few such
+            # runs the remaining jobs are cancelled instead of silently running without advice
+            fatal_err = any(k in e.lower() for e in call_errors
+                            for k in ("key limit", "limit exceeded", "insufficient credits", "402", "401"))
+            if (fatal_err or len(call_errors) >= 3) and rec["status"] == "ok":
+                rec.update(status="llm_error", error=f"{len(call_errors)} failed LLM calls: {call_errors[0]}")
+                n_llm_err += 1
+                if n_llm_err >= 5 and not capped:
+                    capped = True
+                    n_cancel = sum(f.cancel() for f in futs if not f.done())
+                    print(f"  LLM CALLS FAILING ({call_errors[0]}); cancelled {n_cancel} jobs that had not started")
             if spend_path:
                 spend_path.write_text(json.dumps(dict(spent=spent)))
             if args.max_spend is not None and spent >= args.max_spend and not capped:

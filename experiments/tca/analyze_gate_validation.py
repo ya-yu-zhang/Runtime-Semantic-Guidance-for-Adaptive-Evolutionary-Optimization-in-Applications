@@ -42,6 +42,8 @@ def load(dirs):
         if cp.exists():
             for l in open(cp, encoding="utf-8"):
                 c = json.loads(l)
+                if (c["arm"], c["problem"], c["seed"]) not in q:   # calls of invalid runs (status != ok)
+                    continue
                 calls[c["arm"]] += 1
                 cost[c["arm"]] += c.get("cost") or 0.0
     return q, dict(calls), dict(cost), info

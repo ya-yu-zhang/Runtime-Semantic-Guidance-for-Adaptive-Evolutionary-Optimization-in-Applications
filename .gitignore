@@ -290,3 +290,28 @@ tools/build_eswa_highlights.py
 # Personal audit / one-off fabrication scans (not for public repo)
 full_audit.py
 
+
+# v3 manuscript (ESWA): sources and build scripts are versioned; build products, internal notes
+# and the private submission folder (title page, cover letter; under LINSHI_paper/) are not.
+!paper/eswa_v2/
+paper/eswa_v2/*
+!paper/eswa_v2/*.py
+!paper/eswa_v2/*.tex
+!paper/eswa_v2/*.bib
+!paper/eswa_v2/*.cls
+!paper/eswa_v2/*.sty
+!paper/eswa_v2/*.bst
+!paper/eswa_v2/figs/
+paper/eswa_v2/figs/*
+!paper/eswa_v2/figs/*.pdf
+
+# v3 frozen artifacts small enough for git; all per-run records go to the data archive (release/)
+!results/tca/
+results/tca/*
+!results/tca/policy/
+!results/tca/gate_v2/
+!results/tca/dev_pool/
+!results/tca/v2_analysis/
+!results/tca/prompt_example.json
+release/
+!results/tca/policy/*.pt
