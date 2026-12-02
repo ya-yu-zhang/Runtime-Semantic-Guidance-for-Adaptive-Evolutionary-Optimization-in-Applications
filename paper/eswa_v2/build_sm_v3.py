@@ -1,4 +1,4 @@
-"""Supplementary material for the v3 manuscript, generated from the released records and the code.
+"""Supplementary material for the v3 manuscript, generated from the per-run records and the code.
 
     python paper/eswa_v2/build_sm_v3.py      ->  paper/eswa_v2/SLIM_SACCCA_ESWA_v3_sm.tex
 
@@ -239,7 +239,7 @@ def main():
             "\\title[mode=title]{Supplementary Material for ``When Is Large Language Model Advice Worth Asking For?''}\n"
             "\\begin{abstract}\nPer-problem results and statistics, diagnosis-quality measures, the advisor inputs, "
             "and all hyperparameters and experiment configurations of the main paper. All tables are generated from "
-            "the released per-run records.\n\\end{abstract}\n"
+            "the per-run records.\n\\end{abstract}\n"
             "\\maketitle\n\\renewcommand{\\thetable}{S\\arabic{table}}\n"
             "\\section*{S1. Per-problem results of E1}\n" + s1(q) +
             "\\section*{S2. Per-problem statistical comparison}\n" + s2(q) +
