@@ -245,7 +245,9 @@ def main():
             "\\section*{S2. Per-problem statistical comparison}\n" + s2(q) +
             "\\section*{S3. Diagnosis quality}\n" + s3(recs) +
             "\\section*{S4. Advisor inputs}\n" + s4() +
-            "\\section*{S5. Hyperparameters and configurations}\n" + s5() + "\n\\end{document}\n")
+            "\\section*{S5. Hyperparameters and configurations}\n" + s5() +
+            "\n\\noindent\\textit{Generative-AI declaration.} The tools used in preparing the manuscript and the "
+            "analysis code, and the language models studied, are declared in the main manuscript.\n\\end{document}\n")
     (HERE / "SLIM_SACCCA_ESWA_v3_sm.tex").write_text(body, encoding="utf-8")
     print("written", HERE / "SLIM_SACCCA_ESWA_v3_sm.tex")
 

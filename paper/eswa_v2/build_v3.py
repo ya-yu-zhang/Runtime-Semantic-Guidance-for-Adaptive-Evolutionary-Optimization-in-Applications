@@ -42,11 +42,17 @@ def v2_parts():
                       "\\renewcommand{\\dbltopfraction}{0.9}\\renewcommand{\\dblfloatpagefraction}{0.7}"
                       "\\setcounter{dbltopnumber}{3}\n"
                       "\\lstset{basicstyle=\\scriptsize\\ttfamily,breaklines=true,columns=fullflexible,"
+                      "aboveskip=4pt,belowskip=4pt,"
                       "frame=single,framesep=2pt,xleftmargin=2pt,xrightmargin=2pt,upquote=true}")
-    # ESWA: author-year references (APA-like, cas-model2-names); no draft-only macros
-    pre = pre.replace("\\usepackage[numbers,sort&compress]{natbib}", "\\usepackage[authoryear]{natbib}")
+    # ESWA: APA 7 references (biblatex-apa + biber); no draft-only macros
+    pre = pre.replace("\\usepackage[numbers,sort&compress]{natbib}",
+                      "\\usepackage[style=apa,backend=biber,language=american]{biblatex}\n"
+                      "\\DeclareLanguageMapping{american}{american-apa}\n"
+                      "\\addbibresource{../eswa/references.bib}\n"
+                      "\\addbibresource{references_v2_additions.bib}\n"
+                      "\\addbibresource{references_v3_additions.bib}")
     pre = pre.replace("\\newcommand{\\todo}[1]{\\textcolor{red}{\\textbf{[TODO: #1]}}}\n", "")
-    assert "authoryear" in pre and "todo" not in pre
+    assert "biblatex" in pre and "natbib" not in pre and "todo" not in pre
     # double-anonymized review: the CAS class option hides authors, e-mails, ORCIDs and footer names
     pre = pre.replace("[a4paper,fleqn]{cas-sc}", "[a4paper,fleqn,doubleblind]{cas-sc}")
     assert "doubleblind" in pre
@@ -129,7 +135,8 @@ def rq1():
         "\\midrule\n" + "\n".join(grows) + "\n\\bottomrule\n\\end{tabular}}\n\\end{table}\n")
 
 
-def paired_table(analysis_path, ref, others, label, caption, head="Gated vs.", flip=False, star=True):
+def paired_table(analysis_path, ref, others, label, caption, head="Gated vs.", flip=False, star=True,
+                 missing="--"):
     """Rows: comparisons ref vs other.  flip=True reports other vs ref (wins of the row arm)."""
     a = json.loads(Path(analysis_path).read_text())
     rows = []
@@ -138,7 +145,7 @@ def paired_table(analysis_path, ref, others, label, caption, head="Gated vs.", f
         for fam in ("blackbox", "uav", "wsn", "all"):
             c = a["compare"].get(f"{fam}:{ref}_vs_{o[0]}")
             if c is None:
-                cells.append("--")
+                cells.append(missing)
                 continue
             w, l, m = c["wins"], c["losses"], c["mean_decades"]
             if flip:
@@ -177,7 +184,9 @@ def rq3_6():
         out["E3"] = paired_table(A / "e3.json", "gated", [("gated_anon", "anonymized advisor input"),
                                                           ("rl_only", "learned policy only")],
                                  "tab:e3", "E3: semantic context on the test applications (anonymized arm: 10 valid seeds). "
-                                 "Wins/losses of the gate with full advisor input.", star=False)
+                                 "Wins/losses of the gate with full advisor input; the anonymized condition removes the "
+                                 "problem card, so it is not defined for black-box functions (n/a).", star=False,
+                                 missing="n/a")
     if (A / "e4.json").exists():
         out["E4"] = paired_table(A / "e4.json", "rl_only",
                                  [("gated", "gated, $p=0$"), ("gated_p05", "gated, $p=0.5$"),
@@ -349,22 +358,168 @@ def prompt_appendix():
                 "from the response cache; the response is identical to the one in the released call log. The gate "
                 f"set $\\lambda={ex['trust']:g}$ for this advice.\n\n"
                 "\\begin{lstlisting}\n" + ex["user"] + "\n\\end{lstlisting}\n\n"
+                "\\enlargethispage{4\\baselineskip}\n"
                 "\\begin{lstlisting}\n" + ex["response"] + "\n\\end{lstlisting}\n")
     return out
+
+
+def cost_ledger():
+    """Wall-clock time and API cost per problem family from results/tca/v2_analysis/cost.json
+    (experiments/tca/analyze_cost.py): executor time of the policy-only arm, live latency and price of
+    the advisor calls, calls per run, one-time cost of the counterfactual labels, API spend."""
+    p = R / "v2_analysis" / "cost.json"
+    if not p.exists():
+        missing = "\\todo{cost}"
+        return dict(block=missing, label_cost=missing, alt_advice=missing, alt_trust=missing)
+    c = json.loads(p.read_text())
+    glm = c["calls"]["z-ai/glm-5.3-flash"]
+    alt = c["calls"].get("openai/gpt-oss-20b", {}).get("all")
+    ex, cg, cp = c["executor"], c["calls_per_run"]["gated"], c["calls_per_run"]["always_follow"]
+    fams = (("cec2022", "black-box"), ("uav", "UAV"), ("wsn", "WSN"))
+    rt_p, rt_g, llm_p, llm_g, usd_p, usd_g = {}, {}, {}, {}, {}, {}
+    rows = {"exec": [], "msfe": [], "lat": [], "fes": [], "price": [], "calls": [], "llm": [], "run": [],
+            "share": [], "usd": []}
+    for f, lab in fams:
+        e, q = ex[f], glm[f]
+        llm_p[f], llm_g[f] = cp[f] * q["lat_median"], cg[f] * q["lat_median"]
+        rt_p[f], rt_g[f] = e["wall_median"] + llm_p[f], e["wall_median"] + llm_g[f]
+        usd_p[f], usd_g[f] = cp[f] * q["cost_mean"], cg[f] * q["cost_mean"]
+        rows["exec"].append(f"{e['wall_median']:.1f}")
+        rows["msfe"].append(f"{e['ms_per_fe_median']:.2f}")
+        rows["lat"].append(f"{q['lat_median']:.1f} [{q['lat_p90']:.1f}]")
+        rows["fes"].append(texnum(float(f"{1000 * q['lat_median'] / e['ms_per_fe_median']:.2g}")))
+        rows["price"].append(f"{q['cost_mean']:.5f}")
+        rows["calls"].append(f"{cp[f]:.0f} / {cg[f]:.1f}")
+        rows["llm"].append(f"{llm_p[f]:.1f} $\\to$ {llm_g[f]:.1f}")
+        rows["run"].append(f"{rt_p[f]:.0f} $\\to$ {rt_g[f]:.0f}")
+        rows["share"].append(f"{100 * llm_p[f] / rt_p[f]:.0f}\\% $\\to$ {100 * llm_g[f] / rt_g[f]:.0f}\\%")
+        rows["usd"].append(f"{usd_p[f]:.4f} $\\to$ {usd_g[f]:.4f}")
+
+    def row(name, key):
+        return name + " & " + " & ".join(rows[key]) + " \\\\"
+
+    n_exec = ex["cec2022"]["runs"]
+    n_call = glm["all"]["n"]
+    table = ("\\begin{table}[!t]\n\\centering\\small\n"
+             "\\caption{Cost ledger per problem family ($50{,}000$ FEs; GLM-5.3-Flash). Executor time: policy-only "
+             f"arm of E1 ({n_exec} runs per family, medians). Latency and price: the {n_call:,} live calls of E1 "
+             "(median; 90th percentile in brackets). Run time is the executor time plus calls $\\times$ median "
+             "latency; periodic: advice at every candidate point; gated: the proposed gate (calls per run of "
+             "E1).}\n\\label{tab:cost}\n\\resizebox{\\columnwidth}{!}{%\n\\begin{tabular}{lrrr}\n\\toprule\n"
+             " & Black-box & UAV & WSN \\\\\n\\midrule\n"
+             + row("Executor time per run, no advisor (s)", "exec") + "\n"
+             + row("Time per FE (ms)", "msfe") + "\n"
+             + row("Advisor latency per call (s)", "lat") + "\n"
+             + row("One call, in FEs of executor time", "fes") + "\n"
+             + row("Price per call (USD)", "price") + "\n\\midrule\n"
+             + row("Calls per run: periodic / gated", "calls") + "\n"
+             + row("Advisor time per run (s): periodic $\\to$ gated", "llm") + "\n"
+             + row("Run time (s): periodic $\\to$ gated", "run") + "\n"
+             + row("Advisor share of run time: periodic $\\to$ gated", "share") + "\n"
+             + row("API cost per run (USD): periodic $\\to$ gated", "usd") + "\n"
+             "\\bottomrule\n\\end{tabular}}\n\\end{table}\n")
+    # test-set averages (six problems per family)
+    saved_calls = sum(cp[f] - cg[f] for f, _ in fams) / 3
+    saved_s = sum(llm_p[f] - llm_g[f] for f, _ in fams) / 3
+    saved_usd = sum(usd_p[f] - usd_g[f] for f, _ in fams) / 3
+    bb_saving = 100 * (rt_p["cec2022"] - rt_g["cec2022"]) / rt_p["cec2022"]
+    wsn_saving_s = rt_p["wsn"] - rt_g["wsn"]
+    off = c["gate_overhead_max_s"]
+    L, S = c["labelling"], c["spend"]
+    meas = c["e1_wall_median"]
+    fes_one = {f: texnum(float(f"{1000 * glm[f]['lat_median'] / ex[f]['ms_per_fe_median']:.2g}")) for f, _ in fams}
+    e1n = texnum(S["per_experiment"]["v2_e1_main"]["live_calls"])
+    lc, st = texnum(L["live_calls"]), texnum(L["states_total"])
+    off_txt = f"{off['cec2022']:.0f} s on black-box functions, {off['uav']:.0f} s on UAV and {off['wsn']:.0f} s on WSN instances"
+    iqr_txt = (f"{ex['cec2022']['wall_p25']:.0f}--{ex['cec2022']['wall_p75']:.0f}, "
+               f"{ex['uav']['wall_p25']:.0f}--{ex['uav']['wall_p75']:.0f} and "
+               f"{ex['wsn']['wall_p25']:.0f}--{ex['wsn']['wall_p75']:.0f} s")
+    share_bb, share_uav = 100 * llm_p["cec2022"] / rt_p["cec2022"], 100 * llm_p["uav"] / rt_p["uav"]
+    share_txt = (f"{share_bb:.0f}\\% of its run time waiting for the advisor on black-box functions and on UAV instances"
+                 if round(share_bb) == round(share_uav) else
+                 f"{share_bb:.0f}\\% of its run time waiting for the advisor on black-box functions and {share_uav:.0f}\\% on UAV instances")
+    text = (
+        "Table~\\ref{{tab:cost}} converts calls into time and money. With {ms[cec2022]:.2f} ms per FE on the black-box "
+        "functions and {ms[uav]:.2f} ms on the UAV instances, one advisor call of {lat[cec2022]:.1f}--{lat[uav]:.1f} s "
+        "costs as much wall-clock time as about {fes[cec2022]} FEs of the executor, nearly a whole run; the WSN "
+        "evaluations are an order of magnitude more expensive, and one call corresponds to about {fes[wsn]} FEs "
+        "there. An arm that asks at every candidate point spends {share}. The gate asks {cg[cec2022]:.1f} "
+        "times per run on black-box functions and cuts the run time there from about {rtp[cec2022]:.0f} to "
+        "{rtg[cec2022]:.0f} s ({bb:.0f}\\%); on the applications it asks at nearly every candidate point, and the "
+        "saving in time is small (none on UAV, {wsn:.0f} s on WSN). Averaged over the test set, {sc:.1f} fewer calls "
+        "per run save {ss:.0f} s and USD {su:.4f} per run. The gate's own overhead is not measurable: across E2--E6 "
+        "and the online check, the executor time of the gated arms (wall time minus advisor latency) differed from "
+        "the policy-only arm's median by at most {off}, within the run-to-run spread of the policy-only arm "
+        "(interquartile ranges {iqr}). Run times in the table are composed from "
+        "the executor time of the policy-only arm and the live latency of the calls, because the runs of an "
+        "experiment execute concurrently on one machine; the measured median wall time of the always-follow arm of "
+        "E1 ({m[cec2022]:.0f}, {m[uav]:.0f} and {m[wsn]:.0f} s) agrees with this accounting. The advisor fees were "
+        "small throughout: USD {e1c:.2f} for the {e1n} live calls of E1, USD {testc:.2f} for all test experiments and "
+        "USD {allc:.2f} for every recorded run including pilots and model screening. The counterfactual labels are a "
+        "one-time cost: the {st} labeled states of Table~\\ref{{tab:cf}} required {lc} advisor calls (USD {lcost:.2f}, "
+        "of which USD {tcost:.2f} for the training and development labels from which the gate is fitted) and about "
+        "{ch:.0f} core-hours of executor time. The second advisor of E6, gpt-oss-20b, was cheaper per call "
+        "(USD {ac:.5f}) but slower (median {al:.1f} s)."
+    ).format(ms={f: ex[f]["ms_per_fe_median"] for f, _ in fams},
+             lat={f: glm[f]["lat_median"] for f, _ in fams},
+             fes=fes_one, share=share_txt,
+             cg=cg, rtp=rt_p, rtg=rt_g, bb=bb_saving, wsn=wsn_saving_s,
+             sc=saved_calls, ss=saved_s, su=saved_usd, off=off_txt, iqr=iqr_txt,
+             m={f: meas[f"always_follow:{f}"] for f, _ in fams},
+             e1c=S["per_experiment"]["v2_e1_main"]["cost"], e1n=e1n,
+             testc=S["test_experiments"]["cost"], allc=S["all_runs"]["cost"],
+             st=st, lc=lc, lcost=L["cost"], tcost=L["train_cost"], ch=L["core_hours"],
+             ac=(alt or {}).get("cost_mean", float("nan")), al=(alt or {}).get("lat_median", float("nan")))
+    # sentence fragments reused in the Limitations (numbers from the same record)
+    label_cost = (f"the {st} labeled states of this study took {lc} advisor calls, USD {L['cost']:.2f} in fees and "
+                  f"about {L['core_hours']:.0f} core-hours of executor time (Table~\\ref{{tab:cost}})")
+    prof = c.get("advice_profile", {})
+    gp, ap = prof.get("z-ai/glm-5.3-flash", {}), prof.get("openai/gpt-oss-20b", {})
+    if gp.get("uav") and ap.get("uav"):
+        alt_advice = (f"GLM-5.3-Flash puts its top mass on a named domain operator in "
+                      f"{100 * gp['uav']['top_domain']:.0f}\\% of its UAV advice and "
+                      f"{100 * gp['wsn']['top_domain']:.0f}\\% of its WSN advice, gpt-oss-20b in "
+                      f"{100 * ap['uav']['top_domain']:.0f}\\% and {100 * ap['wsn']['top_domain']:.0f}\\% "
+                      "(always-follow arms of E1 and E6)")
+    else:
+        alt_advice = "the two advisors differ in the advice they return"
+    tp = c.get("trust_profile", {})
+    if tp.get("gated") and tp.get("gated_alt_model"):
+        g, a = tp["gated"], tp["gated_alt_model"]
+        alt_trust = ("the frozen gate follows the second model's advice about as often as the first's "
+                     f"($\\lambda=1$ for {100 * a['uav']['lambda1']:.0f}\\% against {100 * g['uav']['lambda1']:.0f}\\% of the "
+                     f"accepted advice on UAV and {100 * a['wsn']['lambda1']:.0f}\\% against {100 * g['wsn']['lambda1']:.0f}\\% on WSN)")
+    else:
+        alt_trust = "the frozen gate follows the second model's advice about as often as the first's"
+    return dict(block=table + "\n" + text, label_cost=label_cost, alt_advice=alt_advice, alt_trust=alt_trust)
+
+
+def texnum(x):
+    """Integer with LaTeX-safe thousands separators."""
+    return f"{x:,.0f}".replace(",", "{,}")
 
 
 def main():
     body = (HERE / "v3_body_template.tex").read_text(encoding="utf-8")
     parts = v2_parts()
     parts.update(RQ1_TABLE=rq1(), VALIDATION=validation(), PILOT=pilot(), E1=e1())
+    cost = cost_ledger()
+    parts.update(COST=cost["block"], LABEL_COST=cost["label_cost"], ALT_ADVICE=cost["alt_advice"],
+                 ALT_TRUST=cost["alt_trust"])
     parts.update(rq3_6())
     parts["PROMPT_APPX"] = prompt_appendix()
     for k, v in parts.items():
         body = body.replace("{{" + k + "}}", v)
     # all citations in this manuscript are parenthetical
-    body = re.sub(r"\\cite\{", r"\\citep{", body)
+    body = re.sub(r"\\cite\{", r"\\parencite{", body)
+    # impersonal voice, and no "new/novel" wording for the proposed method (blocks inherited from v2)
+    body = body.replace("To our knowledge", "To the best of the authors' knowledge")
+    body = body.replace("Our method", "The proposed method")
+    body = body.replace("evaluates no new candidate", "evaluates no additional candidate")
     body = body.replace("\\tfrac12", "1/2")
-    assert "\\todo" not in body and "Chu et al" not in body and "github" not in body.lower()
+    assert "\\todo" not in body and "Chu et al" not in body
+    # anonymity: no repository address, host or account name (a generic mention of GitHub is allowed)
+    assert "github.com" not in body.lower() and "ya-yu-zhang" not in body.lower()
     left = re.findall(r"\{\{[A-Z0-9_]+\}\}", body)
     assert not left, left
     (HERE / "SLIM_SACCCA_ESWA_v3.tex").write_text(body, encoding="utf-8")

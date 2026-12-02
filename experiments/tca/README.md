@@ -1,7 +1,7 @@
 # TCA experiments (v3 manuscript)
 
 Code for the experiments of *When Is Large Language Model Advice Worth Asking For? Counterfactually
-Learned Gating of Runtime Advice for Evolutionary Optimization in UAV and WSN Applications*
+Learned Gating of Runtime Advice for Evolutionary Optimization in Engineering Applications*
 (manuscript sources in `paper/eswa_v2/`). The method lives in `core/tca/`; this folder holds problems,
 runner, counterfactual labelling, gate fitting and analysis.
 
@@ -22,6 +22,9 @@ With the archive unpacked, the tables, figures and both PDFs are regenerated wit
 python -m experiments.tca.analyze_gate_validation results/tca/v2_e1_main --arms gated,rl_only,always_follow,fixed_mix,tca_exp4,jso,cmaes,lshade_rsp,madde --out results/tca/v2_analysis/e1.json
 python -m experiments.tca.analyze_gate_validation results/tca/v2_e1_main,results/tca/v2_e2_gate_ablation --arms gated,rl_only,ask_always,ask_random,trust_follow,trust_mix,per_segment,gated_rule --out results/tca/v2_analysis/e2.json
 #   (e3-e6 analogously; the exact arms are listed in paper/eswa_v2/build_v3.py, function rq3_6)
+#   cost ledger (Table 2 of the manuscript, Section 4.6 and the Limitations): executor time per FE, live call latency
+#   and price, calls per run, one-time cost of the counterfactual labels, API spend, advice and trust profiles
+python -m experiments.tca.analyze_cost --out results/tca/v2_analysis/cost.json
 python -m experiments.tca.make_figures                 # paper/eswa_v2/figs/*.pdf
 python paper/eswa_v2/build_v3.py                       # anonymized manuscript .tex
 python paper/eswa_v2/build_sm_v3.py                    # supplementary material .tex
@@ -43,6 +46,7 @@ test set (`configs/v2_e*.yaml`). The test instances (`core_v2`) were never used 
 | `run.py` | runs a YAML config in parallel, resumable; writes `runs.jsonl`, `llm_calls.jsonl`, `manifest.json` |
 | `train_policy.py` | PPO training of the macro-strategy policy on the training set only |
 | `analyze.py` | summary tables, Wilcoxon + Holm, A12, Friedman/Nemenyi CD, advisor cost and diagnosis statistics |
+| `analyze_cost.py` | cost ledger from the per-run and per-call records (`v2_analysis/cost.json`): executor wall time per FE, live latency and price per call, calls per run, one-time labelling cost, API spend, advice / trust profiles of the two advisors |
 | `configs/` | `smoke`, `e0_model_selection`, `e1_main` ... `e6_robustness` |
 
 ## Order of work
