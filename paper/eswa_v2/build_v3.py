@@ -402,8 +402,8 @@ def cost_ledger():
     n_call = glm["all"]["n"]
     table = ("\\begin{table}[!t]\n\\centering\\small\n"
              "\\caption{Cost ledger per problem family ($50{,}000$ FEs; GLM-5.3-Flash). Executor time: policy-only "
-             f"arm of E1 ({n_exec} runs per family, medians). Latency and price: the {n_call:,} live calls of E1 "
-             "(median; 90th percentile in brackets). Run time is the executor time plus calls $\\times$ median "
+             f"arm of E1 ({n_exec} runs per family, medians). Latency and price: the {n_call:,} successful live "
+             "calls of E1 (median; 90th percentile in brackets). Run time is the executor time plus calls $\\times$ median "
              "latency; periodic: advice at every candidate point; gated: the proposed gate (calls per run of "
              "E1).}\n\\label{tab:cost}\n\\resizebox{\\columnwidth}{!}{%\n\\begin{tabular}{lrrr}\n\\toprule\n"
              " & Black-box & UAV & WSN \\\\\n\\midrule\n"
@@ -454,7 +454,8 @@ def cost_ledger():
         "the executor time of the policy-only arm and the live latency of the calls, because the runs of an "
         "experiment execute concurrently on one machine; the measured median wall time of the always-follow arm of "
         "E1 ({m[cec2022]:.0f}, {m[uav]:.0f} and {m[wsn]:.0f} s) agrees with this accounting. The advisor fees were "
-        "small throughout: USD {e1c:.2f} for the {e1n} live calls of E1, USD {testc:.2f} for all test experiments and "
+        "small throughout: USD {e1c:.2f} for the {e1n} live calls of E1 ({e1ok} successful, {e1fail} network "
+        "failures at no charge), USD {testc:.2f} for all test experiments and "
         "USD {allc:.2f} for every recorded run including pilots and model screening. The counterfactual labels are a "
         "one-time cost: the {st} labeled states of Table~\\ref{{tab:cf}} required {lc} advisor calls (USD {lcost:.2f}, "
         "of which USD {tcost:.2f} for the training and development labels from which the gate is fitted) and about "
@@ -466,7 +467,8 @@ def cost_ledger():
              cg=cg, rtp=rt_p, rtg=rt_g, bb=bb_saving, wsn=wsn_saving_s,
              sc=saved_calls, ss=saved_s, su=saved_usd, off=off_txt, iqr=iqr_txt,
              m={f: meas[f"always_follow:{f}"] for f, _ in fams},
-             e1c=S["per_experiment"]["v2_e1_main"]["cost"], e1n=e1n,
+             e1c=S["per_experiment"]["v2_e1_main"]["cost"], e1n=e1n, e1ok=texnum(n_call),
+             e1fail=texnum(S["per_experiment"]["v2_e1_main"]["live_calls"] - n_call),
              testc=S["test_experiments"]["cost"], allc=S["all_runs"]["cost"],
              st=st, lc=lc, lcost=L["cost"], tcost=L["train_cost"], ch=L["core_hours"],
              ac=(alt or {}).get("cost_mean", float("nan")), al=(alt or {}).get("lat_median", float("nan")))

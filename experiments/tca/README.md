@@ -7,13 +7,14 @@ runner, counterfactual labelling, gate fitting and analysis.
 
 ## Reproducing the v3 manuscript
 
-Release tag: `eswa-v3`. What is where:
+Release tag: `eswa-v3` (the data archive will be attached to the release when the manuscript is accepted).
+What is where:
 
 | Item | Location |
 |---|---|
 | code, configs (`configs/v2_*.yaml`), prompts, tests | this repository |
 | frozen policy, frozen gate (`gate.pkl`, SHA-256 in `FROZEN_SHA256.txt`), development pool, analysis outputs | `results/tca/{policy,gate_v2,dev_pool,v2_analysis}/` (in git) |
-| per-run and per-call records of every experiment, counterfactual data, recorded LLM responses (51k files, 109 MB zipped) | data archive `tca_eswa_v3_data.zip`, attached to the GitHub release [`eswa-v3`](https://github.com/ya-yu-zhang/Runtime-Semantic-Guidance-for-Adaptive-Evolutionary-Optimization-in-Applications/releases/tag/eswa-v3) of this repository (SHA-256 in the release notes); unzip into `results/tca/` |
+| per-run and per-call records of every experiment, counterfactual data, recorded LLM responses (51k files, 109 MB zipped) | data archive `tca_eswa_v3_data.zip` (SHA-256 in the release notes), to be attached to the GitHub release `eswa-v3` of this repository when the manuscript is accepted; unzip into `results/tca/` |
 
 With the archive unpacked, the tables, figures and both PDFs are regenerated without any API call:
 
@@ -120,8 +121,8 @@ authors' packages for LLaMEA/EoH; the CEC 2022 competition code for NL-SHADE-LBC
   policy-gradient step, which also lets the learner use the domain operators.
 * Domain operators act on the best `domain_k = 3` solutions every executor iteration while the
   operator is the active action; every evaluation counts toward the FE budget.
-* WSN evaluations use `wsn/fast_objective.py`, which is numerically identical to the released
-  `ForestFireWSNOptimizer.enhanced_objective_function` (tested) and 14-50 times faster.
+* WSN evaluations use `wsn/fast_objective.py`, which is numerically identical to the
+  `ForestFireWSNOptimizer.enhanced_objective_function` of this repository (tested) and 14-50 times faster.
 
 ## Changes after the first pilot (2026-11-17, see paper/eswa_v2/DIAGNOSIS_v3_pilot.md)
 
@@ -132,7 +133,7 @@ authors' packages for LLaMEA/EoH; the CEC 2022 competition code for NL-SHADE-LBC
 * The advisor prompt contains a domain summary of the current best solution (`solution_summary`;
   decomposes an already-evaluated solution, no FE). It is removed in the anonymized condition.
 * UAV: `uav/tca_problem.py` (feasible, priority-aware; base at the centre, range = 1.2 x sweep-heuristic
-  makespan; vectorized). The released `uav/uav_optimizer.py` is unchanged.
+  makespan; vectorized). `uav/uav_optimizer.py` is unchanged.
 * WSN: new operator `wsn_fill_gap` for area coverage (the only objective term not saturated mid-run).
 * Development instances `uav:<scale>:devK`, `wsn:<scale>:devK` and group `apps_dev` for all tuning.
 * Core subset: CEC2022 F2, F4, F6, F8, F11, F12 (D=20) from the screen in `results/tca/cec_screen`.

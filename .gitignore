@@ -315,3 +315,6 @@ results/tca/*
 !results/tca/prompt_example.json
 release/
 !results/tca/policy/*.pt
+
+# Internal work handoff archive: never publish (23 MB, contains unpublished drafts)
+WORK_HANDOFF.zip

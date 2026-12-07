@@ -18,7 +18,6 @@ harmful and the gate stops asking; on the two application domains it is useful a
 | Experiments (runner, counterfactual labelling, gate fitting, analysis, figures) | `experiments/tca/` |
 | Results used by the manuscript (per-run records, `v2_analysis/*.json`, frozen policy and gate) | `results/tca/` |
 | Manuscript sources (v3) and its builders | `paper/eswa_v2/` |
-| Upload package (anonymized manuscript, supplement, figures, highlights) | `LINSHI_paper/ESWA_v3_submission/` |
 | Frozen gate | `results/tca/gate_v2/gate.pkl`, SHA-256 `e9000327...e478313` |
 
 The v3 test set is CEC 2022 $F_2,F_4,F_6,F_8,F_{11},F_{12}$ at $D=20$ plus three medium and three
@@ -42,13 +41,14 @@ Re-running an experiment replays the recorded responses:
 `python -m experiments.tca.run --config experiments/tca/configs/v2_e1_main.yaml --llm-mode replay`.
 Full pipeline, order of work and implementation notes: `experiments/tca/README.md`.
 
-**Data archive.** `tca_eswa_v3_data.zip` (108.5 MB, 51,294 files) is attached to the GitHub release
-[`eswa-v3`](https://github.com/ya-yu-zhang/Runtime-Semantic-Guidance-for-Adaptive-Evolutionary-Optimization-in-Applications/releases/tag/eswa-v3)
-with a SHA-256 manifest; it contains the per-run and per-call records of every experiment, the
-counterfactual labels and the recorded LLM responses.
+**Data archive.** `tca_eswa_v3_data.zip` (108.5 MB, 51,294 files) contains the per-run and per-call
+records of every experiment, the counterfactual labels and the recorded LLM responses, with a
+SHA-256 manifest. It will be attached to the GitHub release `eswa-v3` of this repository when the
+manuscript is accepted; until then the archive is not published.
 
 **Environment.** A 3.13 interpreter with numpy, scipy, torch (CPU), opfunu, scikit-learn, python-docx
-and PyMuPDF was used for the released runs; `requirements_locked.txt` pins the versions.
+and PyMuPDF was used for the runs reported in the manuscript; `requirements_locked.txt` pins the
+versions.
 `OPENROUTER_API_KEY` is only needed for new LLM-dependent runs.
 
 ## Tests
