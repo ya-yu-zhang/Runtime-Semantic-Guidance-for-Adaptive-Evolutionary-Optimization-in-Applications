@@ -1,0 +1,14 @@
+# Route A pilot on the TEST instances (core group), run once after the gate passed validation on held-out
+# development instances (results/tca/gate_validation).  Nothing is tuned on these results.
+name: gate_test_pilot
+problems: [core]
+seeds: {start: 0, count: 5}
+max_fes: 50000
+policy_path: results/tca/policy/policy.pt
+llm: {model: z-ai/glm-5.3-flash, reasoning_effort: low, mode: live, temperature: 0.0, max_tokens: 800, cache_dir: results/tca/llm_cache}
+arms:
+  rl_only:       {method: tca, advisor: none}
+  always_follow: {method: tca, advisor: llm, query_rule: periodic, fusion: full_trust, memory: false}
+  fixed_mix:     {method: tca, advisor: llm, query_rule: periodic, fusion: fixed, fixed_lambda: 0.5, memory: false}
+  tca_exp4:      {method: tca, advisor: llm}
+  gated:         {method: tca, advisor: llm, gate_path: results/tca/gate/gate.pkl, memory: false}

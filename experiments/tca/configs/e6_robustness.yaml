@@ -1,0 +1,11 @@
+# E6 (RQ6): second advisor model on the core subset; held-out training-distribution instances.
+name: e6_robustness
+problems: [core, heldout]
+seeds: {start: 0, count: 20}
+max_fes: 50000
+policy_path: results/tca/policy/policy.pt
+llm: {model: z-ai/glm-5.3-flash, reasoning_effort: low, mode: live, temperature: 0.0, max_tokens: 800, cache_dir: results/tca/llm_cache}
+arms:
+  tca_alt_model:  {method: tca, advisor: llm, only: [cec2022, uav, wsn], llm: {model: openai/gpt-oss-20b, reasoning_effort: low}}
+  heldout_rl:     {method: tca, advisor: none, only: [train]}
+  heldout_tca:    {method: tca, advisor: llm, only: [train]}

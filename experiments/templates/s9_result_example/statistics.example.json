@@ -1,0 +1,94 @@
+{
+  "arms": [
+    "Full",
+    "PGDE",
+    "RLDDE",
+    "Rule-Based",
+    "reset-KG",
+    "shared-KG"
+  ],
+  "problems": [
+    "cec2020:F1",
+    "cec2020:F4"
+  ],
+  "n_runs": 1,
+  "per_arm_problem_mean": {
+    "Full|cec2020:F1": 17723848506.86067,
+    "Full|cec2020:F4": 22171.08747171234,
+    "PGDE|cec2020:F1": 48376520894.276375,
+    "PGDE|cec2020:F4": 197010.31296785,
+    "RLDDE|cec2020:F1": 57250693446.96918,
+    "RLDDE|cec2020:F4": 920190.0420348323,
+    "Rule-Based|cec2020:F1": 20958616307.688274,
+    "Rule-Based|cec2020:F4": 28167.863028712276,
+    "reset-KG|cec2020:F1": 17723848506.86067,
+    "reset-KG|cec2020:F4": 22171.08747171234,
+    "shared-KG|cec2020:F1": 17723848506.86067,
+    "shared-KG|cec2020:F4": 22171.08747171234
+  },
+  "average_rank": {
+    "Full": 1.0,
+    "PGDE": 5.0,
+    "RLDDE": 6.0,
+    "Rule-Based": 4.0,
+    "reset-KG": 2.0,
+    "shared-KG": 3.0
+  },
+  "reference_arm": "reset-KG",
+  "friedman": {},
+  "nemenyi_cd": 7.539439634349492,
+  "pairwise_vs_reference": {
+    "Full": {
+      "n_pairs": 2,
+      "note": "insufficient paired problems (<5) for Wilcoxon",
+      "mean_delta": null
+    },
+    "PGDE": {
+      "n_pairs": 2,
+      "note": "insufficient paired problems (<5) for Wilcoxon",
+      "mean_delta": null
+    },
+    "RLDDE": {
+      "n_pairs": 2,
+      "note": "insufficient paired problems (<5) for Wilcoxon",
+      "mean_delta": null
+    },
+    "Rule-Based": {
+      "n_pairs": 2,
+      "note": "insufficient paired problems (<5) for Wilcoxon",
+      "mean_delta": null
+    },
+    "shared-KG": {
+      "n_pairs": 2,
+      "note": "insufficient paired problems (<5) for Wilcoxon",
+      "mean_delta": null
+    }
+  },
+  "wtl_vs_reference": {
+    "Full": {
+      "win": 0,
+      "tie": 2,
+      "loss": 0
+    },
+    "PGDE": {
+      "win": 0,
+      "tie": 0,
+      "loss": 2
+    },
+    "RLDDE": {
+      "win": 0,
+      "tie": 0,
+      "loss": 2
+    },
+    "Rule-Based": {
+      "win": 0,
+      "tie": 0,
+      "loss": 2
+    },
+    "shared-KG": {
+      "win": 0,
+      "tie": 2,
+      "loss": 0
+    }
+  }
+}

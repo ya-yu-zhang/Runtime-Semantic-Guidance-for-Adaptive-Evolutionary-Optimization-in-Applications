@@ -1,0 +1,166 @@
+# =============================================================================
+# S9 Experiment Specification
+# -----------------------------------------------------------------------------
+# Master config for the S9 "designed future baselines" experiments:
+#   e1_rule_based  -> S9.1  rule-based LLM-replacement ablation
+#   e2_kg_protocol -> S9.4  knowledge-graph protocol comparison (reset vs shared)
+#   e3_rl_de       -> S9.3  RL-adaptive DE direct comparison (RLDDE / PGDE)
+#   smoke          -> tiny end-to-end sanity run of all three code paths
+#
+# Baseline hyper-parameters are inherited from configs/default.yaml (the
+# authoritative paper configuration). Only the axes that define each experiment
+# are specified here. Run with:
+#     E:\python\python.exe experiments\run_s9_experiments.py --experiment smoke
+#
+# See experiments/S9_EXPERIMENT_DESIGN.md for assumptions, metrics, decision
+# criteria and the reconciliation notes with the manuscript text.
+# =============================================================================
+
+# Authoritative baseline configuration (paper parameters)
+base_config: configs/default.yaml
+
+# -----------------------------------------------------------------------------
+# Global protocol — identical to the main paper (Section V)
+# -----------------------------------------------------------------------------
+global:
+  n_runs: 30              # 30 independent runs per (arm, problem)
+  max_fes: 50000          # 50,000 function evaluations
+  max_iter: 499           # initial N evaluations + 499 generations = 50,000 FEs
+  pop_size: 100
+  seed: 42                # run r uses seed = seed + r * 100  (same as unified_runner)
+  target_fitness: 1.0e-8
+  alpha: 0.05             # significance level
+  holm_correction: true   # Holm correction for the pairwise Wilcoxon family
+  llm_model: "openai/gpt-4o-mini-2024-07-18"
+  temperature: 0.3
+  max_tokens: 1000
+  min_diagnosis_interval: 5     # cooldown, as in the paper
+  stagnation_threshold: 15
+
+# -----------------------------------------------------------------------------
+# Problem sets
+# -----------------------------------------------------------------------------
+problems:
+  cec2020:
+    dim: 30
+    functions: ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10"]
+  cec2022:
+    dim: 20
+    functions: ["F1", "F2", "F3", "F4", "F5", "F6",
+                "F7", "F8", "F9", "F10", "F11", "F12"]
+  uav:
+    scales: ["small", "medium", "large"]
+  wsn:
+    scales: ["small", "medium", "large"]
+
+# Problem subsets per experiment (S9.1 / S9.4 as specified in the manuscript)
+subsets:
+  s9_core:                       # CEC2020 F1,F2,F4,F5,F8 + WSN-Large
+    - "cec2020:F1"
+    - "cec2020:F2"
+    - "cec2020:F4"
+    - "cec2020:F5"
+    - "cec2020:F8"
+    - "wsn:large"
+  full:                          # all 22 CEC functions + 6 application scales
+    - "cec2020:all"
+    - "cec2022:all"
+    - "uav:all"
+    - "wsn:all"
+
+# -----------------------------------------------------------------------------
+# Experiments
+# -----------------------------------------------------------------------------
+experiments:
+
+  # ----- E1: LLM semantic increment (S9.1) -----------------------------------
+  e1_rule_based:
+    description: "Rule-based LLM-replacement vs. full LLM orchestrator vs. LLM-off"
+    subset: s9_core
+    arms:
+      - name: "LLM (ours)"
+        type: slim_saccca
+        llm: true
+        policy: llm           # GPT-4o-mini via OpenRouter
+      - name: "Rule-Based"
+        type: slim_saccca
+        llm: true
+        policy: rule_based    # deterministic rules, same I/O contract, no API
+      - name: "LLM-Off"
+        type: slim_saccca
+        llm: false            # RL + KG + CLSD + SACCCA
+    requires_api: ["LLM (ours)"]
+
+  # ----- E2: Knowledge-graph protocol (S9.4) ---------------------------------
+  e2_kg_protocol:
+    description: "Per-run reset KG (reported protocol) vs. cross-run shared KG"
+    subset: s9_core
+    arms:
+      - name: "reset-KG"
+        type: slim_saccca
+        llm: true             # keep the full pipeline; only KG persistence varies
+        kg_mode: reset        # knowledge_graph=None -> fresh KG per run
+      - name: "shared-KG"
+        type: slim_saccca
+        llm: true
+        kg_mode: shared       # one KG instance injected into all 30 runs
+    requires_api: ["reset-KG", "shared-KG"]
+    api_optional: true        # if no key: both arms rerun with llm=false and are
+                              # labelled "KG-only (LLM disabled)" in the report
+
+  # ----- E3: RL-adaptive DE direct comparison (S9.3) -------------------------
+  e3_rl_de:
+    description: "SLIM-SACCCA vs. RLDDE vs. PGDE vs. LSHADE-RSP (reference)"
+    subset: full
+    arms:
+      - name: "SLIM-SACCCA"
+        type: slim_saccca
+        llm: true
+        policy: llm
+      - name: "RLDDE"
+        type: baseline        # tabular Q-learning DE parameter control
+      - name: "PGDE"
+        type: baseline        # policy-gradient DE parameter tuner
+      - name: "LSHADE-RSP"
+        type: baseline        # current second-best reference
+    requires_api: ["SLIM-SACCCA"]
+
+# -----------------------------------------------------------------------------
+# Smoke test — tiny budget, verifies all code paths end to end
+# -----------------------------------------------------------------------------
+smoke:
+  n_runs: 1
+  max_fes: 2000
+  max_iter: 19            # initial N evaluations + 19 generations = 2,000 FEs
+  subset:
+    - "cec2020:F1"
+    - "cec2020:F4"
+  arms:
+    - name: "Full"
+      type: slim_saccca
+      llm: false
+    - name: "Rule-Based"
+      type: slim_saccca
+      llm: true
+      policy: rule_based
+    - name: "reset-KG"
+      type: slim_saccca
+      llm: false
+      kg_mode: reset
+    - name: "shared-KG"
+      type: slim_saccca
+      llm: false
+      kg_mode: shared
+    - name: "RLDDE"
+      type: baseline
+    - name: "PGDE"
+      type: baseline
+
+# -----------------------------------------------------------------------------
+# Output
+# -----------------------------------------------------------------------------
+output:
+  root: "results/s9"
+  write_raw_runs: true
+  write_config_resolved: true
+  write_manifest: true

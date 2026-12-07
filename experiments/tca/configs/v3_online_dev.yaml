@@ -1,0 +1,22 @@
+# Design of the online check on top of the frozen gate: held-out DEVELOPMENT instances only, offline
+# mock advisor (no API calls), honest advice vs. fully corrupted advice (p = 1). Used to choose the
+# learning rate eta before the single evaluation on the test set (v3_online_test.yaml).
+name: v3_online_dev
+problems: [uav:medium:dev13, uav:medium:dev4, uav:medium:dev27, uav:large:dev28, uav:large:dev14, uav:large:dev27,
+           wsn:medium:dev29, wsn:medium:dev18, wsn:medium:dev27, wsn:large:dev24, wsn:large:dev17, wsn:large:dev4]
+seeds: {start: 700, count: 5}
+max_fes: 50000
+policy_path: results/tca/policy/policy.pt
+llm: {model: z-ai/glm-5.3-flash, reasoning_effort: low, mode: mock, temperature: 0.0, max_tokens: 800, cache_dir: results/tca/llm_cache}
+arms:
+  rl_only:      {method: tca, advisor: none}
+  gated:        {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true}
+  gated_p1:     {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, corruption_p: 1.0}
+  onl01:        {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_online: true, gate_online_eta: 0.1}
+  onl01_p1:     {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_online: true, gate_online_eta: 0.1, corruption_p: 1.0}
+  onl03:        {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_online: true, gate_online_eta: 0.3}
+  onl03_p1:     {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_online: true, gate_online_eta: 0.3, corruption_p: 1.0}
+  onl10:        {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_online: true, gate_online_eta: 1.0}
+  onl10_p1:     {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_online: true, gate_online_eta: 1.0, corruption_p: 1.0}
+  onl30:        {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_online: true, gate_online_eta: 3.0}
+  onl30_p1:     {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_online: true, gate_online_eta: 3.0, corruption_p: 1.0}

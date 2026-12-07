@@ -1,0 +1,320 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+docs/_static/
+docs/_templates/
+
+# PyBuilder
+.pybuilder/
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# poetry
+poetry.lock
+
+# pdm
+.pdm.toml
+
+# PEP 582
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+myenv/
+.env
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# pytype static type analyzer
+.pytype/
+
+# Cython debug symbols
+cython_debug/
+
+# IDEs
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+*.code-workspace
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Project specific - ignore generated results but keep key data
+results/
+!results/planB/
+!results/cached_llm_responses/
+*.png
+*.jpg
+*.jpeg
+*.pdf
+!docs/images/*.png
+!docs/images/*.jpg
+!paper/figures/*.png
+!paper/figures/*.pdf
+!paper/figures/generated/*.png
+!paper/figures/generated/*.pdf
+!paper/figures/combined/*.png
+!paper/figures/combined/*.pdf
+
+# Optimization results
+*.npy
+*.npz
+!tests/fixtures/*.npy
+
+# Logs
+logs/
+*.log
+
+# Configuration files with sensitive data
+configs/local_*.yaml
+configs/production.yaml
+*_secret.yaml
+*_private.yaml
+
+# Model checkpoints
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# Data files
+data/
+*.csv
+!paper/data/*.csv
+*.xlsx
+*.h5
+*.hdf5
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+
+# Cleanup reports (temporary diagnostic files)
+*FIX*.md
+*CLEANUP*.md
+diagnose_errors.py
+verify_fixes.py
+fix_environment.bat
+run_now.txt
+README_FIXES.txt
+
+# Internal audit/review documents (not for public repo)
+AUDIT_REPORT.md
+EXPERIMENT_AND_PAPER_AUDIT.md
+
+# LLM cache
+.llm_cache/
+llm_cache/
+
+# Industrial application specific
+knowledge_*.json
+!industrial/knowledge_reactor.json
+!industrial/knowledge_test.json
+
+# Test outputs
+test_plot.png
+test_results/
+
+# Keep the frozen aggregate dataset that backs the manuscript in the public
+# release; generated run archives remain ignored.
+!results/
+results/*
+!results/planB/
+results/planB/*
+!results/planB/planB_results.json
+
+# Paper source files (not for public code repo)
+# - LINSHI_paper/: current APIN submission in preparation
+# - paper/: legacy IEEE TEVC version (already deleted from working tree)
+# - _archive/: legacy TEVC originals, old bib snapshots, internal notes
+LINSHI_paper/
+paper/
+
+# Public ESWA manuscript source package; legacy paper/ assets remain excluded.
+!paper/
+paper/*
+!paper/eswa/
+!paper/eswa/**
+_archive/
+
+# Codex IDE cache
+.codex/
+
+# Local agent/workspace memory (not for public release)
+.workbuddy/
+
+# Internal paper-review notes (not for public release)
+SLIM-SACCCA_APIN_差距评估.md
+SLIM-SACCCA_论文问题修复计划.md
+SLIM-SACCCA_论文项目分析报告.md
+experiments/新增实验清单与验收数据标准.md
+
+# One-off PowerShell / Python utility scripts (paper-editing tooling)
+*.ps1
+insert_usepackage.py
+tools/build_eswa_highlights.py
+
+# Personal audit / one-off fabrication scans (not for public repo)
+full_audit.py
+
+
+# v3 manuscript (ESWA): sources and build scripts are versioned; build products, internal notes
+# and the private submission folder (title page, cover letter; under LINSHI_paper/) are not.
+!paper/eswa_v2/
+paper/eswa_v2/*
+!paper/eswa_v2/*.py
+!paper/eswa_v2/*.tex
+!paper/eswa_v2/*.bib
+!paper/eswa_v2/*.cls
+!paper/eswa_v2/*.sty
+!paper/eswa_v2/*.bst
+!paper/eswa_v2/figs/
+paper/eswa_v2/figs/*
+!paper/eswa_v2/figs/*.pdf
+
+# v3 frozen artifacts small enough for git; all per-run records go to the data archive (release/)
+!results/tca/
+results/tca/*
+!results/tca/policy/
+!results/tca/gate_v2/
+!results/tca/dev_pool/
+!results/tca/v2_analysis/
+!results/tca/prompt_example.json
+release/
+!results/tca/policy/*.pt
+
+# Internal work handoff archive: never publish (23 MB, contains unpublished drafts)
+WORK_HANDOFF.zip

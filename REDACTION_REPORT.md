@@ -1,0 +1,95 @@
+# Redaction report
+
+- excluded `.github/workflows/recover-published-history.yml`
+- excluded `.github/workflows/recovery-only-manuscript.yml`
+- redacted 1 occurrence(s) in `configs/config.yaml`
+- redacted 1 occurrence(s) in `configs/slim_saccca_config.yaml`
+- redacted 1 occurrence(s) in `core/llm_orchestrator.py`
+- redacted 1 occurrence(s) in `docs/USER_GUIDE.md`
+- redacted 1 occurrence(s) in `experiments/run_with_llm.py`
+- excluded `paper/eswa/CORE_CLAIMS_DOCUMENT_QA.json`
+- excluded `paper/eswa/CORE_CLAIMS_FINAL_REVIEW_ZH.md`
+- excluded `paper/eswa/CORE_CLAIMS_VALIDATION.json`
+- excluded `paper/eswa/ESWA_Highlights.txt`
+- excluded `paper/eswa/ESWA_Submission_Checklist.md`
+- excluded `paper/eswa/HISTORICAL_PROVENANCE_AUDIT.md`
+- excluded `paper/eswa/Knowledge_Graph_CLSD.pdf`
+- excluded `paper/eswa/LLM_Interaction_Architecture.pdf`
+- excluded `paper/eswa/README.md`
+- excluded `paper/eswa/RECOVERY_DOCUMENT_QA.md`
+- excluded `paper/eswa/RECOVERY_ONLY_EVIDENCE_REVIEW.md`
+- excluded `paper/eswa/RECOVERY_ONLY_REVIEW_ZH.md`
+- excluded `paper/eswa/RESULTS_ALIGNMENT.md`
+- excluded `paper/eswa/SLIM_SACCCA_ESWA.pdf`
+- excluded `paper/eswa/SLIM_SACCCA_ESWA.tex`
+- excluded `paper/eswa/SLIM_SACCCA_ESWA_sm.pdf`
+- excluded `paper/eswa/SLIM_SACCCA_ESWA_sm.tex`
+- excluded `paper/eswa/SLIM_SACCCA_Framework.pdf`
+- excluded `paper/eswa/cas-common.sty`
+- excluded `paper/eswa/cas-model2-names.bst`
+- excluded `paper/eswa/cas-sc.cls`
+- excluded `paper/eswa/cec2020_convergence.pdf`
+- excluded `paper/eswa/cec2022_convergence.pdf`
+- excluded `paper/eswa/generated/cec2020_ranks.tex`
+- excluded `paper/eswa/generated/cec2020_results.tex`
+- excluded `paper/eswa/generated/cec2022_ranks.tex`
+- excluded `paper/eswa/generated/cec2022_results.tex`
+- excluded `paper/eswa/generated/llm_request_wrapper.py`
+- excluded `paper/eswa/generated/reference_statistics.json`
+- excluded `paper/eswa/generated/reference_values.tex`
+- excluded `paper/eswa/generated/uav_results.tex`
+- excluded `paper/eswa/generated/wsn_results.tex`
+- excluded `paper/eswa/latexmkrc`
+- excluded `paper/eswa/new_experiments/NEW_EVIDENCE_PROTOCOL.md`
+- excluded `paper/eswa/new_experiments/preflight_20261008.json`
+- excluded `paper/eswa/new_experiments/protocol_candidate.json`
+- excluded `paper/eswa/provenance/historical_provenance.json`
+- excluded `paper/eswa/provenance/repository_scope.json`
+- excluded `paper/eswa/recovery_build_logs/SLIM_SACCCA_ESWA.bbl`
+- excluded `paper/eswa/recovery_build_logs/SLIM_SACCCA_ESWA.fonts.txt`
+- excluded `paper/eswa/recovery_build_logs/SLIM_SACCCA_ESWA.log`
+- excluded `paper/eswa/recovery_build_logs/SLIM_SACCCA_ESWA_sm.fonts.txt`
+- excluded `paper/eswa/recovery_build_logs/SLIM_SACCCA_ESWA_sm.log`
+- excluded `paper/eswa/recovery_claim_review.json`
+- excluded `paper/eswa/recovery_document_build.json`
+- excluded `paper/eswa/recovery_document_qa.json`
+- excluded `paper/eswa/recovery_integrity_baseline.json`
+- excluded `paper/eswa/recovery_scope_audit.json`
+- excluded `paper/eswa/uav_optimization_combined.pdf`
+- excluded `paper/eswa/verification/wsn_small_500fe/config_resolved.yaml`
+- excluded `paper/eswa/verification/wsn_small_500fe/convergence.jsonl`
+- excluded `paper/eswa/verification/wsn_small_500fe/manifest.json`
+- excluded `paper/eswa/verification/wsn_small_500fe/objective_definitions.jsonl`
+- excluded `paper/eswa/verification/wsn_small_500fe/raw_runs.csv`
+- excluded `paper/eswa/verification/wsn_small_500fe/report.md`
+- excluded `paper/eswa/verification/wsn_small_500fe/statistics.json`
+- excluded `paper/eswa/verification/wsn_small_500fe/summary.csv`
+- excluded `paper/eswa/wsn_optimization_combined.pdf`
+- redacted 15 occurrence(s) in `paper/eswa_v2/SLIM_SACCCA_ESWA_v2.tex`
+- redacted 2 occurrence(s) in `paper/eswa_v2/build_v3.py`
+- redacted 12 occurrence(s) in `paper/eswa_v2/make_submission.py`
+- excluded `paper/eswa_v2/title_page.tex`
+- redacted 3 occurrence(s) in `pyproject.toml`
+- excluded `recovery/README.md`
+- excluded `recovery/TRANSPORT_VERIFICATION.md`
+- excluded `recovery/handoff_regression.log`
+- excluded `recovery/local_unreferenced_objects.json`
+- excluded `recovery/paper-history.parts/manifest.json`
+- excluded `recovery/paper-history.parts/part-0001.bin`
+- excluded `recovery/paper-history.parts/part-0002.bin`
+- excluded `recovery/paper-history.parts/part-0003.bin`
+- excluded `recovery/paper-history.parts/part-0004.bin`
+- excluded `recovery/paper-history.parts/part-0005.bin`
+- excluded `recovery/paper-history.parts/part-0006.bin`
+- excluded `recovery/paper-history.parts/part-0007.bin`
+- excluded `recovery/paper-history.parts/part-0008.bin`
+- excluded `recovery/paper-history.parts/part-0009.bin`
+- excluded `recovery/paper-history.parts/part-0010.bin`
+- excluded `recovery/paper-history.parts/part-0011.bin`
+- excluded `recovery/paper-history.parts/part-0012.bin`
+- excluded `recovery/paper-history.parts/part-0013.bin`
+- excluded `recovery/paper-history.parts/part-0014.bin`
+- excluded `recovery/published_snapshots_manifest.json`
+- excluded `recovery/recovery_search.json`
+
+copied 277 files, excluded 82, redacted 37 occurrences in 9 files

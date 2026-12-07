@@ -1,0 +1,13 @@
+# v2 adversarial advice: corrupted advice puts all mass on the least-advised action
+name: v2_e4_corruption
+problems: [core_v2]
+seeds: {start: 100, count: 10}
+max_fes: 50000
+policy_path: results/tca/policy/policy.pt
+llm: {model: z-ai/glm-5.3-flash, reasoning_effort: low, mode: live, temperature: 0.0, max_tokens: 800, cache_dir: results/tca/llm_cache}
+arms:
+  gated_p05:      {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, corruption_p: 0.5}
+  gated_p1:       {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, corruption_p: 1.0}
+  follow_p05:     {method: tca, advisor: llm, query_rule: periodic, fusion: full_trust, memory: false, corruption_p: 0.5}
+  follow_p1:      {method: tca, advisor: llm, query_rule: periodic, fusion: full_trust, memory: false, corruption_p: 1.0}
+  exp4_p1:        {method: tca, advisor: llm, corruption_p: 1.0}

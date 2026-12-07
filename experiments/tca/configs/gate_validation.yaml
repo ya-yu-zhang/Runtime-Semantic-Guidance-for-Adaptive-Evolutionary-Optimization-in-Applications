@@ -1,0 +1,15 @@
+# Route A validation on HELD-OUT development instances (never used to fit the gate):
+# does the learned gate turn segment-level gains into better final solutions?
+name: gate_validation
+problems: [uav:medium:dev5, uav:medium:dev6, uav:large:dev3, wsn:medium:dev5, wsn:medium:dev6, wsn:large:dev3,
+           train:sphere:d20:i7, train:rosenbrock:d20:i7, train:rastrigin:d20:i7, train:griewank:d20:i7]
+seeds: {start: 700, count: 10}
+max_fes: 50000
+policy_path: results/tca/policy/policy.pt
+llm: {model: z-ai/glm-5.3-flash, reasoning_effort: low, mode: live, temperature: 0.0, max_tokens: 800, cache_dir: results/tca/llm_cache}
+arms:
+  rl_only:       {method: tca, advisor: none}
+  always_follow: {method: tca, advisor: llm, query_rule: periodic, fusion: full_trust, memory: false}
+  fixed_mix:     {method: tca, advisor: llm, query_rule: periodic, fusion: fixed, fixed_lambda: 0.5, memory: false}
+  tca_exp4:      {method: tca, advisor: llm}
+  gated:         {method: tca, advisor: llm, gate_path: results/tca/gate/gate.pkl, memory: false}

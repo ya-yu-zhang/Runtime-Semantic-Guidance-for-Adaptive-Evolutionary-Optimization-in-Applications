@@ -1,0 +1,15 @@
+# v2 gate validation on HELD-OUT development instances (stratified by hardness, experiments/tca/dev_pool.py)
+# and held-out training functions; none of them is used to fit gate_v2.  Decides whether gate_v2 is frozen.
+name: v2_gate_validation
+problems: [uav:medium:dev13, uav:medium:dev4, uav:medium:dev27, uav:large:dev28, uav:large:dev14, uav:large:dev27,
+           wsn:medium:dev29, wsn:medium:dev18, wsn:medium:dev27, wsn:large:dev24, wsn:large:dev17, wsn:large:dev4,
+           train:sphere:d20:i7, train:rosenbrock:d20:i7, train:rastrigin:d20:i7, train:griewank:d20:i7]
+seeds: {start: 700, count: 10}
+max_fes: 50000
+policy_path: results/tca/policy/policy.pt
+llm: {model: z-ai/glm-5.3-flash, reasoning_effort: low, mode: live, temperature: 0.0, max_tokens: 800, cache_dir: results/tca/llm_cache}
+arms:
+  rl_only:       {method: tca, advisor: none}
+  always_follow: {method: tca, advisor: llm, query_rule: periodic, fusion: full_trust, memory: false}
+  fixed_mix:     {method: tca, advisor: llm, query_rule: periodic, fusion: fixed, fixed_lambda: 0.5, memory: false}
+  gated:         {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false}

@@ -1,0 +1,538 @@
+{
+ "hardness": {
+  "uav:medium:dev1": {
+   "final": 0.6788542970955316,
+   "log_gap": -0.1682234222051231
+  },
+  "uav:medium:dev2": {
+   "final": 4.335283780071888,
+   "log_gap": 0.6370175318994715
+  },
+  "uav:medium:dev3": {
+   "final": 0.5614800845843947,
+   "log_gap": -0.25066563560090654
+  },
+  "uav:medium:dev4": {
+   "final": 1.586749405678079,
+   "log_gap": 0.20050834705668408
+  },
+  "uav:medium:dev5": {
+   "final": 2.454958147370473,
+   "log_gap": 0.39004409434983284
+  },
+  "uav:medium:dev6": {
+   "final": 2.4690932384947706,
+   "log_gap": 0.39253749193355175
+  },
+  "uav:medium:dev7": {
+   "final": 11.959816292946597,
+   "log_gap": 1.077724509148269
+  },
+  "uav:medium:dev8": {
+   "final": 1.2854101598235683,
+   "log_gap": 0.10904173161046779
+  },
+  "uav:medium:dev9": {
+   "final": 0.7419082347201301,
+   "log_gap": -0.1296498026398089
+  },
+  "uav:medium:dev10": {
+   "final": 0.7037097664121669,
+   "log_gap": -0.1526064154180164
+  },
+  "uav:medium:dev11": {
+   "final": 0.8125313371274956,
+   "log_gap": -0.09015987512215577
+  },
+  "uav:medium:dev12": {
+   "final": 0.7272896390144057,
+   "log_gap": -0.13829259338266367
+  },
+  "uav:medium:dev13": {
+   "final": 0.7112780695842384,
+   "log_gap": -0.14796057533462345
+  },
+  "uav:medium:dev14": {
+   "final": 2.9690584650961007,
+   "log_gap": 0.47261875103541295
+  },
+  "uav:medium:dev15": {
+   "final": 6.337524040334062,
+   "log_gap": 0.8019196204530377
+  },
+  "uav:medium:dev16": {
+   "final": 0.9959995594879046,
+   "log_gap": -0.0017408492962488523
+  },
+  "uav:medium:dev17": {
+   "final": 0.7021883545733796,
+   "log_gap": -0.15354637117292044
+  },
+  "uav:medium:dev18": {
+   "final": 0.7913542573080224,
+   "log_gap": -0.10162905140339801
+  },
+  "uav:medium:dev19": {
+   "final": 6.279952497592932,
+   "log_gap": 0.7979563593791845
+  },
+  "uav:medium:dev20": {
+   "final": 0.6590144020471754,
+   "log_gap": -0.18110508767591332
+  },
+  "uav:medium:dev21": {
+   "final": 0.7533868061515939,
+   "log_gap": -0.12298198397707123
+  },
+  "uav:medium:dev22": {
+   "final": 0.7517922746475176,
+   "log_gap": -0.12390213559507494
+  },
+  "uav:medium:dev23": {
+   "final": 2.318658441437348,
+   "log_gap": 0.3652367798667278
+  },
+  "uav:medium:dev24": {
+   "final": 0.7246981585647823,
+   "log_gap": -0.13984283621616916
+  },
+  "uav:medium:dev25": {
+   "final": 2.4269263224892423,
+   "log_gap": 0.38505659385192637
+  },
+  "uav:medium:dev26": {
+   "final": 4.751735148416242,
+   "log_gap": 0.6768522269134386
+  },
+  "uav:medium:dev27": {
+   "final": 5.035680812429734,
+   "log_gap": 0.702058195333677
+  },
+  "uav:medium:dev28": {
+   "final": 1.6063873934147184,
+   "log_gap": 0.20585028993147925
+  },
+  "uav:medium:dev29": {
+   "final": 1.1265650906272826,
+   "log_gap": 0.051756293286909116
+  },
+  "uav:medium:dev30": {
+   "final": 3.3461010476726676,
+   "log_gap": 0.524539053221364
+  },
+  "uav:large:dev1": {
+   "final": 2.6886912235854554,
+   "log_gap": 0.42954093117479525
+  },
+  "uav:large:dev2": {
+   "final": 30.90611382010968,
+   "log_gap": 1.49004439981439
+  },
+  "uav:large:dev3": {
+   "final": 7.1344917108659045,
+   "log_gap": 0.8533630383215621
+  },
+  "uav:large:dev4": {
+   "final": 18.220030996645214,
+   "log_gap": 1.2605491117151058
+  },
+  "uav:large:dev5": {
+   "final": 22.351464589499805,
+   "log_gap": 1.3493059859306429
+  },
+  "uav:large:dev6": {
+   "final": 30.084331840622276,
+   "log_gap": 1.4783403705954967
+  },
+  "uav:large:dev7": {
+   "final": 38.94007631853927,
+   "log_gap": 1.5903967984688339
+  },
+  "uav:large:dev8": {
+   "final": 34.50763120417335,
+   "log_gap": 1.5379151480506306
+  },
+  "uav:large:dev9": {
+   "final": 12.716329205603703,
+   "log_gap": 1.1043617629254385
+  },
+  "uav:large:dev10": {
+   "final": 33.72218022938617,
+   "log_gap": 1.5279156452921214
+  },
+  "uav:large:dev11": {
+   "final": 16.215115235827056,
+   "log_gap": 1.2099200396848404
+  },
+  "uav:large:dev12": {
+   "final": 53.08710390742528,
+   "log_gap": 1.7249890337422107
+  },
+  "uav:large:dev13": {
+   "final": 48.858126340824576,
+   "log_gap": 1.6889368082964396
+  },
+  "uav:large:dev14": {
+   "final": 25.930654984244136,
+   "log_gap": 1.4138134869503471
+  },
+  "uav:large:dev15": {
+   "final": 38.82138288631501,
+   "log_gap": 1.5890710017772671
+  },
+  "uav:large:dev16": {
+   "final": 60.674885759776636,
+   "log_gap": 1.7830089673755856
+  },
+  "uav:large:dev17": {
+   "final": 19.73837752530194,
+   "log_gap": 1.2953114514529538
+  },
+  "uav:large:dev18": {
+   "final": 21.350093636457252,
+   "log_gap": 1.329399784281438
+  },
+  "uav:large:dev19": {
+   "final": 21.13646749558116,
+   "log_gap": 1.3250324062909258
+  },
+  "uav:large:dev20": {
+   "final": 6.688534573192106,
+   "log_gap": 0.8253309769387668
+  },
+  "uav:large:dev21": {
+   "final": 38.19283862587318,
+   "log_gap": 1.5819819379774394
+  },
+  "uav:large:dev22": {
+   "final": 16.145980636746582,
+   "log_gap": 1.2080644275840262
+  },
+  "uav:large:dev23": {
+   "final": 15.495940467853643,
+   "log_gap": 1.1902179395264028
+  },
+  "uav:large:dev24": {
+   "final": 30.70299175323739,
+   "log_gap": 1.4871806960947616
+  },
+  "uav:large:dev25": {
+   "final": 11.598304987597176,
+   "log_gap": 1.0643945250909184
+  },
+  "uav:large:dev26": {
+   "final": 20.79107020951851,
+   "log_gap": 1.3178768451981635
+  },
+  "uav:large:dev27": {
+   "final": 41.27270418367734,
+   "log_gap": 1.6156629248482728
+  },
+  "uav:large:dev28": {
+   "final": 14.741675595442047,
+   "log_gap": 1.168546850201362
+  },
+  "uav:large:dev29": {
+   "final": 16.32860871986505,
+   "log_gap": 1.2129491824903196
+  },
+  "uav:large:dev30": {
+   "final": 27.550507782528335,
+   "log_gap": 1.4401296078869201
+  },
+  "wsn:medium:dev1": {
+   "final": -49.526361480840976,
+   "log_gap": 0.9280699338047033
+  },
+  "wsn:medium:dev2": {
+   "final": -48.84737475148995,
+   "log_gap": 0.9615456811435696
+  },
+  "wsn:medium:dev3": {
+   "final": -48.96720777308275,
+   "log_gap": 0.9558220211481678
+  },
+  "wsn:medium:dev4": {
+   "final": -48.7516983623526,
+   "log_gap": 0.9660619864930061
+  },
+  "wsn:medium:dev5": {
+   "final": -48.856614750923974,
+   "log_gap": 0.9611070192719782
+  },
+  "wsn:medium:dev6": {
+   "final": -48.32810323375338,
+   "log_gap": 0.9855116528500566
+  },
+  "wsn:medium:dev7": {
+   "final": -48.346493008939774,
+   "log_gap": 0.9846851158845598
+  },
+  "wsn:medium:dev8": {
+   "final": -49.33020299096682,
+   "log_gap": 0.9380089297085338
+  },
+  "wsn:medium:dev9": {
+   "final": -49.946856187641956,
+   "log_gap": 0.9059654552949252
+  },
+  "wsn:medium:dev10": {
+   "final": -49.039175654314846,
+   "log_gap": 0.9523479646461521
+  },
+  "wsn:medium:dev11": {
+   "final": -49.44965559526882,
+   "log_gap": 0.9319836088105875
+  },
+  "wsn:medium:dev12": {
+   "final": -49.883147717357744,
+   "log_gap": 0.9093876429149834
+  },
+  "wsn:medium:dev13": {
+   "final": -49.71355055962434,
+   "log_gap": 0.9183684853856838
+  },
+  "wsn:medium:dev14": {
+   "final": -49.4082404880977,
+   "log_gap": 0.934082112888486
+  },
+  "wsn:medium:dev15": {
+   "final": -49.79396348890472,
+   "log_gap": 0.914133445469653
+  },
+  "wsn:medium:dev16": {
+   "final": -49.32661262558943,
+   "log_gap": 0.9381887439637959
+  },
+  "wsn:medium:dev17": {
+   "final": -49.800627462746064,
+   "log_gap": 0.913780619494517
+  },
+  "wsn:medium:dev18": {
+   "final": -49.119954337842714,
+   "log_gap": 0.9484151994627089
+  },
+  "wsn:medium:dev19": {
+   "final": -47.223705717391624,
+   "log_gap": 1.0324694431372263
+  },
+  "wsn:medium:dev20": {
+   "final": -49.27751204621957,
+   "log_gap": 0.9406403788346972
+  },
+  "wsn:medium:dev21": {
+   "final": -49.262776829056065,
+   "log_gap": 0.9413734293382324
+  },
+  "wsn:medium:dev22": {
+   "final": -49.153414238775504,
+   "log_gap": 0.9467756925271293
+  },
+  "wsn:medium:dev23": {
+   "final": -49.88581234148642,
+   "log_gap": 0.9092450480389191
+  },
+  "wsn:medium:dev24": {
+   "final": -48.853473706153416,
+   "log_gap": 0.9612561876722716
+  },
+  "wsn:medium:dev25": {
+   "final": -48.7542028737032,
+   "log_gap": 0.9659443602730117
+  },
+  "wsn:medium:dev26": {
+   "final": -48.868969810178285,
+   "log_gap": 0.960519779161634
+  },
+  "wsn:medium:dev27": {
+   "final": -48.523845489867725,
+   "log_gap": 0.9766321338039625
+  },
+  "wsn:medium:dev28": {
+   "final": -48.92591461372799,
+   "log_gap": 0.9578028620972003
+  },
+  "wsn:medium:dev29": {
+   "final": -49.74576710099689,
+   "log_gap": 0.9166767191655474
+  },
+  "wsn:medium:dev30": {
+   "final": -49.441317427370294,
+   "log_gap": 0.932406919919369
+  },
+  "wsn:large:dev1": {
+   "final": -52.03991207477313,
+   "log_gap": 0.7752526673748116
+  },
+  "wsn:large:dev2": {
+   "final": -51.97577751546754,
+   "log_gap": 0.7799010034255922
+  },
+  "wsn:large:dev3": {
+   "final": -50.92598133668216,
+   "log_gap": 0.8496662018892772
+  },
+  "wsn:large:dev4": {
+   "final": -50.83364725240387,
+   "log_gap": 0.8552981821313477
+  },
+  "wsn:large:dev5": {
+   "final": -51.73895328639926,
+   "log_gap": 0.7966469447572074
+  },
+  "wsn:large:dev6": {
+   "final": -51.48514285967363,
+   "log_gap": 0.8139048974844977
+  },
+  "wsn:large:dev7": {
+   "final": -51.30453596657168,
+   "log_gap": 0.8257806820972939
+  },
+  "wsn:large:dev8": {
+   "final": -51.19930786122157,
+   "log_gap": 0.8325531158088578
+  },
+  "wsn:large:dev9": {
+   "final": -50.92694244335767,
+   "log_gap": 0.8496071927598636
+  },
+  "wsn:large:dev10": {
+   "final": -51.21251351851571,
+   "log_gap": 0.8317089782610402
+  },
+  "wsn:large:dev11": {
+   "final": -50.16876057008393,
+   "log_gap": 0.8938305027115024
+  },
+  "wsn:large:dev12": {
+   "final": -52.53773802543354,
+   "log_gap": 0.7373725262180234
+  },
+  "wsn:large:dev13": {
+   "final": -51.22509426721897,
+   "log_gap": 0.8309032573804156
+  },
+  "wsn:large:dev14": {
+   "final": -51.533334646676465,
+   "log_gap": 0.810680387679411
+  },
+  "wsn:large:dev15": {
+   "final": -51.30804609859175,
+   "log_gap": 0.825552941242837
+  },
+  "wsn:large:dev16": {
+   "final": -50.839764406147836,
+   "log_gap": 0.8549273127784525
+  },
+  "wsn:large:dev17": {
+   "final": -51.32859503491723,
+   "log_gap": 0.8242173044819137
+  },
+  "wsn:large:dev18": {
+   "final": -50.23544435257011,
+   "log_gap": 0.890116607386164
+  },
+  "wsn:large:dev19": {
+   "final": -52.35606775604649,
+   "log_gap": 0.7515817921285999
+  },
+  "wsn:large:dev20": {
+   "final": -51.63579777153626,
+   "log_gap": 0.8037439719885744
+  },
+  "wsn:large:dev21": {
+   "final": -51.868315361708326,
+   "log_gap": 0.787579811050484
+  },
+  "wsn:large:dev22": {
+   "final": -50.648147189027384,
+   "log_gap": 0.8663968041888209
+  },
+  "wsn:large:dev23": {
+   "final": -52.453286125081796,
+   "log_gap": 0.744035764327375
+  },
+  "wsn:large:dev24": {
+   "final": -52.354769291191694,
+   "log_gap": 0.7516816961029213
+  },
+  "wsn:large:dev25": {
+   "final": -51.80110150608001,
+   "log_gap": 0.7923145256001071
+  },
+  "wsn:large:dev26": {
+   "final": -52.066727125400845,
+   "log_gap": 0.7732943229793288
+  },
+  "wsn:large:dev27": {
+   "final": -51.12601861540986,
+   "log_gap": 0.8372083523229156
+  },
+  "wsn:large:dev28": {
+   "final": -52.22234966378102,
+   "log_gap": 0.7617512555243574
+  },
+  "wsn:large:dev29": {
+   "final": -52.357278561101765,
+   "log_gap": 0.7514886119938979
+  },
+  "wsn:large:dev30": {
+   "final": -52.394792916611564,
+   "log_gap": 0.7485916629353337
+  }
+ },
+ "selection": {
+  "gate_train": [
+   "uav:medium:dev3",
+   "uav:medium:dev17",
+   "uav:medium:dev9",
+   "uav:medium:dev18",
+   "uav:medium:dev16",
+   "uav:medium:dev23",
+   "uav:medium:dev6",
+   "uav:medium:dev2",
+   "uav:medium:dev7",
+   "uav:large:dev1",
+   "uav:large:dev25",
+   "uav:large:dev11",
+   "uav:large:dev17",
+   "uav:large:dev19",
+   "uav:large:dev6",
+   "uav:large:dev10",
+   "uav:large:dev15",
+   "uav:large:dev16",
+   "wsn:medium:dev9",
+   "wsn:medium:dev17",
+   "wsn:medium:dev11",
+   "wsn:medium:dev8",
+   "wsn:medium:dev20",
+   "wsn:medium:dev3",
+   "wsn:medium:dev5",
+   "wsn:medium:dev25",
+   "wsn:medium:dev19",
+   "wsn:large:dev12",
+   "wsn:large:dev29",
+   "wsn:large:dev1",
+   "wsn:large:dev25",
+   "wsn:large:dev20",
+   "wsn:large:dev7",
+   "wsn:large:dev8",
+   "wsn:large:dev3",
+   "wsn:large:dev11"
+  ],
+  "gate_holdout": [
+   "uav:medium:dev13",
+   "uav:medium:dev4",
+   "uav:medium:dev27",
+   "uav:large:dev28",
+   "uav:large:dev14",
+   "uav:large:dev27",
+   "wsn:medium:dev29",
+   "wsn:medium:dev18",
+   "wsn:medium:dev27",
+   "wsn:large:dev24",
+   "wsn:large:dev17",
+   "wsn:large:dev4"
+  ]
+ }
+}

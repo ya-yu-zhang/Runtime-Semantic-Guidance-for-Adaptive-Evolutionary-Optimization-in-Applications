@@ -1,0 +1,16 @@
+# E5 (RQ5): call budget, query rules, memory, FE budget.
+# B=0 is rl_only and B=10 is tca from E2 (same seeds).
+name: e5_budget
+problems: [core]
+seeds: {start: 0, count: 20}
+max_fes: 50000
+policy_path: results/tca/policy/policy.pt
+llm: {model: z-ai/glm-5.3-flash, reasoning_effort: low, mode: live, temperature: 0.0, max_tokens: 800, cache_dir: results/tca/llm_cache}
+arms:
+  b3:             {method: tca, advisor: llm, budget: 3}
+  b20:            {method: tca, advisor: llm, budget: 20}
+  q_periodic:     {method: tca, advisor: llm, query_rule: periodic}
+  q_stagnation:   {method: tca, advisor: llm, query_rule: stagnation}
+  no_memory:      {method: tca, advisor: llm, memory: false}
+  high_fe_rl:     {method: tca, advisor: none, max_fes: 200000}
+  high_fe_tca:    {method: tca, advisor: llm, max_fes: 200000}

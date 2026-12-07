@@ -1,0 +1,400 @@
+%% SLIM-SACCCA v2 manuscript DRAFT for Expert Systems with Applications.
+%% Repositioned around budgeted, trust-calibrated LLM advice.
+%% All result locations are red \todo{} placeholders: fill them ONLY from newly
+%% generated per-run raw records. Do not reuse numbers from planB_results.json.
+
+\documentclass[a4paper,fleqn]{cas-sc}
+
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage[title]{appendix}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{array}
+
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+\newcommand{\Acal}{\mathcal{A}}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\begin{document}
+
+\ExplSyntaxOn
+\bool_gset_true:N \g_stm_nologo_bool
+\ExplSyntaxOff
+
+\shorttitle{Budgeted, trust-calibrated LLM advice for evolutionary optimization}
+\shortauthors{Chu et al.}
+\title[mode = title]{When to Ask and How Much to Trust: Budgeted, Trust-Calibrated Large Language Model Advice for Adaptive Evolutionary Optimization in UAV and WSN Applications}
+
+\author[1]{Author-A}
+\author[1]{Author-B}
+\author[6]{Author-C}
+\author[3]{Author-D}
+\author[5]{Author-E}
+\author[2,4,5]{Author-F}
+\cormark[1]
+
+\affiliation[1]{organization={Institution 1, Institution 1}, city={Nanjing}, postcode={210044}, state={Jiangsu}, country={China}}
+\affiliation[2]{organization={Institution 1, Institution 1}, city={Nanjing}, postcode={210044}, state={Jiangsu}, country={China}}
+\affiliation[3]{organization={Department of Computer Science and Information Engineering, Institution 3}, city={Taichung}, country={Taiwan, China}}
+\affiliation[4]{organization={Department of Information Management, Institution 4}, city={Taichung}, postcode={41349}, country={Taiwan, China}}
+\affiliation[5]{organization={Institution 5}, city={Ostrava}, country={Czech Republic}}
+\affiliation[6]{organization={College of Marine Electrical Engineering, Institution 2}, city={Dalian}, country={China}}
+\cortext[cor1]{Corresponding author}
+
+\begin{abstract}
+Large language models (LLMs) are increasingly placed inside the loop of evolutionary optimizers, where they read the search state and recommend what the optimizer should do next. Such advice is semantically informative but also costly, slow, and occasionally wrong, and existing designs typically execute it as if it were reliable. This paper treats the LLM as a priced, untrusted advisor and the optimizer's learned controller as the learner, and casts runtime guidance as a budgeted bandit problem with expert advice. On this basis, SLIM-SACCCA with trust-calibrated advising (TCA) introduces three mechanisms. First, an evidence card summarizes landscape features computed from already-evaluated samples at no extra function evaluations, and the LLM must return a diagnosis that cites this evidence together with a falsifiable short-horizon prediction, which a verifier checks before and after execution. Second, the advice distribution is fused with a reinforcement-learning macro-strategy policy through exponentially weighted expert aggregation, so that trust in the LLM rises or falls with its realized benefit and, under standard assumptions, the controller is not substantially worse than the better of the learned policy and the advisor alone. Third, a budget-paced query rule decides when advice is worth its price from trust, controller uncertainty and stagnation risk, and an advice memory reuses past advice in similar evidence states without new calls. Because a numerical controller cannot read a problem description but an LLM can, applications are additionally described to the advisor by a problem card and equipped with a small library of domain operators, and the value of this semantic context is isolated by presenting the same instances with and without it. The evaluation on the CEC~2020 and CEC~2022 suites and on UAV task-assignment and wireless-sensor-network deployment instances is organized around six research questions, including matched-budget controls, the semantic-context ablation, adversarial advice-corruption stress tests, cost--performance frontiers and cross-model robustness. \todo{one sentence of quantitative findings from the new runs}
+\end{abstract}
+
+\begin{highlights}
+\item LLM runtime guidance is cast as a budgeted bandit with untrusted expert advice
+\item Diagnoses must cite landscape evidence and make predictions that are checked
+\item Trust in LLM advice is calibrated online from its realized search benefit
+\item A budget-paced query rule decides when LLM advice is worth its price
+\item Semantic-context ablation tests where LLM advice actually adds value
+\end{highlights}
+
+\begin{keywords}
+large language model \sep evolutionary optimization \sep dynamic algorithm configuration \sep trust calibration \sep UAV task assignment \sep sensor network deployment
+\end{keywords}
+
+\maketitle
+
+%% ============================================================================
+\section{Introduction}
+\label{sec:introduction}
+%% ============================================================================
+
+Adaptive parameter and strategy control is a long-standing lever for improving evolutionary algorithms (EAs). Success-history adaptation in JADE~\cite{zhang2009jade}, SHADE/L-SHADE~\cite{tanabe2014improving} and jSO~\cite{brest2017jso}, and multi-strategy designs such as MadDE~\cite{biswas2021improving}, adapt control parameters from numerical feedback. Learned dynamic algorithm configuration (DAC)~\cite{biedenkapp2020dac} goes one step further and trains reinforcement-learning (RL) policies that map search-state features to configuration decisions~\cite{sun2021lde,reijnen2022deep,guo2024rldas,ma2024gleet,guo2025reinforcement}. Learned controllers are fast and cheap at run time, but they generalize poorly when the deployed problem differs from the training distribution, and their numerical state gives them no explicit notion of \emph{why} the search behaves as it does.
+
+Large language models offer exactly this missing ingredient: they can read a description of the search state and produce a qualitative diagnosis together with a recommendation. LLMs have been used to generate entire heuristics offline~\cite{romera2024funsearch,liu2024eoh,ye2024reevo,van2024llamea}, to act as optimizers themselves~\cite{yang2024opro,liu2024lmea}, and to select operators or parameters during a run~\cite{zhong2025llmoa}. In the last setting, however, the LLM's output is usually executed as a command. Three practical facts are left unaddressed. LLM advice is \emph{priced}: each call adds latency and monetary cost that are often larger than an objective evaluation. It is \emph{unreliable}: models hallucinate and can give confident but wrong recommendations~\cite{huang2025hallucination}. And it is \emph{hard to audit}: a free-text diagnosis cannot be checked against what the optimizer actually observed.
+
+This paper argues that the central design questions for LLM-in-the-loop optimization are therefore not whether an LLM can help, but \emph{when to ask}, \emph{how much to trust} the answer, and \emph{how to verify} it. These questions have mature counterparts outside evolutionary computation. Student agents in RL learn from teachers under an advice budget~\cite{torrey2013teaching}; policy shaping combines a learner's policy with an external, possibly erroneous, advice distribution~\cite{griffith2013policy}; and the bandit-with-expert-advice framework provides aggregation rules whose performance is guaranteed relative to the best expert~\cite{freund1997decision,auer2002exp3}. We bring these ideas into the control loop of an evolutionary optimizer and make the LLM one priced, untrusted expert among several.
+
+A fourth question follows from this view: \emph{where} can an LLM advisor add anything that a learned numerical controller or a hand-written rule table cannot? On an anonymous black-box benchmark function the advisor sees the same numbers as the controller, and its advantage, if any, can only come from generic optimization knowledge. In an application, by contrast, the objective, the constraints and the meaning of the decision variables can be stated in natural language, and domain-specific moves such as rebalancing tasks between vehicles or relocating sensors toward uncovered risk zones become available. We therefore expect the value of LLM advice to grow with the semantic context available, and we design the method and the experiments so that this expectation can be falsified.
+
+The resulting method extends the SLIM-SACCCA optimizer with \emph{trust-calibrated advising} (TCA). The executor is a self-adaptive candidates cooperation and competition algorithm (SACCCA) derived from CCCA~\cite{cong2025novel}; a learned macro-strategy policy acts as the learner; and the LLM acts as the advisor. The contributions are as follows.
+
+\textbf{C1 (Formulation and trust-calibrated fusion).} Runtime LLM guidance is formulated as a budgeted bandit problem with expert advice over a discrete set of macro-strategies. The advice distribution, the learned policy and a uniform exploration expert are aggregated by exponentially weighted expert weights updated from realized search rewards. The LLM's weight is therefore an interpretable, online trust estimate, and under the standard assumptions of the EXP4 analysis the fused controller's cumulative reward is within $O(\sqrt{TK\ln N})$ of the best expert (Proposition~\ref{prop:noharm}).
+
+\textbf{C2 (Grounded, falsifiable, context-aware diagnosis).} An evidence card of landscape and search-dynamics features, computed only from already-evaluated solutions, is the LLM's input; for application problems it is complemented by a problem card describing the objective, constraints and variable semantics, and the action space is extended by a small library of domain operators. The LLM must return a diagnosis label from a finite vocabulary, the evidence fields it relies on, an advice distribution and a short-horizon prediction. A verifier rejects diagnoses that contradict the evidence and scores predictions after their horizon, turning diagnosis quality into a measurable quantity.
+
+\textbf{C3 (Budget-paced querying with advice memory).} A query rule estimates the value of a call from the current trust, the learned policy's uncertainty and the stagnation risk, and paces calls to a user-specified budget with a dual variable. An advice memory stores evidence--advice--utility triples and reuses advice in similar states instead of calling the LLM again.
+
+\textbf{C4 (Evaluation protocol for LLM-in-the-loop optimizers).} Beyond comparisons with strong evolutionary, learned-DAC and LLM-based baselines on CEC~2020, CEC~2022 and two application domains, the study includes matched-budget rule-based and random advisors; a semantic-context ablation in which the same application instances are presented with and without their problem card and with anonymized operator names; adversarial advice-corruption stress tests; cost--performance frontiers; and a second, cheaper LLM. All tables and figures are generated from released per-run records.
+
+The study answers six research questions: \textbf{RQ1} Is the method competitive with strong baselines? \textbf{RQ2} Do gains come from the advice content rather than from the extra control logic? \textbf{RQ3} Does the value of advice depend on the semantic context available to the advisor? \textbf{RQ4} What happens when the advisor is wrong? \textbf{RQ5} When is asking worth its price? \textbf{RQ6} Do the diagnoses reflect the actual search state, and are the conclusions robust to the choice of LLM?
+
+Section~\ref{sec:related_work} reviews related work. Section~\ref{sec:formulation} formalizes the problem. Section~\ref{sec:method} describes the method. Section~\ref{sec:setup} presents the experimental design, Section~\ref{sec:results} the results, and Section~\ref{sec:conclusions} concludes.
+
+%% ============================================================================
+\section{Related Work}
+\label{sec:related_work}
+%% ============================================================================
+
+\subsection{Large language models for evolutionary computation}
+
+Surveys distinguish LLMs used as stand-alone optimizers, as embedded components and as algorithm generators~\cite{wu2024evolutionary,he2025artificial,zhang2025systematic}. In the \emph{generator} line, FunSearch evolves programs with an LLM as the variation operator~\cite{romera2024funsearch}, EoH co-evolves natural-language thoughts and code~\cite{liu2024eoh}, ReEvo adds reflective feedback~\cite{ye2024reevo}, and LLaMEA generates and refines complete metaheuristics~\cite{van2024llamea}. These methods spend LLM calls offline and deploy a fixed algorithm. In the \emph{optimizer} line, OPRO prompts an LLM with previous solutions and scores~\cite{yang2024opro}, and LMEA uses the LLM as crossover and mutation operator~\cite{liu2024lmea}; every candidate then requires LLM inference, which limits dimensionality and budget. In the \emph{in-loop controller} line, the LLM periodically selects operators or parameters of a conventional EA~\cite{zhong2025llmoa,pluhacek2023leveraging}. This is the setting of the present work. To our knowledge, prior in-loop controllers execute the LLM's recommendation directly and do not model its cost, its reliability or the verifiability of its reasoning.
+
+\subsection{Learned dynamic algorithm configuration}
+
+DAC formulates per-step configuration as a sequential decision problem~\cite{biedenkapp2020dac}. In evolutionary computation, policy-gradient and deep-RL controllers adapt DE mutation and crossover settings~\cite{sun2021lde,reijnen2022deep,sharma2019rldde}, select among DE variants during a run~\cite{guo2024rldas}, tune the exploration--exploitation trade-off of particle swarms~\cite{ma2024gleet}, and learn from landscape features~\cite{guo2025reinforcement}; MetaBox provides a common benchmark for such meta-black-box optimizers~\cite{ma2023metabox}. These controllers are trained on a distribution of training problems and are known to degrade under distribution shift. TCA keeps a learned controller as the default decision maker and lets semantic advice correct it only to the extent that the advice proves useful on the current problem.
+
+\subsection{Landscape evidence}
+
+Exploratory landscape analysis (ELA) characterizes black-box problems through cheap numerical features~\cite{mersmann2011ela} and supports automated algorithm selection~\cite{kerschke2019automated}. Classical indicators include fitness--distance correlation~\cite{jones1995fdc}, the dispersion metric~\cite{lunacek2006dispersion} and nearest-better clustering~\cite{preuss2012nbc}. Most ELA pipelines draw a dedicated initial sample. TCA instead recomputes a small subset of such indicators online from the solutions that the optimizer has already evaluated, and uses them as the evidence that an LLM diagnosis must be consistent with.
+
+\subsection{Advice, trust and budgets in sequential decision making}
+
+Agents that receive advice under a budget must decide when to request it; Torrey and Taylor showed that the timing of advice matters as much as its amount~\cite{torrey2013teaching}. Policy shaping treats human feedback as a noisy distribution over actions and combines it with the learner's policy~\cite{griffith2013policy}. LLMs have similarly been used as sources of exploration goals or priors for RL agents~\cite{du2023ellm}. Exponentially weighted aggregation of expert predictions~\cite{freund1997decision} and its bandit-feedback variant EXP4~\cite{auer2002exp3} offer guarantees relative to the best expert without assuming that any expert is reliable, and bandits with knapsacks formalize decision making under resource budgets~\cite{badanidiyuru2018bwk}. TCA combines these ingredients for a setting in which the advisor is an LLM and the environment is an evolutionary search.
+
+\subsection{Reliability and cost of LLM calls}
+
+Hallucination remains a fundamental limitation of LLMs~\cite{huang2025hallucination}, and the cost of LLM usage has motivated cascades that call expensive models only when needed~\cite{chen2024frugalgpt}. TCA follows the same principle within an optimizer: an LLM call is a priced action whose value has to be estimated before it is made, and whose content has to be checked before and after it is used.
+
+\subsection{Positioning}
+
+Table~\ref{tab:positioning} contrasts the present work with representative approaches along the properties that motivate it.
+
+\begin{table*}[!t]
+\centering
+\small
+\caption{Positioning of TCA against representative LLM-based and learned optimizers. \checkmark: supported; --: not addressed. \todo{verify each cell against the cited papers}}
+\label{tab:positioning}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Method} & \textbf{LLM at run time} & \textbf{Learned controller} & \textbf{Evidence-checked} & \textbf{Trust calibration} & \textbf{Call budgeting} & \textbf{Applications} \\
+\midrule
+FunSearch / EoH / ReEvo / LLaMEA & -- & -- & -- & -- & -- & -- \\
+OPRO / LMEA & \checkmark & -- & -- & -- & -- & -- \\
+LLMOA & \checkmark & -- & -- & -- & -- & -- \\
+LDE / RL-DAS / GLEET & -- & \checkmark & -- & -- & -- & -- \\
+\textbf{SLIM-SACCCA + TCA} & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & UAV, WSN \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+%% ============================================================================
+\section{Problem Formulation}
+\label{sec:formulation}
+%% ============================================================================
+
+We consider minimization of $f:\Omega\subset\mathbb{R}^D\to\mathbb{R}$ under a budget of $F_{\max}$ function evaluations (FEs). The executor runs in iterations; every $\Delta$ iterations a controller selects a macro-strategy
+\[
+a_t\in\Acal=\Acal_{\mathrm{gen}}\cup\Acal_{\mathrm{dom}},\qquad \Acal_{\mathrm{gen}}=\{\textsc{explore},\ \textsc{exploit},\ \textsc{diversify},\ \textsc{intensify},\ \textsc{restart}\},
+\]
+which fixes the executor's operator mix for the next decision interval. $\Acal_{\mathrm{dom}}$ is empty for benchmark functions and contains a small library of domain operators for application problems (Section~\ref{sec:grounding}); $K=|\Acal|$ is $5$ or $8$. A run therefore contains $T\approx F_{\max}/(N\Delta)$ decisions, where $N$ is the population size.
+
+\begin{definition}[Decision reward]
+Let $\Delta_t=\max(0,\ f^{\mathrm{best}}_{t-1}-f^{\mathrm{best}}_{t})$ be the improvement of the best objective value during decision interval $t$, and $m_t$ the median of the last $W=5$ positive improvements of the run ($m_t=\Delta_t$ for the first one). The online reward is $r_t=\Delta_t/(\Delta_t+m_t)\in[0,1)$, with $r_t=0$ when the best value does not improve.
+\end{definition}
+The online reward is invariant to shifts and positive scalings of the objective and needs no knowledge of the optimum, which is unknown for the application problems; an interval that matches the recent typical gain receives $0.5$. It drives the expert weights, the online policy bias and the advice memory. The learned policy is trained offline on problems with known optimum $f^\star$ using the telescoping reward $\tilde r_t=\log_{10}(f^{\mathrm{best}}_{t-1}-f^\star+\epsilon)-\log_{10}(f^{\mathrm{best}}_{t}-f^\star+\epsilon)$, $\epsilon=10^{-8}$, whose episode return equals the number of decades by which the final error improves on the initial one. \todo{Supplement: in mixed runs on the training set the online reward agrees with $\tilde r_t$ (decision-level Spearman 0.78, action-ranking 0.67).}
+
+\begin{definition}[Experts]
+At decision $t$ each expert $j\in\{1,\dots,N_e\}$ supplies a distribution $\xi_{j,t}\in\Delta(\Acal)$. We use $N_e=3$: the learned policy $\xi_{1,t}=\pi_\theta(\cdot\mid s_t)$, the LLM advice $\xi_{2,t}=q_t$, and the uniform distribution $\xi_{3,t}=u$.
+\end{definition}
+
+\begin{definition}[Budgeted advised control]
+A query indicator $c_t\in\{0,1\}$ determines whether the LLM is called at decision $t$, subject to $\sum_t c_t\le B$. The goal is to maximize $\mathbb{E}[\sum_t r_t]$, and ultimately the final solution quality, subject to the call budget $B$.
+\end{definition}
+
+The formulation separates three questions answered in Section~\ref{sec:method}: what the advisor sees and must justify (grounding), how advice is combined with the learner (trust), and when the advisor is consulted (budget).
+
+%% ============================================================================
+\section{Method}
+\label{sec:method}
+%% ============================================================================
+
+\subsection{Overview}
+
+Fig.~\ref{fig:overview} shows the decision loop. At every decision point the executor's state is summarized as a feature vector $s_t$ for the learned policy and as an evidence card $e_t$ for the advisor. The query rule (Section~\ref{sec:query}) first consults the advice memory and calls the LLM only if no reusable advice exists and the estimated value of a call exceeds its current shadow price. A returned diagnosis is checked by the verifier (Section~\ref{sec:grounding}); accepted advice updates $q_t$. The trust-calibrated fusion (Section~\ref{sec:fusion}) mixes the three experts, samples $a_t$, and updates expert weights from $r_t$ after the interval. The pseudocode is given in Algorithm~\ref{alg:tca}.
+
+\begin{figure*}[!t]
+\centering
+\fbox{\parbox{0.9\textwidth}{\centering\vspace{2cm}\todo{New overview figure: executor $\to$ evidence card / state $\to$ query rule (memory, shadow price) $\to$ LLM $\to$ verifier $\to$ EXP4 fusion with learned policy $\to$ macro-strategy $\to$ executor; reward feeds trust weights and memory. Keep text minimal; no result numbers.}\vspace{2cm}}}
+\caption{Decision loop of SLIM-SACCCA with trust-calibrated advising.}
+\label{fig:overview}
+\end{figure*}
+
+\subsection{Executor and learned policy}
+
+The SACCCA executor performs self-learning, cooperative learning with SHADE-style current-to-pbest/1 mutation and an external archive, pairwise competition, and elimination-and-restart~\cite{cong2025novel,tanabe2014improving}. Continuous control parameters are adapted by success-history memories; each macro-strategy fixes the relative frequency of the four phases and the restart fraction (Supplementary Table~\todo{S-ref}). Two executor settings differ from the original SACCCA: a competition move is kept only if it does not worsen the moved candidate, because the unconditional move overwrote elite solutions and stalled convergence; and the executor's own stagnation-triggered restart is disabled, because restarting is one of the controller's actions. The learned policy $\pi_\theta$ is a two-layer network trained with PPO~\cite{schulman2017proximal} over the five generic macro-strategies on a training set of problems disjoint from all test problems (Section~\ref{sec:setup}). At test time the network is frozen, and a per-action bias added to its logits is adapted online by a bandit policy-gradient step on $r_t$; domain operators start from the mean generic logit, so the learner can also discover them. Its input $s_t$ is the numerical part of the evidence card.
+
+\subsection{Evidence card and grounded diagnosis}
+\label{sec:grounding}
+
+\textbf{Evidence card.} The card $e_t$ is computed from the current population and the most recently evaluated solutions; it requires no additional FEs. It contains the search progress $t/T$; normalized population diversity $\delta_t$ and its trend over the last three intervals; fitness--distance correlation $\mathrm{FDC}_t$ between fitness and distance to the current best~\cite{jones1995fdc}; the dispersion ratio between the best $10\%$ and all solutions~\cite{lunacek2006dispersion}; the nearest-better distance ratio as an indicator of multiple basins~\cite{preuss2012nbc}; the skewness of the fitness distribution; the offspring success rate $\mathrm{SR}_t$; the stagnation counter; and the normalized entropy $\hat H_t=H(\pi_\theta(\cdot\mid s_t))/\ln K$ of the learned policy. Each numerical value is also mapped to a qualitative level (low, medium, high) with fixed cut-points, so that the prompt contains both.
+
+\textbf{Problem card and domain operators.} For application problems the prompt additionally contains a fixed problem card: a short natural-language description of the decision variables, the objective terms and their weights, and the constraints. After the problem card, the prompt summarizes the current best solution in domain terms, for example the route lengths relative to the range limit, the number of vehicles over the limit and the number of critical tasks reached late for UAV task assignment, or the area coverage, high-risk coverage, disconnected sensors and too-close pairs for WSN deployment. The summary decomposes the objective of an already-evaluated solution and evaluates no new candidate. Each problem also exposes domain operators that act on the best $k$ solutions and whose evaluations are counted as FEs. For multi-UAV task assignment these are (i) moving a task from the most to the least loaded vehicle, (ii) a 2-opt improvement of one vehicle's route, and (iii) reinserting high-priority tasks first; for WSN deployment they are (i) moving the node with the smallest marginal coverage into the largest uncovered part of the area, (ii) the same move toward the largest uncovered high-risk gap, (iii) moving disconnected nodes toward the nearest connected component, and (iv) separating node pairs that violate the interference distance. The operators are equally available to the learned policy and to every control arm, so that their mere presence cannot explain differences between advisors. In the anonymized condition used in the semantic-context ablation, the problem card and the solution summary are removed and the operators are named \texttt{op1}, \texttt{op2}, \ldots
+
+\textbf{Structured diagnosis.} The LLM returns a JSON object containing (i) a label $\ell$ from the vocabulary $\mathcal{L}=\{$premature convergence, basin stagnation, slow progress, multi-basin exploration, healthy progress$\}$; (ii) the list of evidence fields supporting $\ell$; (iii) an advice distribution $\hat q\in\Delta(\Acal)$; and (iv) a prediction $(m,\,\mathrm{dir},\,h)$ stating that indicator $m$ will move in direction $\mathrm{dir}$ within $h$ intervals if the advice is followed. The prompt template is given in Appendix~\ref{app:prompt}.
+
+\textbf{Verifier.} Each label $\ell$ has a necessary evidence condition $\Gamma_\ell(e_t)$; for example, premature convergence requires low diversity before the final third of the budget, and multi-basin exploration requires a nearest-better ratio above its high cut-point. A diagnosis is rejected if $\Gamma_\ell(e_t)$ is false, if it cites fields that do not exist, or if $\hat q$ is not a valid distribution. Rejected diagnoses leave $q_t$ unchanged and are counted. For accepted diagnoses, the prediction is scored as hit or miss after $h$ intervals. The rejection rate and the prediction hit rate are reported as diagnosis-quality measures (RQ5). The verifier does not prove that a diagnosis is correct; it removes diagnoses that are inconsistent with the observed evidence.
+
+\textbf{Advice persistence.} Accepted advice is smoothed and stays in force until the next query, at which it expires whether or not the new advice is accepted:
+\begin{equation}
+q_t=\kappa^{\,t-t_q}\bigl((1-\epsilon)\hat q+\epsilon u\bigr)+\bigl(1-\kappa^{\,t-t_q}\bigr)u,
+\label{eq:ageing}
+\end{equation}
+where $t_q$ is the decision at which the advice was received, $\epsilon$ a smoothing constant and $\kappa\in(0,1]$ an optional decay factor; the default $\kappa=1$ keeps the advice unchanged until the next query. In the pilot study a per-decision decay ($\kappa=0.85$) left advice in force on only about $6\%$ of the decisions, too little for any advice to affect the search.
+
+\subsection{Trust-calibrated fusion}
+\label{sec:fusion}
+
+The controller samples actions from the mixture of experts
+\begin{equation}
+p_t(a)=(1-\gamma)\sum_{j=1}^{N_e}\frac{w_{j,t}}{W_t}\,\xi_{j,t}(a)+\frac{\gamma}{K},\qquad W_t=\sum_j w_{j,t},
+\label{eq:mixture}
+\end{equation}
+and after observing $r_t$ updates the weights with the importance-weighted reward estimates of EXP4~\cite{auer2002exp3}:
+\begin{equation}
+\hat r_t(a)=\frac{r_t\,\mathbf{1}[a=a_t]}{p_t(a_t)},\qquad
+w_{j,t+1}=w_{j,t}\exp\!\Bigl(\frac{\gamma}{K}\sum_{a\in\Acal}\xi_{j,t}(a)\,\hat r_t(a)\Bigr).
+\label{eq:exp4}
+\end{equation}
+The trust in the LLM is $\lambda_t=w_{2,t}/W_t$. It is initialized from a prior $\lambda_0$ and needs no hand-set thresholds. When no valid advice is in force (before the first accepted advice, or after a rejected query), the advisor is a \emph{sleeping expert}~\cite{freund1997sleeping}: the mixture uses the remaining experts with renormalized weights and $w_{2,t}$ is not updated, so that $\lambda_t$ is learned only from decisions on which advice was actually in force.
+
+\begin{proposition}[No substantial harm]
+\label{prop:noharm}
+Assume rewards in $[0,1]$ that are fixed in advance of the controller's randomization (oblivious rewards), and let $G_j=\sum_{t=1}^{T}\sum_a\xi_{j,t}(a)\,r_t(a)$ denote the expected reward of always following expert $j$ on the realized advice sequence. With $\gamma$ chosen as in Auer et al.~\cite{auer2002exp3}, the mixture~\eqref{eq:mixture}--\eqref{eq:exp4} satisfies
+\begin{equation}
+\max_j G_j-\mathbb{E}\Bigl[\sum_{t=1}^{T}r_t\Bigr]=O\!\left(\sqrt{T\,K\ln N_e}\right).
+\end{equation}
+\end{proposition}
+
+\textit{Remark.} The statement is the EXP4 bound~\cite{auer2002exp3} applied to our expert set; its value lies in the interpretation. Because the learned policy is one of the experts, consistently harmful advice can cost at most a sublinear amount relative to running the learned policy alone, and consistently useful advice is adopted at the same rate. The oblivious-reward assumption is an idealization: the executor's state depends on past actions. The bound is therefore a design rationale, and the adversarial-corruption experiments (RQ3) test the behaviour empirically.
+
+\subsection{Budget-paced querying and advice memory}
+\label{sec:query}
+
+\textbf{Value of a query.} A call is most useful when the advisor is trusted, the learner is uncertain, and the search is at risk. We use the score
+\begin{equation}
+g_t=\max(\lambda_t,\lambda_{\min})\cdot\hat H_t\cdot\rho_t,\qquad \rho_t=\max\Bigl(1-e^{-n^{\mathrm{stag}}_t/z_\rho},\ \mathbf{1}[\text{diversity collapse}]\Bigr),
+\label{eq:value}
+\end{equation}
+where the floor $\lambda_{\min}$ lets a distrusted advisor recover if it improves.
+
+\textbf{Budget pacing.} Pacing uses the FE progress $\rho_t\in[0,1]$ of the run rather than a decision count, which varies with population-size reduction and with the FE cost of the actions. The LLM is called at decision $t$ if $g_t\ge\mu_t$, the cooldown has expired and fewer than $\min\{B,\lceil B\rho_t\rceil+1\}$ calls have been made. The shadow price is updated by projected dual ascent,
+\begin{equation}
+\mu_{t+1}=\bigl[\mu_t+\eta_\mu\,(c_t-B\,(\rho_t-\rho_{t-1}))\bigr]_+,
+\label{eq:dual}
+\end{equation}
+which raises the threshold when calls are made faster than the budget allows and lowers it otherwise, in the spirit of budgeted bandits~\cite{badanidiyuru2018bwk}.
+
+\textbf{Advice memory.} Each accepted advice is stored as $(e,\hat q,\hat u)$, where $\hat u$ is the mean reward in the intervals after the advice minus the mean reward of the learned-policy-only intervals in the same run. Before calling the LLM, the most similar stored card is retrieved by cosine similarity; if the similarity exceeds $\sigma_{\mathrm{mem}}$ and $\hat u>0$, its advice is reused and no call is made. The memory is reset for every independent run in the main protocol; cross-instance reuse is evaluated separately.
+
+\begin{algorithm}[!t]
+\caption{SLIM-SACCCA with trust-calibrated advising (one run)}
+\label{alg:tca}
+\begin{algorithmic}[1]
+\Require budget $F_{\max}$, call budget $B$, pretrained policy $\pi_\theta$, LLM advisor
+\State initialize population, weights $w_{j,1}$ from $\lambda_0$, $q_1\gets u$, $\mu_1\gets\mu_0$, memory $\mathcal{M}\gets\emptyset$
+\For{$t=1,2,\dots$ while FEs $<F_{\max}$}
+  \State compute $s_t$ and evidence card $e_t$ \Comment{no extra FEs}
+  \State compute $g_t$ by \eqref{eq:value}; $c_t\gets0$
+  \If{$g_t\ge\mu_t$ and cooldown expired and calls $<B$}
+    \If{memory hit in $\mathcal{M}$ for $e_t$} \State $q_t\gets$ stored advice
+    \Else \State call LLM; $c_t\gets1$; \textbf{if} verifier accepts \textbf{then} update $q_t$, add to $\mathcal{M}$
+    \EndIf
+  \EndIf
+  \State form $q_t$ by \eqref{eq:ageing}; sample $a_t\sim p_t$ by \eqref{eq:mixture}
+  \State run executor for $\Delta$ iterations under $a_t$; observe $r_t$
+  \State update $w_{j,t+1}$ by \eqref{eq:exp4}, $\mu_{t+1}$ by \eqref{eq:dual}; score due predictions; update $\hat u$ in $\mathcal{M}$
+\EndFor
+\State \Return best solution found
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Computational cost}
+
+The evidence card costs $O(N^2D)$ per decision for pairwise distances, which is of the same order as one competition phase of the executor. The fusion and pacing updates cost $O(KN_e)$. LLM latency and token cost are bounded by $B$ calls per run and are reported separately from FE-based comparisons.
+
+%% ============================================================================
+\section{Experimental Design}
+\label{sec:setup}
+%% ============================================================================
+
+Every contribution is tested by a dedicated experiment (Table~\ref{tab:rq_map}). The main comparison uses 30 runs per configuration; the mechanism experiments E2--E6 use 20 paired runs on a core subset, which keeps the number of LLM calls and runs moderate while preserving paired comparisons. All configurations share a common seed list, and all statistics, tables and figures are generated by scripts from the released per-run records.
+
+\begin{table*}[!t]
+\centering
+\small
+\caption{Research questions, contributions and experiments. Core subset: CEC~2022 $F_2$, $F_4$, $F_6$, $F_8$, $F_{11}$, $F_{12}$ at $D=20$ (two basic, two hybrid, two composition functions, selected by a pre-stated screen with the advisor-free arms: at least half of 15 runs must end at distinct values, which excludes functions solved to a shared plateau) and the medium and large instances of both applications. Calls are LLM calls before response memoization, at $B=10$ unless varied.}
+\label{tab:rq_map}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllllr}
+\toprule
+\textbf{RQ} & \textbf{Contribution} & \textbf{Experiment} & \textbf{Problems} & \textbf{Runs} & \textbf{LLM calls} \\
+\midrule
+-- & -- & E0: advisor selection & training set & 5 & 1{,}200 \\
+RQ1 competitiveness & all & E1: comparison with 11 baselines & CEC~2020, CEC~2022, applications & 30 & 12{,}000 \\
+RQ2 content vs.\ control logic & C1, C2 & E2: matched-budget advisor and fusion controls & core subset & 20 & 6{,}000 \\
+RQ3 semantic context & C2 & E3: problem card and operator names removed & six application instances & 20 & 1{,}200 \\
+RQ4 wrong advice & C1 & E4: adversarial corruption, with and without trust & core subset & 20 & 8{,}000 \\
+RQ5 value of asking & C3 & E5: call budgets, query rules, memory & core subset & 20 & 10{,}600 \\
+RQ6 diagnosis and robustness & C2, C1--C3 & E6: logs, expert ratings, second LLM, held-out training instances & core subset & 20 & 3{,}600 \\
+\midrule
+\multicolumn{5}{l}{Total} & $\approx$42{,}600 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Problem sets}
+
+\textbf{Training set.} The learned policy $\pi_\theta$ is trained, and the TCA hyperparameters ($\gamma$, $\kappa$, $\lambda_0$, $\lambda_{\min}$, $\eta_\mu$, $\sigma_{\mathrm{mem}}$, $z_\rho$) are tuned, on new shifted and rotated instances of classical functions (Sphere, Ellipsoid, Rosenbrock, Rastrigin, Schwefel, Griewank, Ackley, Weierstrass) at $D\in\{10,20\}$. The advisor model is selected on the same set (E0). No test instance is used for training, tuning or model selection.
+
+\textbf{Benchmark test set.} The CEC~2022 suite (12 functions)~\cite{cec2022spec} at $D=10$ and $D=20$, and the CEC~2020 suite (10 functions)~\cite{cec2020spec} at $D=20$. Benchmark functions carry no problem card and no domain operators; they are the semantics-poor setting. Several of them share base functions with the training set, so this split is disjoint at the instance level only.
+
+\textbf{Application test set.} Multi-UAV cooperative task assignment and forest-fire WSN deployment at three scales each (Supplementary Section~\todo{S-ref}). They are the semantics-rich and out-of-distribution setting. The UAV problem keeps the instance generator and solution encoding of the earlier SLIM-SACCCA study but corrects its objective: there, the base lay in a corner with a 1{,}000\,m range while targets were on average 700--830\,m away, so every solution violated the range and the overrun penalty dominated; every task was always assigned, so the priority and coverage terms were constant. Here the base is at the centre, the range is $1.2$ times the longest route of an angular-sweep heuristic (so feasible solutions exist and the constraint binds), and the cost is $0.35$ total distance $+\,0.25$ makespan $+\,0.40$ priority-weighted arrival distance (weights 1, 2, 4, 8) $+\,10$ total overrun, each divided by the range. Development variants of both problems with other instance seeds are used for all tuning; the test instances are never used for it.
+
+\subsection{Budgets, accounting and advisor}
+
+The main FE budget (E1) is $200{,}000$ FEs, which equals the official CEC~2022 budget at $D=10$ and is lower than the official budgets at $D=20$. The mechanism experiments E0 and E2--E6 use $50{,}000$ FEs, because at $200{,}000$ FEs most arms converged to the same values in the pilot study and control differences were no longer visible; E5 repeats $B\in\{0,10\}$ at $200{,}000$ FEs. With $N=100$ and $\Delta=10$ the main budget gives about 230 decision points per run, and the default call budget is $B=10$. LLM calls are not counted as FEs; call count, tokens, cost, latency and wall-clock time are recorded per call. Prompts are compact (about 900 input and 200 output tokens). Decoding uses temperature $0$, and responses are memoized by the hash of the exact prompt, model and provider, so that identical requests are answered from the log; the memoization rate is reported, and a subset of runs is repeated with live calls.
+
+Advisors are accessed through OpenRouter~\cite{openrouter2024} with a fixed serving provider and no fallback. In E0, four low-cost candidates, including the open-weight Llama-3.1-8B-Instruct~\cite{dubey2024llama3}, Mistral-Nemo, gpt-oss-20b and GLM-5.3-Flash, are run on six training functions; the main advisor is the cheapest candidate that reaches at least $95\%$ schema-valid responses and $80\%$ verifier acceptance, a rule fixed before the experiment. Only GLM-5.3-Flash met both thresholds ($99.2\%$ and $91.3\%$; Table~\todo{E0}); it is used with temperature $0$, low reasoning effort and JSON-schema output, and the cheaper gpt-oss-20b serves as the second advisor in RQ6. \todo{serving provider}
+
+\subsection{Experiments}
+
+\textbf{E1 (RQ1).} SLIM-SACCCA with TCA and its learned-policy-only variant are compared with jSO~\cite{brest2017jso}, LSHADE-RSP~\cite{stanovov2018lshade}, MadDE~\cite{biswas2021improving}, NL-SHADE-LBC~\cite{stanovov2022nlshadelbc}, EA4eig~\cite{bujok2022ea4eig}, CMA-ES~\cite{nomura2025cma}, the learned DAC methods LDE~\cite{sun2021lde}, RL-DAS~\cite{guo2024rldas} and GLEET~\cite{ma2024gleet} from MetaBox~\cite{ma2023metabox}, and the official LLaMEA~\cite{van2024llamea} and EoH~\cite{liu2024eoh}, whose generation token budget equals the total token usage of TCA on the same problem family. Baselines use their published default parameters. On the applications, the executor with the domain operators selected uniformly at random is added as a reference, so that the contribution of the operators themselves is visible.
+
+\textbf{E2 (RQ2).} Seven arms share the executor, the learned policy, the operator library, the query rule and the call budget, and differ only in the advice source or fusion rule: learned policy only; rule-based advisor on the same evidence card; random advisor; LLM without verifier; LLM with fixed trust $\lambda=0.5$; LLM with full trust $\lambda=1$, i.e.\ executing advice directly; and full TCA.
+
+\textbf{E3 (RQ3).} On the six application instances, full TCA is run with the problem card and descriptive operator names and in the anonymized condition, alongside the learned-policy-only and rule-based arms. The difference between the two LLM conditions estimates the value of semantic context; the CEC results of E2 provide the semantics-poor reference.
+
+\textbf{E4 (RQ4).} A fraction $p\in\{0.5,1\}$ of accepted advice is replaced by advice that puts all mass on the action the LLM ranked last, both for full TCA and for the full-trust arm.
+
+\textbf{E5 (RQ5).} The call budget is varied over $B\in\{0,3,10,20\}$; at $B=10$ the budget-paced rule is compared with periodic and stagnation-triggered querying, and the advice memory is switched off. The comparison $B\in\{0,10\}$ is repeated at $200{,}000$ FEs.
+
+\textbf{E6 (RQ6).} From the logs of E1--E5 we report verifier rejection rates, prediction hit rates against a random-prediction baseline, and the agreement of diagnosis labels with the known CEC function classes; two authors independently rate 100 randomly sampled diagnoses, and Cohen's $\kappa$ is reported. Full TCA is repeated on the core subset with the cheapest non-selected candidate advisor, and the learned-policy-only and full TCA arms are compared on held-out training-distribution instances.
+
+\subsection{Statistical analysis}
+
+In E1, the Wilcoxon rank-sum test with Holm correction~\cite{holm1979simple} at $\alpha=0.05$ compares the proposed method with each competitor per problem, summarized as $+/{=}/-$. In E2--E6, arms share the executor and seeds, and the paired Wilcoxon signed-rank test with Holm correction is used. The Vargha--Delaney $A_{12}$ effect size~\cite{vargha2000a12} is reported throughout, and the Friedman test with the Nemenyi post-hoc test and critical-difference diagrams summarizes results across problems~\cite{demsar2006statistical}. Results are reported as median and interquartile range, with mean and standard deviation in the supplement.
+
+%% ============================================================================
+\section{Results}
+\label{sec:results}
+%% ============================================================================
+
+\subsection{RQ1: Comparison with baselines}
+\todo{Per-problem median/IQR tables with $+/{=}/-$; CD diagrams per suite; FE-axis convergence curves with IQR bands; application boxplots and best-solution plots. On CEC the expected claim is competitiveness, not dominance over CEC-winning algorithms.}
+
+\subsection{RQ2: Is the advice content responsible?}
+\todo{Matched-budget control table; which controls differ significantly from full TCA, separately for CEC and applications.}
+
+\subsection{RQ3: Does semantic context matter?}
+\todo{Problem card vs.\ anonymized on the six application instances; gap compared with the LLM-vs-rule gap on CEC.}
+
+\subsection{RQ4: Behaviour under wrong advice}
+\todo{Trust trajectories $\lambda_t$ for $p\in\{0,0.5,1\}$; final performance versus $p$ for TCA and full trust, with the learned-policy-only level as reference.}
+
+\subsection{RQ5: When is asking worth its price?}
+\todo{Cost--performance frontier over $B$; query rules at equal budget; memory hit rate; effect of the FE budget.}
+
+\subsection{RQ6: Diagnosis quality and robustness}
+\todo{Rejection and prediction-hit rates, label agreement, Cohen's $\kappa$; annotated case-study timeline; second-advisor results; held-out training-distribution instances.}
+
+\subsection{Limitations}
+The method depends on an external or locally served LLM whose behaviour can drift across versions; the deterministic fallback and the trust mechanism limit, but do not remove, this dependence. Proposition~\ref{prop:noharm} relies on an oblivious-reward idealization. The application problems are synthetic instances motivated by civilian monitoring scenarios. \todo{add limitations revealed by the results}
+
+%% ============================================================================
+\section{Conclusions}
+\label{sec:conclusions}
+%% ============================================================================
+
+This paper treated LLM guidance inside an evolutionary optimizer as priced, untrusted advice and showed how to decide when to ask for it, how much to trust it and how to check it. \todo{Summarize the answers to RQ1--RQ6 from the new results.} Future work includes cross-instance advice reuse, multi-objective extensions and locally fine-tuned advisors.
+
+\section*{Declarations}
+\begin{itemize}
+\item \textbf{Funding}~The authors did not receive external funding for this research.
+\item \textbf{Competing interests}~The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+\item \textbf{Data and code availability}~Source code, configurations, prompts, per-run records and analysis scripts are available at \href{https://github.com/anonymous/repository}{the project repository} \todo{release tag}.
+\item \textbf{Declaration of generative AI use}~\todo{state LLM use in the method and any use in writing}
+\item \textbf{CRediT}~\todo{update contributions}
+\end{itemize}
+
+\begin{appendices}
+\section{Advisor prompt and output schema}
+\label{app:prompt}
+\todo{Insert the final system prompt, the evidence-card template, the JSON schema (label, evidence, advice, prediction), one real request--response pair from a logged run, and the verifier conditions $\Gamma_\ell$.}
+\end{appendices}
+
+\bibliographystyle{cas-model2-names}
+\bibliography{../eswa/references,references_v2_additions}
+
+\clearpage
+\end{document}

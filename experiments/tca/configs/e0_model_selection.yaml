@@ -1,0 +1,15 @@
+# E0: choose the advisor model on the TRAINING set only (no test instance).
+# Rule fixed in advance: among models with >= 95% schema-valid responses and
+# >= 80% verifier acceptance, choose the lowest cost per call.
+name: e0_model_selection
+problems: [train_e0]
+seeds: {start: 9000, count: 5}
+max_fes: 50000
+policy_path: results/tca/policy/policy.pt
+llm: {mode: live, temperature: 0.0, max_tokens: 800, cache_dir: results/tca/llm_cache}
+arms:
+  rl_only:          {method: tca, advisor: none}
+  m_mistral_nemo:   {method: tca, advisor: llm, llm: {model: mistralai/mistral-nemo}}
+  m_llama31_8b:     {method: tca, advisor: llm, llm: {model: meta-llama/llama-3.1-8b-instruct}}
+  m_glm53_flash:    {method: tca, advisor: llm, llm: {model: z-ai/glm-5.3-flash, reasoning_effort: low}}
+  m_gpt_oss_20b:    {method: tca, advisor: llm, llm: {model: openai/gpt-oss-20b, reasoning_effort: low}}

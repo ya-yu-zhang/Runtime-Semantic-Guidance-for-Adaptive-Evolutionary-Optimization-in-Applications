@@ -1,0 +1,83 @@
+# Plan B: SCI First-Tier Journal Submission Experiments Configuration
+#
+# This configuration matches the paper's experimental setup exactly
+# PRIMARY configuration: configs/default.yaml
+#
+# Note: CEC standard is typically 10,000×D FEs, but this study uses a fixed 50,000 FEs
+# to reduce LLM API call costs; all algorithms use the same budget to ensure fairness.
+
+experiment_parameters:
+  n_runs: 30           # Paper Section V: 30 independent runs
+  max_fes: 50000       # Paper Section V: 50,000 FEs budget
+  max_iter: 500        # Paper Appendix B: 500 iterations
+  pop_size: 100        # Paper Section V: population size 100
+
+problem_dimensions:
+  cec2020_dim: 30      # Paper Section V: CEC2020 at 30D
+  cec2022_dim: 20      # Paper Section V: CEC2022 at 20D
+
+paper_reference:
+  results: 'results/planB/planB_results.json'
+  status: 'frozen_aggregate_reference'
+  seed_formula: '42 + 100 * run_id'
+
+# Paper Section V.A.2 Baseline Algorithms (9 total)
+baseline_algorithms:
+  all:
+    - 'SLIM-SACCCA'    # Proposed method
+    - 'MadDE'          # Multi-population adaptive DE (2024)
+    - 'LSHADE-RSP'     # Enhanced SHADE (2020)
+    - 'LLaMEA'         # Internal key; public paper label is LLaMEA-proxy
+    - 'GA'             # Genetic Algorithm
+    - 'PSO'            # Particle Swarm Optimization
+    - 'DE'             # Differential Evolution
+    - 'WOA'            # Whale Optimization Algorithm
+    - 'GWO'            # Grey Wolf Optimizer
+
+# Application-specific settings (actual experiment configuration)
+# Note: Actual experiments use configs/default.yaml
+# This file serves as a reference only; PRIMARY config is configs/default.yaml
+applications:
+  # UAV scale configuration - unified 1000x1000m area (surveillance scenario)
+  # Dimension = num_targets x 2 (assignment + sequence priority)
+  uav:
+    scales:
+      small:
+        uavs: 5          # 5 UAVs
+        targets: 20      # 20 tasks
+        area: [1000, 1000] # 1000x1000m (surveillance scenario)
+        dim: 40          # 20 * 2
+      medium:
+        uavs: 8          # 8 UAVs
+        targets: 50      # 50 tasks
+        area: [1000, 1000] # 1000x1000m (surveillance scenario)
+        dim: 100         # 50 * 2
+      large:
+        uavs: 15         # 15 UAVs
+        targets: 100     # 100 tasks
+        area: [1000, 1000] # 1000x1000m (surveillance scenario)
+        dim: 200         # 100 * 2
+
+  # WSN scale configuration - 1000x1000m forest fire monitoring area
+  wsn:
+    area: [1000, 1000]   # 1000x1000m forest fire monitoring area
+    high_risk_zones:
+      - {x: 200, y: 200, radius: 120, priority: 'high', name: 'Zone A'}
+      - {x: 800, y: 800, radius: 100, priority: 'high', name: 'Zone B'}
+    base_station: [500, 500]
+    scales:
+      small:
+        nodes: 30        # 30 nodes
+        sensing_r: 50    # Sensing radius 50m
+        comm_r: 100      # Communication radius 100m
+        dim: 60          # 30 * 2
+      medium:
+        nodes: 60        # 60 nodes
+        sensing_r: 50    # Sensing radius 50m
+        comm_r: 100      # Communication radius 100m
+        dim: 120         # 60 * 2
+      large:
+        nodes: 100       # 100 nodes
+        sensing_r: 50    # Sensing radius 50m
+        comm_r: 100      # Communication radius 100m
+        dim: 200         # 100 * 2

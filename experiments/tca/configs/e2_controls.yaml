@@ -1,0 +1,15 @@
+# E2 (RQ2): matched-budget controls; same executor, policy, query rule, budget.
+name: e2_controls
+problems: [core]
+seeds: {start: 0, count: 20}
+max_fes: 50000
+policy_path: results/tca/policy/policy.pt
+llm: {model: z-ai/glm-5.3-flash, reasoning_effort: low, mode: live, temperature: 0.0, max_tokens: 800, cache_dir: results/tca/llm_cache}
+arms:
+  rl_only:        {method: tca, advisor: none}
+  rule:           {method: tca, advisor: rule}
+  random:         {method: tca, advisor: random}
+  no_verifier:    {method: tca, advisor: llm, verifier: false}
+  fixed_trust:    {method: tca, advisor: llm, fusion: fixed, fixed_lambda: 0.5}
+  full_trust:     {method: tca, advisor: llm, fusion: full_trust}
+  tca:            {method: tca, advisor: llm}

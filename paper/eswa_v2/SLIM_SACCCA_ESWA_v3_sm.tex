@@ -1,0 +1,418 @@
+%% Manuscript for Expert Systems with Applications (anonymized version for double-anonymized review).
+%% Assembled from v3_body_template.tex by build_v3.py; all result numbers are generated from the
+%% per-run and counterfactual records.
+
+\documentclass[a4paper,fleqn,doubleblind]{cas-sc}
+
+\usepackage[style=apa,backend=biber,language=american]{biblatex}
+\DeclareLanguageMapping{american}{american-apa}
+\addbibresource{../eswa/references.bib}
+\addbibresource{references_v2_additions.bib}
+\addbibresource{references_v3_additions.bib}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage[title]{appendix}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{capt-of}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.75}\setcounter{topnumber}{3}\setcounter{totalnumber}{5}
+\renewcommand{\dbltopfraction}{0.9}\renewcommand{\dblfloatpagefraction}{0.7}\setcounter{dbltopnumber}{3}
+\lstset{basicstyle=\scriptsize\ttfamily,breaklines=true,columns=fullflexible,aboveskip=4pt,belowskip=4pt,frame=single,framesep=2pt,xleftmargin=2pt,xrightmargin=2pt,upquote=true}
+
+\newcommand{\Acal}{\mathcal{A}}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\begin{document}
+\ExplSyntaxOn
+\bool_gset_true:N \g_stm_nologo_bool
+\ExplSyntaxOff
+\shorttitle{Supplementary material}
+\shortauthors{}
+\title[mode=title]{Supplementary Material for ``When Is Large Language Model Advice Worth Asking For?''}
+\begin{abstract}
+Per-problem results and statistics, diagnosis-quality measures, the advisor inputs, and all hyperparameters and experiment configurations of the main paper. All tables are generated from the per-run records.
+\end{abstract}
+\maketitle
+\renewcommand{\thetable}{S\arabic{table}}
+\section*{S1. Per-problem results of E1}
+\begin{table}[pos=htbp]
+\centering\scriptsize
+\caption{E1: median (IQR) of the final $\log_{10}$ gap over 20 runs; best median marked with $^{*}$. Lower is better.}
+\label{tab:s1}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Problem & Gated & Policy & Follow & Mix & EXP4 & LSHADE-RSP & jSO & MadDE & CMA-ES \\
+\midrule
+CEC22 $F_{2}$ & 1.691 (0.039) & 1.691 (0.039) & 1.691 (0.000) & 1.691 (0.039) & 1.691 (0.010) & 1.691 (0.000)$^{*}$ & 1.691 (0.010)$^{*}$ & 1.691 (0.000)$^{*}$ & 2.086 (0.161) \\
+CEC22 $F_{4}$ & 1.820 (0.187) & 1.832 (0.187) & 1.833 (0.130) & 1.857 (0.142) & 1.839 (0.167) & 1.591 (0.186)$^{*}$ & 1.774 (0.163) & 1.825 (0.163) & 1.799 (0.262) \\
+CEC22 $F_{6}$ & 4.385 (0.236) & 4.385 (0.236) & 4.455 (0.186) & 4.383 (0.130) & 4.443 (0.185) & 3.709 (0.555) & 1.718 (0.642)$^{*}$ & 3.467 (0.556) & 5.962 (2.470) \\
+CEC22 $F_{8}$ & 1.366 (9.398) & 1.366 (9.398) & 1.408 (2.406) & 1.400 (0.049) & 1.406 (2.395) & 1.346 (0.168) & 1.241 (9.426)$^{*}$ & 1.388 (9.412) & 3.686 (0.363) \\
+CEC22 $F_{11}$ & -5.467 (0.443) & -5.467 (0.443) & -4.333 (0.747) & -4.896 (0.507) & -4.579 (0.880) & -8.000 (0.000)$^{*}$ & -7.999 (0.001) & -7.920 (0.080) & 3.198 (0.064) \\
+CEC22 $F_{12}$ & 2.358 (0.019) & 2.358 (0.019) & 2.359 (0.023) & 2.356 (0.018) & 2.360 (0.022) & 2.350 (0.003)$^{*}$ & 2.353 (0.006) & 2.355 (0.004) & 2.442 (0.056) \\
+UAV large t1 & 1.193 (0.329)$^{*}$ & 1.376 (0.111) & 1.282 (0.256) & 1.354 (0.203) & 1.216 (0.248) & 1.282 (0.074) & 2.011 (0.014) & 1.685 (0.043) & 1.793 (0.046) \\
+UAV large t2 & 1.284 (0.255) & 1.321 (0.170) & 1.276 (0.318)$^{*}$ & 1.296 (0.208) & 1.422 (0.208) & 1.305 (0.077) & 2.017 (0.009) & 1.686 (0.046) & 1.786 (0.086) \\
+UAV large t3 & 1.092 (0.465)$^{*}$ & 1.219 (0.406) & 1.142 (0.318) & 1.213 (0.330) & 1.216 (0.236) & 1.183 (0.105) & 1.966 (0.011) & 1.634 (0.029) & 1.723 (0.089) \\
+UAV medium t1 & -0.183 (0.055) & -0.196 (0.041) & -0.188 (0.048) & -0.206 (0.040) & -0.190 (0.083) & -0.219 (0.014)$^{*}$ & -0.139 (0.984) & -0.069 (0.184) & 0.421 (0.546) \\
+UAV medium t2 & -0.127 (0.301) & -0.120 (0.250) & -0.092 (0.155) & -0.154 (0.062) & -0.114 (0.255) & -0.178 (0.011)$^{*}$ & 0.671 (0.934) & 0.514 (0.196) & 0.526 (0.326) \\
+UAV medium t3 & -0.172 (0.059) & -0.176 (0.036) & -0.191 (0.028) & -0.189 (0.031) & -0.177 (0.058) & -0.205 (0.016)$^{*}$ & 0.448 (0.708) & 0.102 (0.194) & 0.422 (0.772) \\
+WSN large t1 & 0.832 (0.035) & 0.835 (0.031) & 0.812 (0.042)$^{*}$ & 0.826 (0.054) & 0.823 (0.052) & 0.836 (0.010) & 1.108 (0.031) & 0.957 (0.018) & 1.177 (0.113) \\
+WSN large t2 & 0.810 (0.076) & 0.838 (0.069) & 0.798 (0.040) & 0.780 (0.059)$^{*}$ & 0.816 (0.076) & 0.831 (0.012) & 1.073 (0.018) & 0.944 (0.019) & 1.203 (0.098) \\
+WSN large t3 & 0.769 (0.059)$^{*}$ & 0.777 (0.044) & 0.780 (0.056) & 0.782 (0.050) & 0.774 (0.029) & 0.811 (0.016) & 1.161 (0.030) & 0.976 (0.036) & 1.213 (0.102) \\
+WSN medium t1 & 0.956 (0.012) & 0.970 (0.030) & 0.955 (0.034)$^{*}$ & 0.959 (0.016) & 0.958 (0.021) & 0.969 (0.005) & 1.147 (0.019) & 1.067 (0.046) & 1.204 (0.082) \\
+WSN medium t2 & 0.951 (0.020) & 0.957 (0.024) & 0.949 (0.016) & 0.944 (0.018)$^{*}$ & 0.949 (0.027) & 0.958 (0.004) & 1.128 (0.016) & 1.026 (0.019) & 1.239 (0.093) \\
+WSN medium t3 & 0.933 (0.020) & 0.928 (0.020) & 0.927 (0.023) & 0.928 (0.028) & 0.916 (0.027)$^{*}$ & 0.945 (0.009) & 1.216 (0.043) & 1.131 (0.046) & 1.279 (0.038) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\section*{S2. Per-problem statistical comparison}
+\begin{table}[pos=htbp]
+\centering\scriptsize
+\caption{E1: per-problem comparison of the gated optimizer with each arm. Entries are the Vargha--Delaney $A_{12}$ (probability that a gated run ends with a lower gap; 0.5: no difference). Superscripts mark a significant paired Wilcoxon signed-rank test over the 20 seeds after Holm correction across the 18 problems ($\alpha=0.05$): $+$ gated better, $-$ gated worse. Last row: number of problems on which the gated optimizer is better / not different / worse.}
+\label{tab:s2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Problem & Policy & Follow & Mix & EXP4 & LSHADE-RSP & jSO & MadDE & CMA-ES \\
+\midrule
+CEC22 $F_{2}$ & 0.50 & 0.82$^{+}$ & 0.64 & 0.78 & 0.30 & 0.28 & 0.30 & 0.93$^{+}$ \\
+CEC22 $F_{4}$ & 0.50 & 0.53 & 0.54 & 0.46 & 0.16$^{-}$ & 0.38 & 0.47 & 0.47 \\
+CEC22 $F_{6}$ & 0.50 & 0.60 & 0.53 & 0.56 & 0.02$^{-}$ & 0.00$^{-}$ & 0.01$^{-}$ & 1.00$^{+}$ \\
+CEC22 $F_{8}$ & 0.50 & 0.70 & 0.67 & 0.69 & 0.35 & 0.57 & 0.55 & 1.00$^{+}$ \\
+CEC22 $F_{11}$ & 0.50 & 0.94$^{+}$ & 0.85$^{+}$ & 0.91$^{+}$ & 0.05$^{-}$ & 0.00$^{-}$ & 0.00$^{-}$ & 1.00$^{+}$ \\
+CEC22 $F_{12}$ & 0.50 & 0.47 & 0.47 & 0.52 & 0.30 & 0.35 & 0.40 & 0.94$^{+}$ \\
+UAV large t1 & 0.75 & 0.56 & 0.67 & 0.56 & 0.59 & 1.00$^{+}$ & 1.00$^{+}$ & 1.00$^{+}$ \\
+UAV large t2 & 0.58 & 0.49 & 0.48 & 0.69 & 0.52 & 1.00$^{+}$ & 1.00$^{+}$ & 1.00$^{+}$ \\
+UAV large t3 & 0.56 & 0.51 & 0.50 & 0.56 & 0.57 & 1.00$^{+}$ & 1.00$^{+}$ & 1.00$^{+}$ \\
+UAV medium t1 & 0.48 & 0.50 & 0.39 & 0.48 & 0.21$^{-}$ & 0.78$^{+}$ & 0.98$^{+}$ & 0.88$^{+}$ \\
+UAV medium t2 & 0.50 & 0.51 & 0.35 & 0.47 & 0.07$^{-}$ & 0.83$^{+}$ & 0.86$^{+}$ & 0.86$^{+}$ \\
+UAV medium t3 & 0.44 & 0.36 & 0.34 & 0.51 & 0.20$^{-}$ & 0.94$^{+}$ & 0.96$^{+}$ & 0.81$^{+}$ \\
+WSN large t1 & 0.59 & 0.38 & 0.43 & 0.47 & 0.59 & 1.00$^{+}$ & 1.00$^{+}$ & 1.00$^{+}$ \\
+WSN large t2 & 0.67 & 0.48 & 0.48 & 0.60 & 0.68 & 1.00$^{+}$ & 1.00$^{+}$ & 1.00$^{+}$ \\
+WSN large t3 & 0.65 & 0.58 & 0.59 & 0.58 & 0.88$^{+}$ & 1.00$^{+}$ & 1.00$^{+}$ & 1.00$^{+}$ \\
+WSN medium t1 & 0.76 & 0.57 & 0.59 & 0.57 & 0.86$^{+}$ & 1.00$^{+}$ & 1.00$^{+}$ & 1.00$^{+}$ \\
+WSN medium t2 & 0.58 & 0.49 & 0.38 & 0.44 & 0.68 & 1.00$^{+}$ & 1.00$^{+}$ & 1.00$^{+}$ \\
+WSN medium t3 & 0.47 & 0.42 & 0.47 & 0.33 & 0.75 & 1.00$^{+}$ & 1.00$^{+}$ & 1.00$^{+}$ \\
+\midrule
+$+/=/-$ & 0/18/0 & 2/16/0 & 1/17/0 & 1/17/0 & 2/10/6 & 12/4/2 & 12/4/2 & 17/1/0 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\section*{S3. Diagnosis quality}
+Table~\ref{tab:s3} reports the verifier's rejection rate and the hit rate of the advisor's falsifiable short-horizon predictions for the three arms that query at every candidate point (E1); the gated arm queries selectively and does not score predictions. A prediction is a hit if the named indicator moves in the stated direction within the stated horizon. Most predictions concern the best value and say that it will improve, which happens in most intervals anyway; these hit rates therefore mainly reflect that base rate, and only the diversity and success-rate predictions are informative. Table~\ref{tab:s3b} gives the distribution of diagnosis labels over all E1 responses.
+
+\begin{table}[pos=htbp]
+\centering\scriptsize
+\caption{Diagnosis quality in E1. Hit rates per indicator: best improvement / diversity / success rate (number of predictions in parentheses).}
+\label{tab:s3}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrlrl}
+\toprule
+Arm & Family & Checked & Rejected & Main rejection reasons & Hit rate & Hit rate per indicator \\
+\midrule
+always follow & CEC 2022 & 1200 & 4.8\% & label\_contradicts\_evidence 31, unknown\_or\_missing\_evidence 12 & 0.64 & 0.83 (547) / 0.47 (530) / 0.34 (65) \\
+always follow & UAV & 1200 & 5.2\% & label\_contradicts\_evidence 31, unknown\_or\_missing\_evidence 20 & 0.75 & 0.80 (775) / 0.68 (271) / 0.50 (92) \\
+always follow & WSN & 1200 & 4.5\% & label\_contradicts\_evidence 26, unknown\_or\_missing\_evidence 19 & 0.75 & 0.93 (558) / 0.65 (338) / 0.45 (250) \\
+fixed mix & CEC 2022 & 1200 & 4.6\% & label\_contradicts\_evidence 37, unknown\_or\_missing\_evidence 9 & 0.62 & 0.87 (522) / 0.43 (556) / 0.25 (67) \\
+fixed mix & UAV & 1200 & 5.0\% & label\_contradicts\_evidence 37, unknown\_or\_missing\_evidence 12 & 0.71 & 0.76 (808) / 0.65 (225) / 0.42 (107) \\
+fixed mix & WSN & 1200 & 3.5\% & label\_contradicts\_evidence 22, unknown\_or\_missing\_evidence 7 & 0.72 & 0.94 (522) / 0.63 (372) / 0.42 (264) \\
+tca exp4 & CEC 2022 & 1200 & 4.1\% & label\_contradicts\_evidence 28, invalid\_distribution 9 & 0.54 & 0.84 (528) / 0.27 (583) / 0.50 (40) \\
+tca exp4 & UAV & 1200 & 4.5\% & label\_contradicts\_evidence 24, parse\_error 12 & 0.73 & 0.82 (829) / 0.49 (229) / 0.52 (88) \\
+tca exp4 & WSN & 1200 & 5.1\% & parse\_error 21, label\_contradicts\_evidence 18 & 0.64 & 0.94 (445) / 0.40 (497) / 0.56 (197) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[pos=htbp]
+\centering\scriptsize
+\caption{Distribution of diagnosis labels in all E1 advisor responses.}
+\label{tab:s3b}
+\begin{tabular}{lrrrrrr}
+\toprule
+Family & premature & basin stagn. & slow progr. & multi-basin & healthy & responses \\
+\midrule
+CEC 2022 & 45\% & 19\% & 2\% & 8\% & 26\% & 3812 \\
+UAV & 15\% & 38\% & 7\% & 7\% & 33\% & 4773 \\
+WSN & 32\% & 14\% & 5\% & 5\% & 43\% & 4630 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\section*{S4. Advisor inputs}
+The generic macro-strategies are described to the advisor as follows:
+\begin{itemize}
+\item \texttt{explore}: larger mutation steps and stronger competition to search new regions
+\item \texttt{exploit}: stronger cooperation and smaller steps around good solutions
+\item \texttt{diversify}: re-initialize the worst 30\% of the population at random
+\item \texttt{intensify}: local refinement around the elite solutions
+\item \texttt{restart}: re-initialize the worst 50\% of the population away from the current best
+\end{itemize}
+For black-box functions and in the anonymized condition the problem card is replaced by a generic description giving only the dimension and the bounds, the solution summary is omitted, and domain operators are shown as \texttt{op1}, \texttt{op2}, \ldots{} with the description \emph{problem-specific operator (no description available)}. The application cards and operators are:
+
+\medskip\noindent\textbf{Problem card: UAV task assignment (medium, test instance 1).}
+\begin{lstlisting}
+Multi-UAV task assignment for civilian emergency monitoring.
+8 UAVs start and end at a base in the centre of a 1000 m x 1000 m area and must visit all 50 task points.
+Each UAV can fly at most 2565 m per sortie (range limit).
+Decision variables (dimension 100, each in [0, 1]): the first 50 values assign each task
+to a UAV, the last 50 values order the tasks within each UAV's route.
+Minimized cost = 0.35 total flown distance + 0.25 longest route (makespan)
++ 0.40 priority-weighted arrival distance (critical tasks should be reached early; weights 1, 2, 4, 8
+for priority low, medium, high, critical) + 10 x total range overrun; all terms are divided by the range.
+Any range overrun dominates the cost.
+\end{lstlisting}
+Domain operators:
+\begin{itemize}
+\item \texttt{uav\_rebalance}: move one task from the vehicle with the longest route to the vehicle with the shortest route
+\item \texttt{uav\_route\_2opt}: apply the best 2-opt reversal to the longest vehicle route
+\item \texttt{uav\_priority\_first}: reorder one vehicle's route so that higher-priority tasks are visited first
+\end{itemize}
+
+\medskip\noindent\textbf{Problem card: WSN deployment (medium, test instance 1).}
+\begin{lstlisting}
+Wireless sensor network deployment for forest-fire monitoring in a 1000 m x 1000 m area.
+Decision variables (dimension 120): x and y coordinates of 60 sensors.
+Effective sensing range 45 m, communication range 80 m; base station at (500, 500).
+High-risk fire zones: centre (537, 530) radius 117 m; centre (177, 570) radius 117 m.
+Minimized score = -(10 area coverage + 15 connectivity to the base station + 3 energy balance
++ 5 spatial uniformity + 25 high-risk-zone coverage) + 2 per sensor pair closer than 10 m.
+Each benefit lies in [0, 1], so the best possible score is -58.
+\end{lstlisting}
+Domain operators:
+\begin{itemize}
+\item \texttt{wsn\_cover\_risk}: move the sensor with the least unique coverage into the largest uncovered high-risk area
+\item \texttt{wsn\_reconnect}: move sensors that are disconnected from the base-station component toward that component
+\item \texttt{wsn\_separate}: push apart sensor pairs that are closer than the interference distance
+\item \texttt{wsn\_fill\_gap}: move the sensor with the least unique coverage into the largest uncovered part of the area
+\end{itemize}
+\section*{S5. Hyperparameters and configurations}
+\noindent\textbf{Optimizer defaults (TCAConfig).}
+\begin{lstlisting}
+max_fes = 200000
+pop_size = 100
+delta = 10
+advisor = 'none'
+budget = 10
+query_rule = 'paced'
+fusion = 'exp4'
+fixed_lambda = 0.5
+lambda0 = 0.3
+gamma = None
+verifier = True
+memory = True
+memory_threshold = 0.97
+corruption_p = 0.0
+kappa = 1.0
+eps = 0.05
+semantic = 'card'
+use_domain_ops = True
+domain_k = 3
+history_items = 1
+policy_path = None
+policy_bias_lr = 0.1
+reward_window = 5
+gate_path = None
+gate_threshold = None
+gate_ask = 'model'
+gate_ask_rate = 0.5
+gate_pool = False
+gate_trust = 'model'
+gate_online = False
+gate_online_prior = 0.9
+gate_online_eta = 0.3
+gate_online_gamma = 0.1
+gate_online_min = 0.1
+seed = 0
+\end{lstlisting}
+\noindent\textbf{Gate models.} Each of the three models is
+\begin{lstlisting}
+def _model():
+    from sklearn.ensemble import GradientBoostingRegressor
+    return GradientBoostingRegressor(n_estimators=300, max_depth=3, learning_rate=0.03, subsample=0.8,
+                                     min_samples_leaf=10, random_state=0)
+\end{lstlisting}
+The frozen gate file \texttt{results/tca/gate\_v2/gate.pkl} has SHA-256 \texttt{e90003276a74a04248b2023d0812821c}\allowbreak\texttt{17e0a751cc63db5eebfbcf199e478313}.
+
+\noindent\textbf{Seeds.} E1, E2 and E3 (full input) use seeds 100--119. Seeds 110--119 of the anonymized arm of E3, of $B=5$ on the applications and of the gate with gpt-oss-20b, and part of the per-segment runs of E2, were cut off by the spending limit of the API key and are excluded; these arms therefore use seeds 100--109. $c=\pm0.02$ use 100--119, $B=20$ and the $200{,}000$-FE runs 100--109, E4 and the online-check arms 100--109. All comparisons are paired by problem and seed.
+
+\medskip\noindent\textbf{Configuration v2\_e1\_main.yaml}
+\begin{lstlisting}
+# FROZEN method: gate_v2 with pooled decisions (gate_pool), selected on held-out DEV instances only
+# (results/tca/v2_gate_validation_pool/analysis.json) before any run on core_v2.
+# v2 main comparison on the FRESH test set core_v2 (fixed before any v2 run). The gate (gate_v2) was fitted
+# and validated on training / development instances only and is frozen.  Seeds 100-119.
+name: v2_e1_main
+problems: [core_v2]
+seeds: {start: 100, count: 20}
+max_fes: 50000
+policy_path: results/tca/policy/policy.pt
+llm: {model: z-ai/glm-5.3-flash, reasoning_effort: low, mode: live, temperature: 0.0, max_tokens: 800, cache_dir: results/tca/llm_cache}
+arms:
+  gated:          {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true}
+  rl_only:        {method: tca, advisor: none}
+  always_follow:  {method: tca, advisor: llm, query_rule: periodic, fusion: full_trust, memory: false}
+  fixed_mix:      {method: tca, advisor: llm, query_rule: periodic, fusion: fixed, fixed_lambda: 0.5, memory: false}
+  tca_exp4:       {method: tca, advisor: llm}
+  jso:            {method: baseline, name: jSO}
+  cmaes:          {method: baseline, name: CMA-ES}
+  lshade_rsp:     {method: baseline, name: LSHADE-RSP}
+  madde:          {method: baseline, name: MadDE}
+\end{lstlisting}
+
+\medskip\noindent\textbf{Configuration v2\_e2\_gate\_ablation.yaml}
+\begin{lstlisting}
+# v2 ablation of the two gate decisions (seeds 100-109 pair with v2_e1_main gated / rl_only)
+name: v2_e2_gate_ablation
+problems: [core_v2]
+seeds: {start: 100, count: 10}
+max_fes: 50000
+policy_path: results/tca/policy/policy.pt
+llm: {model: z-ai/glm-5.3-flash, reasoning_effort: low, mode: live, temperature: 0.0, max_tokens: 800, cache_dir: results/tca/llm_cache}
+arms:
+  ask_always:     {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_ask: always}
+  ask_random:     {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_ask: random, gate_ask_rate: 0.72}
+  trust_follow:   {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_trust: 1.0}
+  trust_mix:      {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_trust: 0.5}
+  per_segment:    {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false}
+  gated_rule:     {method: tca, advisor: rule, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true}
+\end{lstlisting}
+
+\medskip\noindent\textbf{Configuration v2\_e3\_semantic.yaml}
+\begin{lstlisting}
+# v2 semantic channel: same gate, advisor sees the domain card or an anonymized card (apps only)
+name: v2_e3_semantic
+problems: [core_v2]
+seeds: {start: 100, count: 10}
+max_fes: 50000
+policy_path: results/tca/policy/policy.pt
+llm: {model: z-ai/glm-5.3-flash, reasoning_effort: low, mode: live, temperature: 0.0, max_tokens: 800, cache_dir: results/tca/llm_cache}
+arms:
+  gated_anon:     {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, semantic: anon, only: [uav, wsn]}
+\end{lstlisting}
+
+\medskip\noindent\textbf{Configuration v2\_e4\_corruption.yaml}
+\begin{lstlisting}
+# v2 adversarial advice: corrupted advice puts all mass on the least-advised action
+name: v2_e4_corruption
+problems: [core_v2]
+seeds: {start: 100, count: 10}
+max_fes: 50000
+policy_path: results/tca/policy/policy.pt
+llm: {model: z-ai/glm-5.3-flash, reasoning_effort: low, mode: live, temperature: 0.0, max_tokens: 800, cache_dir: results/tca/llm_cache}
+arms:
+  gated_p05:      {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, corruption_p: 0.5}
+  gated_p1:       {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, corruption_p: 1.0}
+  follow_p05:     {method: tca, advisor: llm, query_rule: periodic, fusion: full_trust, memory: false, corruption_p: 0.5}
+  follow_p1:      {method: tca, advisor: llm, query_rule: periodic, fusion: full_trust, memory: false, corruption_p: 1.0}
+  exp4_p1:        {method: tca, advisor: llm, corruption_p: 1.0}
+\end{lstlisting}
+
+\medskip\noindent\textbf{Configuration v2\_e5\_budget.yaml}
+\begin{lstlisting}
+# v2 sensitivity: number of candidate points B, ask threshold c, and a 4x larger FE budget
+name: v2_e5_budget
+problems: [core_v2]
+seeds: {start: 100, count: 10}
+max_fes: 50000
+policy_path: results/tca/policy/policy.pt
+llm: {model: z-ai/glm-5.3-flash, reasoning_effort: low, mode: live, temperature: 0.0, max_tokens: 800, cache_dir: results/tca/llm_cache}
+arms:
+  gated_b5:       {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, budget: 5}
+  gated_b20:      {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, budget: 20}
+  gated_c_hi:     {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_threshold: 0.02}
+  gated_c_lo:     {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_threshold: -0.02}
+  gated_200k:     {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, max_fes: 200000}
+  rl_only_200k:   {method: tca, advisor: none, max_fes: 200000}
+\end{lstlisting}
+
+\medskip\noindent\textbf{Configuration v2\_e6\_robustness.yaml}
+\begin{lstlisting}
+# v2 robustness: advice from a different LLM than the one the gate was fitted on
+name: v2_e6_robustness
+problems: [core_v2]
+seeds: {start: 100, count: 10}
+max_fes: 50000
+policy_path: results/tca/policy/policy.pt
+llm: {model: z-ai/glm-5.3-flash, reasoning_effort: low, mode: live, temperature: 0.0, max_tokens: 800, cache_dir: results/tca/llm_cache}
+arms:
+  gated_alt_model:  {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, llm: {model: openai/gpt-oss-20b, reasoning_effort: low}}
+  follow_alt_model: {method: tca, advisor: llm, query_rule: periodic, fusion: full_trust, memory: false, llm: {model: openai/gpt-oss-20b, reasoning_effort: low}}
+\end{lstlisting}
+
+\medskip\noindent\textbf{Configuration v2\_gate\_validation\_pool.yaml}
+\begin{lstlisting}
+# v2 gate validation, pooled-decision variant (same held-out dev instances and seeds as v2_gate_validation).
+# Chosen between per-segment and pooled decisions on these DEV results only; test instances untouched.
+name: v2_gate_validation_pool
+problems: [uav:medium:dev13, uav:medium:dev4, uav:medium:dev27, uav:large:dev28, uav:large:dev14, uav:large:dev27,
+           wsn:medium:dev29, wsn:medium:dev18, wsn:medium:dev27, wsn:large:dev24, wsn:large:dev17, wsn:large:dev4,
+           train:sphere:d20:i7, train:rosenbrock:d20:i7, train:rastrigin:d20:i7, train:griewank:d20:i7]
+seeds: {start: 700, count: 10}
+max_fes: 50000
+policy_path: results/tca/policy/policy.pt
+llm: {model: z-ai/glm-5.3-flash, reasoning_effort: low, mode: live, temperature: 0.0, max_tokens: 800, cache_dir: results/tca/llm_cache}
+arms:
+  gated_pool:    {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true}
+\end{lstlisting}
+
+\medskip\noindent\textbf{Configuration v3\_online\_dev.yaml}
+\begin{lstlisting}
+# Design of the online check on top of the frozen gate: held-out DEVELOPMENT instances only, offline
+# mock advisor (no API calls), honest advice vs. fully corrupted advice (p = 1). Used to choose the
+# learning rate eta before the single evaluation on the test set (v3_online_test.yaml).
+name: v3_online_dev
+problems: [uav:medium:dev13, uav:medium:dev4, uav:medium:dev27, uav:large:dev28, uav:large:dev14, uav:large:dev27,
+           wsn:medium:dev29, wsn:medium:dev18, wsn:medium:dev27, wsn:large:dev24, wsn:large:dev17, wsn:large:dev4]
+seeds: {start: 700, count: 5}
+max_fes: 50000
+policy_path: results/tca/policy/policy.pt
+llm: {model: z-ai/glm-5.3-flash, reasoning_effort: low, mode: mock, temperature: 0.0, max_tokens: 800, cache_dir: results/tca/llm_cache}
+arms:
+  rl_only:      {method: tca, advisor: none}
+  gated:        {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true}
+  gated_p1:     {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, corruption_p: 1.0}
+  onl01:        {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_online: true, gate_online_eta: 0.1}
+  onl01_p1:     {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_online: true, gate_online_eta: 0.1, corruption_p: 1.0}
+  onl03:        {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_online: true, gate_online_eta: 0.3}
+  onl03_p1:     {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_online: true, gate_online_eta: 0.3, corruption_p: 1.0}
+  onl10:        {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_online: true, gate_online_eta: 1.0}
+  onl10_p1:     {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_online: true, gate_online_eta: 1.0, corruption_p: 1.0}
+  onl30:        {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_online: true, gate_online_eta: 3.0}
+  onl30_p1:     {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_online: true, gate_online_eta: 3.0, corruption_p: 1.0}
+\end{lstlisting}
+
+\medskip\noindent\textbf{Configuration v3\_online\_test.yaml}
+\begin{lstlisting}
+# Online check on top of the frozen gate, evaluated ONCE on the test set (core_v2, seeds 100-109).
+# eta = 1.0 was chosen on development instances with an offline advisor (v3_online_dev.yaml); nothing here
+# was tuned on test instances. Compared with the same-seed arms of E1 (gated, rl_only), E4 (gated_p1,
+# exp4_p1) and E6 (gated_alt_model).
+name: v3_online_test
+problems: [core_v2]
+seeds: {start: 100, count: 10}
+max_fes: 50000
+policy_path: results/tca/policy/policy.pt
+llm: {model: z-ai/glm-5.3-flash, reasoning_effort: low, mode: live, temperature: 0.0, max_tokens: 800, cache_dir: results/tca/llm_cache}
+arms:
+  online_p1:    {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_online: true, gate_online_eta: 1.0, corruption_p: 1.0}
+  online_alt:   {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_online: true, gate_online_eta: 1.0, llm: {model: openai/gpt-oss-20b, reasoning_effort: low}}
+  online:       {method: tca, advisor: llm, gate_path: results/tca/gate_v2/gate.pkl, memory: false, gate_pool: true, gate_online: true, gate_online_eta: 1.0}
+\end{lstlisting}
+
+\noindent\textit{Generative-AI declaration.} The tools used in preparing the manuscript and the analysis code, and the language models studied, are declared in the main manuscript.
+\end{document}
